@@ -141,7 +141,7 @@ input,select,button{font-family:inherit}
 .tg:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
 .tg.on{background:#3b82f6}.tg.on:after{left:20px}
 </style></head><body>
-<div class="top"><div class="brand"><svg style="width:44px;height:44px" viewBox="0 0 200 200" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="#60a5fa" stop-opacity=".02"/><stop offset=".8" stop-color="#8b5cf6" stop-opacity=".10"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".28"/></radialGradient></defs><g stroke="url(#g)" stroke-width="3" stroke-linecap="round"><path d="M86 78 V122"/><path d="M114 78 V122"/><path d="M80 78 H92"/><path d="M108 78 H120"/><path d="M80 122 H92"/><path d="M108 122 H120"/></g><rect x="97.5" y="116" width="5" height="68" rx="2.5" fill="url(#g)"/><path d="M100 150 L109 176 L100 172 Z" fill="url(#g)" opacity=".8"/><ellipse cx="100" cy="98" rx="15" ry="32" fill="url(#g)"/><ellipse cx="100" cy="84" rx="8" ry="13" fill="#0e1424" opacity=".55"/><g class="tr"><rect x="98.8" y="170" width="2.4" height="30" rx="1.2" fill="#c4b5fd"/><rect x="85" y="184.8" width="30" height="2.4" rx="1.2" fill="#c4b5fd"/></g><g class="mr"><circle cx="100" cy="100" r="92" fill="url(#disc)" stroke="#8da2ff" stroke-opacity=".35" stroke-dasharray="3 6"/><rect x="8" y="96.5" width="184" height="7" rx="3.5" fill="url(#g)"/><rect x="8" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><rect x="166" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><circle cx="100" cy="100" r="7" fill="#e6ebf5"/><circle cx="100" cy="100" r="3" fill="#0e1424"/></g></svg><div><h1>Rotorflight Log Analyzer</h1><small>Blackbox-Auswertung &middot; offline &middot; <span class="ver">v2.5.0</span></small></div></div>
+<div class="top"><div class="brand"><svg style="width:44px;height:44px" viewBox="0 0 200 200" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="#60a5fa" stop-opacity=".02"/><stop offset=".8" stop-color="#8b5cf6" stop-opacity=".10"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".28"/></radialGradient></defs><g stroke="url(#g)" stroke-width="3" stroke-linecap="round"><path d="M86 78 V122"/><path d="M114 78 V122"/><path d="M80 78 H92"/><path d="M108 78 H120"/><path d="M80 122 H92"/><path d="M108 122 H120"/></g><rect x="97.5" y="116" width="5" height="68" rx="2.5" fill="url(#g)"/><path d="M100 150 L109 176 L100 172 Z" fill="url(#g)" opacity=".8"/><ellipse cx="100" cy="98" rx="15" ry="32" fill="url(#g)"/><ellipse cx="100" cy="84" rx="8" ry="13" fill="#0e1424" opacity=".55"/><g class="tr"><rect x="98.8" y="170" width="2.4" height="30" rx="1.2" fill="#c4b5fd"/><rect x="85" y="184.8" width="30" height="2.4" rx="1.2" fill="#c4b5fd"/></g><g class="mr"><circle cx="100" cy="100" r="92" fill="url(#disc)" stroke="#8da2ff" stroke-opacity=".35" stroke-dasharray="3 6"/><rect x="8" y="96.5" width="184" height="7" rx="3.5" fill="url(#g)"/><rect x="8" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><rect x="166" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><circle cx="100" cy="100" r="7" fill="#e6ebf5"/><circle cx="100" cy="100" r="3" fill="#0e1424"/></g></svg><div><h1>Rotorflight Log Analyzer</h1><small>Blackbox-Auswertung &middot; offline &middot; <span class="ver">v2.6.0</span></small></div></div>
 <label class="btn go" style="cursor:pointer"><input id="file" type="file" accept=".bbl,.BBL" multiple style="display:none"><span id="fname">Log-Datei w&auml;hlen &hellip;</span></label>
 <label class="l">Zellen</label><input id="cells" type="number" min="0" max="14" value="0" style="width:60px" title="0 = automatisch">
 <select id="flight" style="display:none"></select></div>
@@ -1401,6 +1401,105 @@ input,select,button{font-family:inherit}
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RFG = api;
 })(typeof self !== 'undefined' ? self : this);
 
+/* Sprungantwort + Frequenzgang des Regelkreises (Soll -> Gyro) je Achse.
+   Verfahren: gemittelte Kreuzspektren ueber angeregte Fenster (H1-Schaetzer mit Regularisierung, wie PIDtoolbox/Plasmatree),
+   Impulsantwort = IFFT(H), Sprungantwort = kumulierte Summe. */
+(function (root) {
+  'use strict';
+  var RT = { win_s: 2.048, min_sp: 40, max_sp: 1e9, min_win: 4, step_s: 0.5, reg: 0.02, coh_ok: 0.5, res_gain: 1.12, lin_coh: 0.6, os_hint: 25, res_hint: 1.4, amp_yes: 1.15, amp_no: 0.95, f_res_lo: 1, f_res_hi: 12 };
+  function fft(re, im, inv) {
+    var n = re.length, i, j, k, b, len, t;
+    for (i = 1, j = 0; i < n; i++) { b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (len = 2; len <= n; len <<= 1) { var a = (inv ? 2 : -2) * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a);
+      for (i = 0; i < n; i += len) { var cr = 1, ci = 0; for (k = 0; k < len / 2; k++) { var p = i + k, q = p + len / 2, xr = re[q] * cr - im[q] * ci, xi = re[q] * ci + im[q] * cr; re[q] = re[p] - xr; im[q] = im[p] - xi; re[p] += xr; im[p] += xi; t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
+    if (inv) for (i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+  function axis(sp, g, fs, ok) {
+    var N = 1; while (N < RT.win_s * fs) N <<= 1; var hop = N >> 1, n = sp.length, nw = 0, w = new Float64Array(N), i, f;
+    for (i = 0; i < N; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+    var Sxx = new Float64Array(N), Syy = new Float64Array(N), Sr = new Float64Array(N), Si = new Float64Array(N);
+    for (var s = 0; s + N <= n; s += hop) {
+      var mx = 0, good = true; for (i = s; i < s + N; i++) { if (!ok[i]) { good = false; break; } var v = Math.abs(sp[i]); if (v > mx) mx = v; }
+      if (!good || mx < RT.min_sp || mx > RT.max_sp) continue;
+      var xr = new Float64Array(N), xi = new Float64Array(N), yr = new Float64Array(N), yi = new Float64Array(N), mx0 = 0, my0 = 0;
+      for (i = 0; i < N; i++) { mx0 += sp[s + i]; my0 += g[s + i]; } mx0 /= N; my0 /= N;
+      for (i = 0; i < N; i++) { xr[i] = (sp[s + i] - mx0) * w[i]; yr[i] = (g[s + i] - my0) * w[i]; }
+      fft(xr, xi); fft(yr, yi); nw++;
+      for (f = 0; f < N; f++) { Sxx[f] += xr[f] * xr[f] + xi[f] * xi[f]; Syy[f] += yr[f] * yr[f] + yi[f] * yi[f]; Sr[f] += yr[f] * xr[f] + yi[f] * xi[f]; Si[f] += yi[f] * xr[f] - yr[f] * xi[f]; }
+    }
+    if (nw < RT.min_win) return { ok: false, nw: nw };
+    var mxS = 0; for (f = 0; f < N; f++) if (Sxx[f] > mxS) mxS = Sxx[f];
+    var hr = new Float64Array(N), hi = new Float64Array(N), reg = RT.reg * mxS, df = fs / N, mag = [], coh = [], fr = [], ph = [], sens = [];
+    for (f = 0; f < N; f++) { var d = Sxx[f] + reg; hr[f] = Sr[f] / d; hi[f] = Si[f] / d; }
+    var fLo = Math.max(1, Math.round(0.5 / df)); for (f = 0; f < fLo; f++) { hr[f] = hr[fLo]; hi[f] = 0; hr[N - 1 - f] = hr[N - fLo]; hi[N - 1 - f] = 0; } hr[0] = hr[fLo];
+    for (f = 1; f * df <= 40; f++) { var hm = Math.sqrt(Sr[f] * Sr[f] + Si[f] * Si[f]) / Sxx[f], tr = Sr[f] / Sxx[f], ti = Si[f] / Sxx[f]; fr.push(f * df); mag.push(hm); sens.push(Math.sqrt((1 - tr) * (1 - tr) + ti * ti)); coh.push((Sr[f] * Sr[f] + Si[f] * Si[f]) / (Sxx[f] * Syy[f] + 1e-30)); ph.push(Math.atan2(Si[f], Sr[f]) * 180 / Math.PI); }
+    var ir = hr.slice(), ii = hi.slice(); fft(ir, ii, true);
+    var ns = Math.round(RT.step_s * fs), st = new Float64Array(ns), acc = 0; for (i = 0; i < ns; i++) { acc += ir[i]; st[i] = acc; }
+    // Kennwerte: Endwert = Mittel 0,3..0,5 s; Anstieg 10->90 %; Ueberschwingen; Verzoegerung bis 50 %
+    var a0 = Math.round(0.3 * fs), ss = 0; for (i = a0; i < ns; i++) ss += st[i]; ss /= (ns - a0);
+    var pk = 0; for (i = 0; i < ns; i++) if (st[i] > pk) pk = st[i];
+    function tcross(lv) { for (var q = 0; q < ns; q++) if (st[q] >= lv * ss) return q / fs; return NaN; }
+    var t10 = tcross(0.1), t50 = tcross(0.5), t90 = tcross(0.9);
+    // Frequenzgang: Resonanzspitze 1..12 Hz (nur bei ausreichender Kohaerenz), Bandbreite (-3 dB bezogen auf Endwert)
+    var rf = NaN, rg = 0, bw = NaN;
+    for (i = 0; i < fr.length; i++) { if (fr[i] < RT.f_res_lo || fr[i] > RT.f_res_hi || coh[i] < 0.6) continue; var gn = mag[i]; if (gn > rg) { rg = gn; rf = fr[i]; } }
+    for (i = 0; i < fr.length; i++) if (fr[i] > 0.8 && coh[i] >= RT.coh_ok * 0.6 && mag[i] < Math.SQRT1_2) { bw = fr[i]; break; }
+    return { ok: true, nw: nw, fs: fs, step: st, ss: ss, peak: pk, os: ss > 0 ? (pk / ss - 1) * 100 : NaN, t10: t10, t50: t50, t90: t90, rise: t90 - t10, f: fr, mag: mag, coh: coh, ph: ph, sens: sens, resF: rf, resG: rg, bw: bw };
+  }
+  function cohAt_unused(A, f0) { var best = 0, gm = NaN; for (var i = 0; i < A.f.length; i++) if (Math.abs(A.f[i] - f0) <= 0.35) { if (A.coh[i] > best) { best = A.coh[i]; gm = A.mag[i] / (A.ss || 1); } } return { coh: best, gain: gm }; }
+  // |H| und Kohaerenz bei f0 (lineare Interpolation zwischen den Stuetzstellen)
+  function at(A, f0) {
+    if (!A || !A.ok || !A.f.length) return { g: NaN, coh: 0 };
+    for (var i = 1; i < A.f.length; i++) if (A.f[i] >= f0) { var u = (f0 - A.f[i - 1]) / (A.f[i] - A.f[i - 1]); return { g: A.mag[i - 1] + u * (A.mag[i] - A.mag[i - 1]), s: A.sens[i - 1] + u * (A.sens[i] - A.sens[i - 1]), coh: Math.min(A.coh[i - 1], A.coh[i]) }; }
+    return { g: NaN, coh: 0 };
+  }
+  function cohMean(A, lo, hi) { var s = 0, n = 0; for (var i = 0; i < A.f.length; i++) if (A.f[i] >= lo && A.f[i] <= hi) { s += A.coh[i]; n++; } return n ? s / n : 0; }
+  // Klassifikation ueber die Stoer-Empfindlichkeit S = |1 - T| bei f0: S > 1 heisst, der Regelkreis verstaerkt aeussere Stoerungen dort
+  function classify(g) { return !(g === g) ? 'na' : g >= RT.amp_yes ? 'loop' : g <= RT.amp_no ? 'ext' : 'mid'; }
+  function analyze(fl, fs) {
+    var R = { ok: false, ax: [] }, ok = new Uint8Array(fl.n); for (var i = 0; i < fl.n; i++) ok[i] = 1;
+    ['Roll', 'Nick', 'Gier'].forEach(function (lab, k) {
+      if (!fl.has('setpoint[' + k + ']') || !fl.has('gyroADC[' + k + ']')) { R.ax.push({ lab: lab, ok: false, nw: 0 }); return; }
+      var A = axis(fl.get('setpoint[' + k + ']'), fl.get('gyroADC[' + k + ']'), fs, ok); A.lab = lab; if (A.ok) { A.cm = cohMean(A, 1, 10); A.lin = A.cm >= RT.lin_coh && A.nw >= 8 && A.ss >= 0.3; R.ok = true; } R.ax.push(A);
+    });
+    return R;
+  }
+  function f0(x) { return isFinite(x) ? x.toFixed(0) : '-'; }
+  function f1(x) { return isFinite(x) ? x.toFixed(1) : '-'; }
+  function findings(R, m) {
+    var F = []; if (!R || !R.ok) return F;
+    function add(sev, area, title, obs, todo) { F.push({ sev: sev, area: area, title: title, obs: obs, todo: todo || '' }); }
+    var parts = [], nonlin = [], few = [];
+    R.ax.forEach(function (A) {
+      if (!A.ok) { few.push(A.lab); return; }
+      if (!A.lin) { if (A.nw < 8) few.push(A.lab); else nonlin.push(A.lab + ' (Kohaerenz ' + A.cm.toFixed(2) + ')'); return; }
+      parts.push(A.lab + ' (' + A.nw + ' Abschnitte): 50 % nach ' + f0(A.t50 * 1000) + ' ms, Anstieg 10-90 % ' + f0(A.rise * 1000) + ' ms, Ueberschwingen ' + f0(A.os) + ' %, nach 0,3-0,5 s ' + f0(A.ss * 100) + ' % erreicht' + (isFinite(A.resF) && A.resG >= RT.res_gain ? ', Resonanz ' + f1(A.resF) + ' Hz (x' + A.resG.toFixed(2) + ')' : '') + (isFinite(A.bw) ? ', Bandbreite ' + f1(A.bw) + ' Hz' : ''));
+    });
+    if (parts.length || nonlin.length) add('info', 'Regelung', 'Sprungantwort und Frequenzgang',
+      (parts.length ? 'Aus den Flugabschnitten mit Stick-Bewegung berechnet (je 2 s): ' + parts.join('; ') + '.' : '') + (nonlin.length ? ' Nicht linear auswertbar: ' + nonlin.join(', ') + ' - ein grosser Teil der Bewegung haengt nicht mit dem eigenen Stick zusammen (Kopplung zwischen den Achsen, Stoerungen oder Grenzen bei harten Manoevern).' : '') + (few.length ? ' Zu wenig Stick-Bewegung fuer eine Messung: ' + few.join(', ') + '.' : ''),
+      'Die Sprungantwort zeigt, wie die Regelung auf einen Stick-Sprung reagiert (Diagramm unten). Der Rest bis 100 % kommt langsamer ueber den I-Anteil; vergleiche die Werte ueber mehrere Fluege mit gleichem Flugprofil (Tab Verlauf).');
+    var Y = R.ax[2];
+    if (Y && Y.ok && Y.lin) {
+      if (Y.os >= RT.os_hint) add('hint', 'Heck', 'Heck schwingt bei Stick-Spruengen ueber', 'Die Gier-Sprungantwort schiesst ' + f0(Y.os) + ' % ueber den Wert nach 0,3-0,5 s.', 'Moegliche Stellschrauben: Gier-P etwas senken oder Gier-D erhoehen - jeweils einzeln und im Verlauf pruefen.');
+      if (isFinite(Y.resF) && Y.resG >= RT.res_hint) add('hint', 'Heck', 'Gier-Regelkreis hat eine Resonanz bei ' + f1(Y.resF) + ' Hz', 'Bei ' + f1(Y.resF) + ' Hz verstaerkt der Gier-Regelkreis Stick-Bewegungen um Faktor ' + Y.resG.toFixed(2) + ' (ideal: 1).', (Y.resF >= 5 ? 'Eine Spitze ueber 5 Hz deutet meist auf zu viel Gier-P oder zu wenig Gier-D hin (der Regler reagiert zu scharf). Erster Schritt: Gier-P um ca. 10 % senken oder D leicht erhoehen.' : 'Eine Spitze unter 5 Hz deutet meist auf zu viel Gier-I oder zu wenig Gier-P hin. Erster Schritt: Gier-I um ca. 15 % senken.') + ' Einzeln testen und im Verlauf (Spalte Gier Ueberschw.) pruefen; gemessen nur mit Stick-Bewegung, also bei Fluegen mit Pirouetten.');
+    }
+    // Ursache des Heck-Pendelns im Schwebeflug
+    var W = m.wob;
+    if (W && W.ok && W.pureOk && isFinite(W.f) && isFinite(W.pureMed) && W.pureMed >= 2.5) {
+      var a = at(Y, W.f);
+      if (Y && Y.ok && a.coh >= RT.lin_coh) {
+        var c = classify(a.s); R.wobDiag = { f: W.f, g: a.g, s: a.s, coh: a.coh, cls: c, src: 'log' };
+        if (c === 'loop') add('hint', 'Heck', 'Pendeln kommt aus dem Gier-Regelkreis', 'Das Heck pendelt im reinen Schwebeflug bei ' + f1(W.f) + ' Hz (' + f1(W.pureMed) + ' deg/s). Der Gier-Regelkreis verstaerkt Stoerungen bei dieser Frequenz: Stoer-Empfindlichkeit ' + a.s.toFixed(2) + ' (ueber 1 = verstaerkt), aus den Stick-Bewegungen dieses Fluges gemessen (Kohaerenz ' + a.coh.toFixed(2) + ').', 'Die Ursache liegt in der Abstimmung: Gier-P, -I oder der Stop-Gain. Erster Schritt: Gier-P um ca. 10 % erhoehen (daempft die Resonanz) und im Verlauf pruefen.');
+        else if (c === 'ext') add('info', 'Heck', 'Pendeln kommt eher von aussen', 'Das Heck pendelt im reinen Schwebeflug bei ' + f1(W.f) + ' Hz (' + f1(W.pureMed) + ' deg/s). Der Gier-Regelkreis verstaerkt bei dieser Frequenz nicht, er daempft Stoerungen auf ' + f0(a.s * 100) + ' % (Stoer-Empfindlichkeit ' + a.s.toFixed(2) + ', aus den Stick-Bewegungen dieses Fluges gemessen, Kohaerenz ' + a.coh.toFixed(2) + ').', 'Das Pendeln wird also von aussen angeregt: Wind/Boeen, Spiel oder Reibung in Heckanlenkung und Pitchschieber, Heckriemen oder -welle. Mehr Gain daempft es nur begrenzt weiter - erst Mechanik pruefen und bei Windstille vergleichen.');
+        else add('info', 'Heck', 'Pendeln: Regelkreis verstaerkt leicht', 'Das Heck pendelt bei ' + f1(W.f) + ' Hz. Der Gier-Regelkreis daempft Stoerungen dort kaum (Stoer-Empfindlichkeit ' + a.s.toFixed(2) + ', 1 = weder daempfen noch verstaerken).', 'Teils Regelkreis, teils aeussere Ursache. Zuerst Mechanik und Wind ausschliessen, dann Gier-P in kleinen Schritten testen.');
+      } else R.wobDiag = { f: W.f, g: NaN, coh: a.coh, cls: 'na', src: 'none' };
+    }
+    return F;
+  }
+  var api = { analyze: analyze, findings: findings, at: at, classify: classify, RT: RT };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RFR = api;
+})(typeof self !== 'undefined' ? self : this);
+
 /* Bereitet die Zeitreihen/Spektren fuer die Diagramme vor (laeuft im Worker). */
 (function (root) {
   'use strict';
@@ -1482,6 +1581,8 @@ self.onmessage = function (e) {
         try { var Ss = RFS.analyze(m); m.stop = Ss; item.F = item.F.concat(RFS.findings(Ss, m)); item.R = RFS.recommendations(Ss, m).concat(item.R); } catch (e5) { m.stop = { ok: false }; }
         try { var Tt = RFT.analyze(m); m.tailend = Tt; item.F = item.F.concat(RFT.findings(Tt, m)); } catch (e4) { m.tailend = { ok: false }; }
         try { var G = RFG.analyze(m); m.gtune = G; item.GR = RFG.recommendations(G, m); if (G.internal && G.ev) item.F.forEach(function (x) { if (x.area === 'Governor' && /Ueberschwinger|schiesst/.test(x.title) && x.todo) x.todo += ' Ob F wirklich die Ursache ist, zeigt die Lastwechsel-Auswertung weiter unten - massgeblich sind die Governor-PID-Empfehlungen.'; }); item.F = item.F.concat(RFG.findings(G, m)); item.R = item.R.filter(function (r) { return r.area !== 'PID Governor'; }).concat(item.GR); } catch (e2) { m.gtune = { ok: false }; item.GR = []; }
+        try { var Sr = RFR.analyze(m.fl, m.fs || 500); m.sr = Sr; item.F = item.F.concat(RFR.findings(Sr, m));
+          if (Sr.wobDiag && Sr.wobDiag.src === 'log' && Sr.wobDiag.cls === 'ext') { item.F.forEach(function (x) { if (x.area === 'Heck' && /pendelt langsam/.test(x.title)) x.todo = 'Die Regelkreis-Messung dieses Fluges zeigt: das Pendeln wird von aussen angeregt (siehe "Pendeln kommt eher von aussen"). Gains aendern bringt hier wenig.'; }); item.R = item.R.filter(function (r) { return !/Gier-I: in kleinen Schritten/.test(r.title); }); } } catch (e7) { m.sr = { ok: false, error: String(e7) }; }
         try { if (m.vib && m.vib.ok) m.vib.fm = RFL.build(logs[i].header, item.R); } catch (e6) { }
         item.sev = RFF.overallState(item.F); }
       delete m.fl; if (m.mot) delete m.mot.arr;
@@ -2194,11 +2295,111 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RFL = api;
 })(typeof self !== 'undefined' ? self : this);
 
+/* Sprungantwort + Frequenzgang des Regelkreises (Soll -> Gyro) je Achse.
+   Verfahren: gemittelte Kreuzspektren ueber angeregte Fenster (H1-Schaetzer mit Regularisierung, wie PIDtoolbox/Plasmatree),
+   Impulsantwort = IFFT(H), Sprungantwort = kumulierte Summe. */
+(function (root) {
+  'use strict';
+  var RT = { win_s: 2.048, min_sp: 40, max_sp: 1e9, min_win: 4, step_s: 0.5, reg: 0.02, coh_ok: 0.5, res_gain: 1.12, lin_coh: 0.6, os_hint: 25, res_hint: 1.4, amp_yes: 1.15, amp_no: 0.95, f_res_lo: 1, f_res_hi: 12 };
+  function fft(re, im, inv) {
+    var n = re.length, i, j, k, b, len, t;
+    for (i = 1, j = 0; i < n; i++) { b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (len = 2; len <= n; len <<= 1) { var a = (inv ? 2 : -2) * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a);
+      for (i = 0; i < n; i += len) { var cr = 1, ci = 0; for (k = 0; k < len / 2; k++) { var p = i + k, q = p + len / 2, xr = re[q] * cr - im[q] * ci, xi = re[q] * ci + im[q] * cr; re[q] = re[p] - xr; im[q] = im[p] - xi; re[p] += xr; im[p] += xi; t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
+    if (inv) for (i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+  function axis(sp, g, fs, ok) {
+    var N = 1; while (N < RT.win_s * fs) N <<= 1; var hop = N >> 1, n = sp.length, nw = 0, w = new Float64Array(N), i, f;
+    for (i = 0; i < N; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+    var Sxx = new Float64Array(N), Syy = new Float64Array(N), Sr = new Float64Array(N), Si = new Float64Array(N);
+    for (var s = 0; s + N <= n; s += hop) {
+      var mx = 0, good = true; for (i = s; i < s + N; i++) { if (!ok[i]) { good = false; break; } var v = Math.abs(sp[i]); if (v > mx) mx = v; }
+      if (!good || mx < RT.min_sp || mx > RT.max_sp) continue;
+      var xr = new Float64Array(N), xi = new Float64Array(N), yr = new Float64Array(N), yi = new Float64Array(N), mx0 = 0, my0 = 0;
+      for (i = 0; i < N; i++) { mx0 += sp[s + i]; my0 += g[s + i]; } mx0 /= N; my0 /= N;
+      for (i = 0; i < N; i++) { xr[i] = (sp[s + i] - mx0) * w[i]; yr[i] = (g[s + i] - my0) * w[i]; }
+      fft(xr, xi); fft(yr, yi); nw++;
+      for (f = 0; f < N; f++) { Sxx[f] += xr[f] * xr[f] + xi[f] * xi[f]; Syy[f] += yr[f] * yr[f] + yi[f] * yi[f]; Sr[f] += yr[f] * xr[f] + yi[f] * xi[f]; Si[f] += yi[f] * xr[f] - yr[f] * xi[f]; }
+    }
+    if (nw < RT.min_win) return { ok: false, nw: nw };
+    var mxS = 0; for (f = 0; f < N; f++) if (Sxx[f] > mxS) mxS = Sxx[f];
+    var hr = new Float64Array(N), hi = new Float64Array(N), reg = RT.reg * mxS, df = fs / N, mag = [], coh = [], fr = [], ph = [], sens = [];
+    for (f = 0; f < N; f++) { var d = Sxx[f] + reg; hr[f] = Sr[f] / d; hi[f] = Si[f] / d; }
+    var fLo = Math.max(1, Math.round(0.5 / df)); for (f = 0; f < fLo; f++) { hr[f] = hr[fLo]; hi[f] = 0; hr[N - 1 - f] = hr[N - fLo]; hi[N - 1 - f] = 0; } hr[0] = hr[fLo];
+    for (f = 1; f * df <= 40; f++) { var hm = Math.sqrt(Sr[f] * Sr[f] + Si[f] * Si[f]) / Sxx[f], tr = Sr[f] / Sxx[f], ti = Si[f] / Sxx[f]; fr.push(f * df); mag.push(hm); sens.push(Math.sqrt((1 - tr) * (1 - tr) + ti * ti)); coh.push((Sr[f] * Sr[f] + Si[f] * Si[f]) / (Sxx[f] * Syy[f] + 1e-30)); ph.push(Math.atan2(Si[f], Sr[f]) * 180 / Math.PI); }
+    var ir = hr.slice(), ii = hi.slice(); fft(ir, ii, true);
+    var ns = Math.round(RT.step_s * fs), st = new Float64Array(ns), acc = 0; for (i = 0; i < ns; i++) { acc += ir[i]; st[i] = acc; }
+    // Kennwerte: Endwert = Mittel 0,3..0,5 s; Anstieg 10->90 %; Ueberschwingen; Verzoegerung bis 50 %
+    var a0 = Math.round(0.3 * fs), ss = 0; for (i = a0; i < ns; i++) ss += st[i]; ss /= (ns - a0);
+    var pk = 0; for (i = 0; i < ns; i++) if (st[i] > pk) pk = st[i];
+    function tcross(lv) { for (var q = 0; q < ns; q++) if (st[q] >= lv * ss) return q / fs; return NaN; }
+    var t10 = tcross(0.1), t50 = tcross(0.5), t90 = tcross(0.9);
+    // Frequenzgang: Resonanzspitze 1..12 Hz (nur bei ausreichender Kohaerenz), Bandbreite (-3 dB bezogen auf Endwert)
+    var rf = NaN, rg = 0, bw = NaN;
+    for (i = 0; i < fr.length; i++) { if (fr[i] < RT.f_res_lo || fr[i] > RT.f_res_hi || coh[i] < 0.6) continue; var gn = mag[i]; if (gn > rg) { rg = gn; rf = fr[i]; } }
+    for (i = 0; i < fr.length; i++) if (fr[i] > 0.8 && coh[i] >= RT.coh_ok * 0.6 && mag[i] < Math.SQRT1_2) { bw = fr[i]; break; }
+    return { ok: true, nw: nw, fs: fs, step: st, ss: ss, peak: pk, os: ss > 0 ? (pk / ss - 1) * 100 : NaN, t10: t10, t50: t50, t90: t90, rise: t90 - t10, f: fr, mag: mag, coh: coh, ph: ph, sens: sens, resF: rf, resG: rg, bw: bw };
+  }
+  function cohAt_unused(A, f0) { var best = 0, gm = NaN; for (var i = 0; i < A.f.length; i++) if (Math.abs(A.f[i] - f0) <= 0.35) { if (A.coh[i] > best) { best = A.coh[i]; gm = A.mag[i] / (A.ss || 1); } } return { coh: best, gain: gm }; }
+  // |H| und Kohaerenz bei f0 (lineare Interpolation zwischen den Stuetzstellen)
+  function at(A, f0) {
+    if (!A || !A.ok || !A.f.length) return { g: NaN, coh: 0 };
+    for (var i = 1; i < A.f.length; i++) if (A.f[i] >= f0) { var u = (f0 - A.f[i - 1]) / (A.f[i] - A.f[i - 1]); return { g: A.mag[i - 1] + u * (A.mag[i] - A.mag[i - 1]), s: A.sens[i - 1] + u * (A.sens[i] - A.sens[i - 1]), coh: Math.min(A.coh[i - 1], A.coh[i]) }; }
+    return { g: NaN, coh: 0 };
+  }
+  function cohMean(A, lo, hi) { var s = 0, n = 0; for (var i = 0; i < A.f.length; i++) if (A.f[i] >= lo && A.f[i] <= hi) { s += A.coh[i]; n++; } return n ? s / n : 0; }
+  // Klassifikation ueber die Stoer-Empfindlichkeit S = |1 - T| bei f0: S > 1 heisst, der Regelkreis verstaerkt aeussere Stoerungen dort
+  function classify(g) { return !(g === g) ? 'na' : g >= RT.amp_yes ? 'loop' : g <= RT.amp_no ? 'ext' : 'mid'; }
+  function analyze(fl, fs) {
+    var R = { ok: false, ax: [] }, ok = new Uint8Array(fl.n); for (var i = 0; i < fl.n; i++) ok[i] = 1;
+    ['Roll', 'Nick', 'Gier'].forEach(function (lab, k) {
+      if (!fl.has('setpoint[' + k + ']') || !fl.has('gyroADC[' + k + ']')) { R.ax.push({ lab: lab, ok: false, nw: 0 }); return; }
+      var A = axis(fl.get('setpoint[' + k + ']'), fl.get('gyroADC[' + k + ']'), fs, ok); A.lab = lab; if (A.ok) { A.cm = cohMean(A, 1, 10); A.lin = A.cm >= RT.lin_coh && A.nw >= 8 && A.ss >= 0.3; R.ok = true; } R.ax.push(A);
+    });
+    return R;
+  }
+  function f0(x) { return isFinite(x) ? x.toFixed(0) : '-'; }
+  function f1(x) { return isFinite(x) ? x.toFixed(1) : '-'; }
+  function findings(R, m) {
+    var F = []; if (!R || !R.ok) return F;
+    function add(sev, area, title, obs, todo) { F.push({ sev: sev, area: area, title: title, obs: obs, todo: todo || '' }); }
+    var parts = [], nonlin = [], few = [];
+    R.ax.forEach(function (A) {
+      if (!A.ok) { few.push(A.lab); return; }
+      if (!A.lin) { if (A.nw < 8) few.push(A.lab); else nonlin.push(A.lab + ' (Kohaerenz ' + A.cm.toFixed(2) + ')'); return; }
+      parts.push(A.lab + ' (' + A.nw + ' Abschnitte): 50 % nach ' + f0(A.t50 * 1000) + ' ms, Anstieg 10-90 % ' + f0(A.rise * 1000) + ' ms, Ueberschwingen ' + f0(A.os) + ' %, nach 0,3-0,5 s ' + f0(A.ss * 100) + ' % erreicht' + (isFinite(A.resF) && A.resG >= RT.res_gain ? ', Resonanz ' + f1(A.resF) + ' Hz (x' + A.resG.toFixed(2) + ')' : '') + (isFinite(A.bw) ? ', Bandbreite ' + f1(A.bw) + ' Hz' : ''));
+    });
+    if (parts.length || nonlin.length) add('info', 'Regelung', 'Sprungantwort und Frequenzgang',
+      (parts.length ? 'Aus den Flugabschnitten mit Stick-Bewegung berechnet (je 2 s): ' + parts.join('; ') + '.' : '') + (nonlin.length ? ' Nicht linear auswertbar: ' + nonlin.join(', ') + ' - ein grosser Teil der Bewegung haengt nicht mit dem eigenen Stick zusammen (Kopplung zwischen den Achsen, Stoerungen oder Grenzen bei harten Manoevern).' : '') + (few.length ? ' Zu wenig Stick-Bewegung fuer eine Messung: ' + few.join(', ') + '.' : ''),
+      'Die Sprungantwort zeigt, wie die Regelung auf einen Stick-Sprung reagiert (Diagramm unten). Der Rest bis 100 % kommt langsamer ueber den I-Anteil; vergleiche die Werte ueber mehrere Fluege mit gleichem Flugprofil (Tab Verlauf).');
+    var Y = R.ax[2];
+    if (Y && Y.ok && Y.lin) {
+      if (Y.os >= RT.os_hint) add('hint', 'Heck', 'Heck schwingt bei Stick-Spruengen ueber', 'Die Gier-Sprungantwort schiesst ' + f0(Y.os) + ' % ueber den Wert nach 0,3-0,5 s.', 'Moegliche Stellschrauben: Gier-P etwas senken oder Gier-D erhoehen - jeweils einzeln und im Verlauf pruefen.');
+      if (isFinite(Y.resF) && Y.resG >= RT.res_hint) add('hint', 'Heck', 'Gier-Regelkreis hat eine Resonanz bei ' + f1(Y.resF) + ' Hz', 'Bei ' + f1(Y.resF) + ' Hz verstaerkt der Gier-Regelkreis Stick-Bewegungen um Faktor ' + Y.resG.toFixed(2) + ' (ideal: 1).', (Y.resF >= 5 ? 'Eine Spitze ueber 5 Hz deutet meist auf zu viel Gier-P oder zu wenig Gier-D hin (der Regler reagiert zu scharf). Erster Schritt: Gier-P um ca. 10 % senken oder D leicht erhoehen.' : 'Eine Spitze unter 5 Hz deutet meist auf zu viel Gier-I oder zu wenig Gier-P hin. Erster Schritt: Gier-I um ca. 15 % senken.') + ' Einzeln testen und im Verlauf (Spalte Gier Ueberschw.) pruefen; gemessen nur mit Stick-Bewegung, also bei Fluegen mit Pirouetten.');
+    }
+    // Ursache des Heck-Pendelns im Schwebeflug
+    var W = m.wob;
+    if (W && W.ok && W.pureOk && isFinite(W.f) && isFinite(W.pureMed) && W.pureMed >= 2.5) {
+      var a = at(Y, W.f);
+      if (Y && Y.ok && a.coh >= RT.lin_coh) {
+        var c = classify(a.s); R.wobDiag = { f: W.f, g: a.g, s: a.s, coh: a.coh, cls: c, src: 'log' };
+        if (c === 'loop') add('hint', 'Heck', 'Pendeln kommt aus dem Gier-Regelkreis', 'Das Heck pendelt im reinen Schwebeflug bei ' + f1(W.f) + ' Hz (' + f1(W.pureMed) + ' deg/s). Der Gier-Regelkreis verstaerkt Stoerungen bei dieser Frequenz: Stoer-Empfindlichkeit ' + a.s.toFixed(2) + ' (ueber 1 = verstaerkt), aus den Stick-Bewegungen dieses Fluges gemessen (Kohaerenz ' + a.coh.toFixed(2) + ').', 'Die Ursache liegt in der Abstimmung: Gier-P, -I oder der Stop-Gain. Erster Schritt: Gier-P um ca. 10 % erhoehen (daempft die Resonanz) und im Verlauf pruefen.');
+        else if (c === 'ext') add('info', 'Heck', 'Pendeln kommt eher von aussen', 'Das Heck pendelt im reinen Schwebeflug bei ' + f1(W.f) + ' Hz (' + f1(W.pureMed) + ' deg/s). Der Gier-Regelkreis verstaerkt bei dieser Frequenz nicht, er daempft Stoerungen auf ' + f0(a.s * 100) + ' % (Stoer-Empfindlichkeit ' + a.s.toFixed(2) + ', aus den Stick-Bewegungen dieses Fluges gemessen, Kohaerenz ' + a.coh.toFixed(2) + ').', 'Das Pendeln wird also von aussen angeregt: Wind/Boeen, Spiel oder Reibung in Heckanlenkung und Pitchschieber, Heckriemen oder -welle. Mehr Gain daempft es nur begrenzt weiter - erst Mechanik pruefen und bei Windstille vergleichen.');
+        else add('info', 'Heck', 'Pendeln: Regelkreis verstaerkt leicht', 'Das Heck pendelt bei ' + f1(W.f) + ' Hz. Der Gier-Regelkreis daempft Stoerungen dort kaum (Stoer-Empfindlichkeit ' + a.s.toFixed(2) + ', 1 = weder daempfen noch verstaerken).', 'Teils Regelkreis, teils aeussere Ursache. Zuerst Mechanik und Wind ausschliessen, dann Gier-P in kleinen Schritten testen.');
+      } else R.wobDiag = { f: W.f, g: NaN, coh: a.coh, cls: 'na', src: 'none' };
+    }
+    return F;
+  }
+  var api = { analyze: analyze, findings: findings, at: at, classify: classify, RT: RT };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RFR = api;
+})(typeof self !== 'undefined' ? self : this);
+
 /* Baut die Diagramme (Charts.figure) aus Analyse-Ergebnis m und Plot-Daten P. */
 (function (root) {
   'use strict';
   var Ch = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./charts.js') : root.Charts, C = Ch.C;
   var CAP = {
+    step: 'Berechnet aus allen Flugabschnitten mit Stick-Bewegung (gemittelte Kreuzspektren Soll/Gyro). Links: wie die Achse einem Stick-Sprung folgt - steiler Anstieg = direkt, Spitze ueber 1 = Ueberschwingen. Rechts: wie stark die Achse Stick-Bewegungen je Frequenz folgt; gestrichelt 0,7 = Bandbreite. Unten: Werte unter 1 heissen, der Gier-Regelkreis daempft Stoerungen (Wind, Mechanik) bei dieser Frequenz; ueber 1 verstaerkt er sie. Nur Achsen mit ausreichender Messguete werden gezeigt.',
     overview: 'Oben Drehzahl gegen Ziel, darunter Strom/Spannung, ESC-Temperatur und wie viel du an den Sticks gemacht hast. Gelb = Hochlauf. Gestrichelte Linien: staerkster Ueberschwinger (orange) und staerkste Heck-Schwingung (lila).',
     governor: 'Links der groesste Drehzahl-Ausreisser im Detail (grau = Kollektiv-Stick). Rechts, wie oft welche Abweichung vom Ziel vorkam - logarithmisch, jede Stufe nach oben ist zehnmal mehr. Je steiler der Berg an der Null, desto besser haelt der Governor.',
     load: 'Zeigt, bei welcher Kollektivstellung die Drehzahl vom Ziel abweicht. Hohe orange Maxima bei niedrigem/negativem Kollektiv = Drehzahl schiesst bei Lastabnahme hoch (Hinweis auf F-Gain/Vorsteuerung). Rote Einbrueche bei hohem Kollektiv = Last/Leistungsreserve.',
@@ -2351,7 +2552,29 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
       { h: 170, panels: [{ title: 'Filter-Frequenzgang (0 dB = ungefiltert, -3 dB = 70 % Amplitude)', ylabel: 'Daempfung [dB]', xlabel: 'Frequenz [Hz]', xticks: true, ylim: [-40, 3], xlim: [0, nyq], series: s2, hlines: [{ y: -3, color: 'rgba(148,163,184,.6)', dash: 'dot' }], vlines: vl.filter(function (v) { return v.row !== 0; }).map(function (v) { return { x: v.x, color: v.color, dash: v.dash }; }), spans: sp }] }];
     Ch.figure(el, { caption: CAP.filter, rows: rows });
   }
-  var api = { overview: overview, governor: governor, load: load, yaw: yaw, spectro: spectro, hover: hover, vibSpectrum: vibSpectrum, filterMap: filterMap, vibLevel: vibLevel, govTerms: govTerms, servos: servos, power: power, battery: battery, CAP: CAP };
+  // Sprungantwort und Frequenzgang (nur linear auswertbare Achsen); onlyYaw = Heck-Reiter
+  function stepResp(el, m, P, onlyYaw) {
+    var R = m.sr; if (!R || !R.ok) return; var cols = [C.blue, C.green, C.purple], ss = [], fr = [], ok = 0;
+    R.ax.forEach(function (A, k) {
+      if (!A.ok || !A.lin || (onlyYaw && k !== 2)) return; ok++;
+      var t = new Float64Array(A.step.length); for (var i = 0; i < t.length; i++) t[i] = i / A.fs;
+      ss.push({ x: t, y: Float64Array.from(A.step), color: cols[k], width: 1.8, label: A.lab + ' (' + A.nw + ' Fenster)' });
+      var x = [], y = []; for (var j = 0; j < A.f.length && A.f[j] <= 15; j++) { x.push(A.f[j]); y.push(A.coh[j] >= 0.5 ? A.mag[j] : NaN); }
+      fr.push({ x: Float64Array.from(x), y: Float64Array.from(y), color: cols[k], width: 1.6, label: A.lab });
+    });
+    if (!ok) return;
+    var W = m.wob, vl = (W && W.ok && W.pureOk && isFinite(W.f)) ? [{ x: W.f, color: 'rgba(251,191,36,.9)', dash: 'dash', label: 'Heck-Pendeln ' + W.f.toFixed(1) + ' Hz' }] : [];
+    var rows = [{ h: 220, panels: [
+      { title: 'Sprungantwort (Stick-Sprung = 1)', ylabel: 'Gyro / Soll', xlabel: 'Zeit nach dem Sprung [s]', xlim: [0, 0.5], ylim: [-0.1, 1.6], series: ss, hlines: [{ y: 1, color: 'rgba(148,163,184,.7)' }] },
+      { title: 'Frequenzgang Soll \u2192 Gyro', ylabel: '|T|  (1 = folgt genau)', xlabel: 'Frequenz [Hz]', xlim: [0, 15], ylim: [0, 2.5], series: fr, hlines: [{ y: 1, color: 'rgba(148,163,184,.7)' }, { y: Math.SQRT1_2, color: 'rgba(148,163,184,.4)', dash: 'dot' }], vlines: vl }] }];
+    var Y = R.ax[2];
+    if (Y && Y.ok && Y.lin) {
+      var x2 = [], s2 = [], c2 = []; for (var q = 0; q < Y.f.length && Y.f[q] <= 15; q++) { x2.push(Y.f[q]); s2.push(Y.coh[q] >= 0.5 ? Y.sens[q] : NaN); c2.push(Y.coh[q]); }
+      rows.push({ h: 180, panels: [{ title: 'Gier: Stoer-Empfindlichkeit |1 - T| (ueber 1 = Stoerungen werden verstaerkt)', ylabel: 'Faktor', xlabel: 'Frequenz [Hz]', xlim: [0, 15], ylim: [0, 1.6], series: [{ x: Float64Array.from(x2), y: Float64Array.from(s2), color: C.orange, width: 1.8, label: 'Stoer-Empfindlichkeit' }, { x: Float64Array.from(x2), y: Float64Array.from(c2), color: 'rgba(148,163,184,.8)', width: 1, dash: 'dot', label: 'Kohaerenz (Messguete)' }], hlines: [{ y: 1, color: 'rgba(248,113,113,.7)' }], vlines: vl }] });
+    }
+    Ch.figure(el, { caption: CAP.step, rows: rows });
+  }
+  var api = { stepResp: stepResp, overview: overview, governor: governor, load: load, yaw: yaw, spectro: spectro, hover: hover, vibSpectrum: vibSpectrum, filterMap: filterMap, vibLevel: vibLevel, govTerms: govTerms, servos: servos, power: power, battery: battery, CAP: CAP };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Figures = api;
 })(typeof self !== 'undefined' ? self : this);
 
@@ -2373,7 +2596,9 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     var stp = A.pidParts(h.yaw_stop_gain), yp = A.pidParts(h.yawPID), gp = A.pidParts(h.govPID), rp = A.pidParts(h.rollPID), pp = A.pidParts(h.pitchPID);
     var p1 = NaN; if (m.vib && m.vib.ok && m.vib.peaks) m.vib.peaks.forEach(function (p) { if (p.n === 1) p1 = p.ampR || p.ampA; });
     var te = m.tailend && m.tailend.ok ? m.tailend : null;
-    return {
+    var Y = m.sr && m.sr.ok && m.sr.ax && m.sr.ax[2] && m.sr.ax[2].ok && m.sr.ax[2].lin ? m.sr.ax[2] : null, ysr = {};
+    if (Y && root.RFR) for (var gf = 15; gf <= 50; gf += 5) { var av = root.RFR.at(Y, gf / 10); ysr['ys' + gf] = av.coh >= 0.6 ? av.s : NaN; }
+    var rec = {
       id: craft + '|' + ts, craft: craft, ts: ts, name: it.name,
       par: { stopCW: stp[0], stopCCW: stp[1], yawP: yp[0], yawI: yp[1], yawD: yp[2], yawF: yp[3], govP: gp[0], govI: gp[1], govF: gp[3], rollF: rp[3], pitchF: pp[3] },
       met: {
@@ -2383,6 +2608,9 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
         hfRoll: (m.vib && m.vib.ok && m.vib.hfA) ? m.vib.hfA[0] : NaN, p1: p1, typeN: m.demand ? ({ 'Schwebeflug': 0, 'Manoever': 1, 'hart': 2 }[m.demand.type]) : NaN, vcell: m.hasElec ? num(m.v_min_cell) : NaN, rInt: (m.hasElec && isFinite(m.r_int)) ? m.r_int * 1000 / m.cells : NaN, flight: num(m.flight_s)
       }
     };
+    Object.keys(ysr).forEach(function (k) { rec.met[k] = ysr[k]; });
+    if (Y) { rec.met.yT50 = Y.t50 * 1000; rec.met.yOS = Y.os; rec.met.ySS = Y.ss * 100; rec.met.yResG = isFinite(Y.resF) ? Y.resG : NaN; }
+    return rec;
   }
   function clean(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = isFinite(o[k]) ? o[k] : null; }); return r; }
   function revive(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k] === null ? NaN : o[k]; }); return r; }
@@ -2405,6 +2633,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
   var PAR = [['yawI', 'Gier-I', 'wobP', 'Heck-Pendeln im reinen Schwebeflug', 1, ' \u00b0/s'], ['yawP', 'Gier-P', 'wobP', 'Heck-Pendeln im reinen Schwebeflug', 1, ' \u00b0/s'], ['yawD', 'Gier-D', 'wobP', 'Heck-Pendeln im reinen Schwebeflug', 1, ' \u00b0/s'],
     ['yawI', 'Gier-I', 'stopRest', 'Restdrehung nach Gier-Stopp', 1, ''], ['yawP', 'Gier-P', 'stopRest', 'Restdrehung nach Gier-Stopp', 1, ''],
     ['stopCW', 'Stop-Gain cw', 'stopRest', 'Restdrehung nach Gier-Stopp', 1, ''], ['stopCCW', 'Stop-Gain ccw', 'stopRest', 'Restdrehung nach Gier-Stopp', 1, ''],
+    ['yawP', 'Gier-P', 'yOS', 'Ueberschwingen der Gier-Sprungantwort', 1, ' %'], ['yawI', 'Gier-I', 'yOS', 'Ueberschwingen der Gier-Sprungantwort', 1, ' %'],
     ['govP', 'Governor-P', 'pend', 'Drehzahl-Pendeln', 1, ' % der Fenster'], ['govF', 'Governor-F', 'over', 'Ueberschwinger/min', 1, ''], ['govI', 'Governor-I', 'band', 'Zeit im \u00b120-U/min-Band', 0, ' %']];
   var TYPE = ['Schwebeflug', 'Manoever', 'hart'];
   function notes(list) {
@@ -2473,7 +2702,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     var r = makeRec(it); if (!r) return '';
     var list = forCraft(r.craft);
     if (list.length < 2) return '<p class="small">Das ist die erste gespeicherte Messung fuer <b>' + esc(r.craft) + '</b>. Lade nach jeder Aenderung ein weiteres Log (auch mehrere Dateien auf einmal): Hier erscheint dann der Verlauf und die Wirkung deiner Aenderungen. Die Werte bleiben nur in diesem Browser/dieser App gespeichert.</p><p><button class="btn" id="histclear">Verlauf l&ouml;schen</button></p><p><button class="btn" id="histexp">Verlauf exportieren</button> <button class="btn" id="histcopy">JSON kopieren</button> <label class="btn" style="cursor:pointer">Verlauf importieren<input id="histimp" type="file" accept=".json,application/json" style="display:none"></label> <span id="histmsg" class="small"></span></p>';
-    var cols = [['Nr.', null], ['Log', null], ['Profil', function (x) { return isFinite(x.met.typeN) ? TYPE[x.met.typeN] : '-'; }], ['Gier-P/I', function (x) { return cell(x.par.yawP, 0) + ' / ' + cell(x.par.yawI, 0); }], ['Gov-P', function (x) { return cell(x.par.govP, 0); }], ['Heck ruhig °/s', function (x) { return cell(x.met.wobP, 1); }], ['Stopp-Rest %', function (x) { return isFinite(x.met.stopRest) ? (x.met.stopRest * 100).toFixed(0) : '-'; }], ['Heck am Anschlag %', function (x) { return cell(x.met.tail, 2); }],
+    var cols = [['Nr.', null], ['Log', null], ['Profil', function (x) { return isFinite(x.met.typeN) ? TYPE[x.met.typeN] : '-'; }], ['Gier-P/I', function (x) { return cell(x.par.yawP, 0) + ' / ' + cell(x.par.yawI, 0); }], ['Gov-P', function (x) { return cell(x.par.govP, 0); }], ['Heck ruhig °/s', function (x) { return cell(x.met.wobP, 1); }], ['Stopp-Rest %', function (x) { return isFinite(x.met.stopRest) ? (x.met.stopRest * 100).toFixed(0) : '-'; }], ['Heck am Anschlag %', function (x) { return cell(x.met.tail, 2); }], ['Gier 50 % ms', function (x) { return cell(x.met.yT50, 0); }], ['Gier Ueberschw. %', function (x) { return cell(x.met.yOS, 0); }],
       ['Hochlauf s', function (x) { return cell(x.met.spool, 1); }], ['Band ±20 %', function (x) { return cell(x.met.band, 0); }], ['Ueberschw./min', function (x) { return cell(x.met.over, 0); }], ['Pendeln %', function (x) { return cell(x.met.pend, 1); }], ['Innenwid. mΩ/Zelle', function (x) { return cell(x.met.rInt, 1); }], ['Roll-Vib. °/s', function (x) { return cell(x.met.hfRoll, 1); }], ['1P roh °/s', function (x) { return cell(x.met.p1, 1); }]];
     var th = '<tr>' + cols.map(function (c) { return '<th>' + c[0] + '</th>'; }).join('') + '</tr>';
     var tr = list.map(function (x, i) {
@@ -2498,7 +2727,21 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
       { h: 190, panels: [P('Governor', '% bzw. 1/min', ser('pend', C.purple, 1, 'Pendeln %').concat(ser('over', C.yellow, 1, 'Ueberschwinger/min'))), P('Akku', 'mOhm je Zelle', ser('rInt', C.green, 1, 'Innenwiderstand mOhm/Zelle'))] }];
     Ch.figure(el, { title: 'Verlauf ueber ' + n + ' Fluege (' + r.craft + ')', caption: 'Jeder Punkt ist ein gespeichertes Log (Nr. wie in der Tabelle). Gelb gestrichelt: dort wurde ein Parameter geaendert. Fluege mit unterschiedlichem Flugprofil (Spalte Profil) sind nur eingeschraenkt vergleichbar. Gruene Linie links oben: Richtwert 2,5 deg/s.', rows: rows });
   }
-  var api = { exportJson: exportJson, importJson: importJson, trendFig: trendFig, store: store, adapt: adapt, tabHtml: tabHtml, clear: clear, makeRec: makeRec };
+  // Ursache des Heck-Pendelns aus einem anderen Flug mit gleichen Gier-Einstellungen (wenn dieser Flug zu wenig Stick-Anregung hat)
+  function wobCause(it) {
+    var m = it.m, W = m && m.wob, r = makeRec(it); if (!r || !W || !W.ok || !W.pureOk || !(W.pureMed >= 2.5) || !isFinite(W.f)) return null;
+    var D = m.sr && m.sr.wobDiag; if (D && D.src === 'log') return null;
+    var fq = Math.min(5, Math.max(1.5, W.f)), g0 = Math.floor(fq * 2) * 5, g1 = Math.min(50, g0 + 5), u = (fq * 10 - g0) / 5, sOf = function (x) { var a = x.met['ys' + g0], b = x.met['ys' + g1]; return isFinite(a) && isFinite(b) ? a + u * (b - a) : (u < 0.5 ? a : b); }, same = ['yawP', 'yawI', 'yawD', 'stopCW', 'stopCCW'];
+    var cand = forCraft(r.craft).filter(function (x) { return x.id !== r.id && isFinite(sOf(x)) && same.every(function (p) { return x.par[p] === r.par[p] || (!isFinite(x.par[p]) && !isFinite(r.par[p])); }); });
+    if (!cand.length) return { sev: 'info', area: 'Heck', title: 'Ursache des Pendelns hier nicht bestimmbar', obs: 'Das Heck pendelt im reinen Schwebeflug bei ' + f1(W.f) + ' Hz (' + f1(W.pureMed) + ' deg/s). In diesem Flug gab es zu wenig Gier-Stickbewegung, um den Regelkreis zu vermessen, und im Verlauf gibt es keinen Flug mit denselben Gier-Einstellungen.', todo: 'Mit denselben Einstellungen einen Flug mit einigen Pirouetten und Gier-Stopps loggen. Dann zeigt der Analyzer, ob der Regelkreis das Pendeln verstaerkt oder ob es von aussen kommt.' };
+    cand.sort(function (a, b) { return Math.abs(a.ts - r.ts) - Math.abs(b.ts - r.ts); }); var c = cand[0], s = sOf(c), cls = root.RFR ? root.RFR.classify(s) : 'na';
+    var when = new Date(c.ts).toLocaleString('de-DE', { timeZone: 'UTC', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    var obs = 'Das Heck pendelt im reinen Schwebeflug bei ' + f1(W.f) + ' Hz (' + f1(W.pureMed) + ' deg/s). Dieser Flug hat zu wenig Stick-Anregung; gemessen wurde der Regelkreis im Flug vom ' + when + ' mit denselben Gier-Einstellungen: Stoer-Empfindlichkeit bei ' + f1(fq) + ' Hz = ' + s.toFixed(2) + ' (ueber 1 = verstaerkt).';
+    if (cls === 'loop') return { sev: 'hint', area: 'Heck', title: 'Pendeln kommt aus dem Gier-Regelkreis (aus Vergleichsflug)', obs: obs, todo: 'Die Ursache liegt in der Abstimmung: Gier-P, -I oder Stop-Gain. Erster Schritt: Gier-P um ca. 10 % erhoehen und im Verlauf pruefen.' };
+    if (cls === 'ext') return { sev: 'info', area: 'Heck', title: 'Pendeln kommt eher von aussen (aus Vergleichsflug)', obs: obs + ' Der Regelkreis daempft dort also, er verstaerkt nicht.', todo: 'Wahrscheinlich Wind/Boeen oder Mechanik (Spiel/Reibung in Heckanlenkung, Pitchschieber, Riemen, Welle). Gains aendern hilft wenig - erst Mechanik pruefen und bei Windstille vergleichen.' };
+    return { sev: 'info', area: 'Heck', title: 'Pendeln: Regelkreis daempft kaum (aus Vergleichsflug)', obs: obs, todo: 'Teils Regelkreis, teils aeussere Ursache. Zuerst Mechanik und Wind ausschliessen, dann Gier-P in kleinen Schritten testen.' };
+  }
+  var api = { wobCause: wobCause, exportJson: exportJson, importJson: importJson, trendFig: trendFig, store: store, adapt: adapt, tabHtml: tabHtml, clear: clear, makeRec: makeRec };
   root.RFH = api;
 })(typeof self !== 'undefined' ? self : this);
 
@@ -2689,13 +2932,14 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     var sub = '<div class="sub">Flugphase ' + m.flight_s.toFixed(0) + ' s | Ziel ' + m.target.toFixed(0) + ' U/min (' + (m.target_fixed ? 'fest' : 'variabel') + ')' + (m.hasElec ? ' | ' + m.mah.toFixed(0) + ' mAh' : '') + (m.demand ? ' | Flugprofil: ' + m.demand.type : '') + '</div>';
     var f = function (fn) { return function (el) { fn(el, m, P); }; };
     add('Übersicht', it.sev, sub + kpis(m) + fazitHtml(F) + '<div class="cards">' + cardsFor(F) + '</div><div class="figs"></div><h3>Signal / Telemetrie</h3>' + block(F, ['Signal', 'Log']), [f(Fg.overview)]);
-    add('Heck', sevOf(F, ['Heck']), block(F, ['Heck']) + '<div class="figs"></div>', [f(Fg.yaw), f(Fg.spectro)]);
+    var wc = window.RFH && RFH.wobCause ? RFH.wobCause(it) : null, FH = wc ? F.concat([wc]) : F;
+    add('Heck', sevOf(FH, ['Heck']), block(FH, ['Heck']) + '<div class="figs"></div>', [f(Fg.yaw), function (el) { Fg.stepResp(el, m, P, true); }, f(Fg.spectro)]);
     add('Governor', sevOf(F, ['Governor', 'ESC/Telemetrie']), block(F, ['Governor', 'ESC/Telemetrie']) + (it.GR && it.GR.length ? '<h3>Governor-PID-Empfehlungen</h3>' + pidHtml(it.GR) : '') + '<div class="figs"></div>', [f(Fg.governor), f(Fg.load), f(Fg.govTerms)]);
     add('Antrieb', sevOf(F, ['Antrieb', 'ESC']), block(F, ['Antrieb', 'ESC']) + '<div class="figs"></div>', [f(Fg.power)]);
     if (m.hasElec) add('Akku', sevOf(F, ['Akku']), block(F, ['Akku']) + '<div class="figs"></div>', [f(Fg.battery)]);
     add('Servos', sevOf(F, ['Servos']), block(F, ['Servos']) + '<div class="figs"></div>', [f(Fg.servos)]);
     add('Vibration', sevOf(F, ['Hover', 'Vibration']), block(F, ['Vibration', 'Hover']) + (it.VR && it.VR.length ? '<h3>Filter-Empfehlungen</h3>' + pidHtml(it.VR) : '') + filterHtml(m.vib) + vibTable(m.vib) + '<div class="figs"></div>', [f(Fg.filterMap), f(Fg.vibSpectrum), f(Fg.vibLevel), f(Fg.hover)]);
-    add('PID & Filter', R.length ? 'hint' : 'ok', "<p class='small'>Basierend auf den gemessenen Werten dieses Fluges. Immer nur einen Parameter pro Flug aendern.</p>" + (F.some(function (x) { return x.area === 'Regelung'; }) ? block(F, ['Regelung']) : '') + cfgPid(it) + (m.vib && m.vib.ok && m.vib.fm ? cfgPanels(m.vib) : '') + '<h3>Begruendung</h3>' + pidHtml(R, 1) + cliBlock(it));
+    add('PID & Filter', R.length ? 'hint' : 'ok', "<p class='small'>Basierend auf den gemessenen Werten dieses Fluges. Immer nur einen Parameter pro Flug aendern.</p>" + (F.some(function (x) { return x.area === 'Regelung'; }) ? block(F, ['Regelung']) : '') + cfgPid(it) + (m.vib && m.vib.ok && m.vib.fm ? cfgPanels(m.vib) : '') + '<h3>Begruendung</h3>' + pidHtml(R, 1) + cliBlock(it) + '<div class="figs"></div>', [f(Fg.stepResp)]);
     var hh = (window.RFH ? RFH.tabHtml(it) : ''); if (hh) add('Verlauf', 'none', hh, [function (el) { RFH.trendFig(el, it); }]);
     add('Einstellungen', 'none', '<h3>Einstellungen aus dem Log</h3>' + settingsTable(m.hdr || {}) + '<h3>Alle Kennzahlen</h3>' + detailTable(m));
     return tabs;

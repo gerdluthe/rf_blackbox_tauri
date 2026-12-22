@@ -65,6 +65,9 @@ jobs:
         working-directory: android-app
       - run: npx cap add android
         working-directory: android-app
+      - name: Heli-USB-Modul einbauen
+        run: bash native/install.sh
+        working-directory: android-app
       - run: npx cap sync android
         working-directory: android-app
       - run: ./gradlew assembleDebug

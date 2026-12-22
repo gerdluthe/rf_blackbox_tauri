@@ -34,6 +34,16 @@ xattr -cr "/Applications/Rotorflight Log Analyzer.app"
 
 Die Zellenzahl wird automatisch erkannt. Bei Bedarf oben unter „Zellen" fest einstellen.
 
+## Logs am Handy direkt vom Heli holen (Android)
+
+In der Android-App gibt es oben den Knopf „Heli per USB". Regler per OTG-Kabel ans Handy anschließen, dann:
+
+1. „Heli per USB" antippen. Die App zeigt den Regler und seinen Modus.
+2. Im seriellen Modus „In Massenspeicher-Modus schalten" antippen. Der Regler startet als Laufwerk neu.
+3. „Log vom Laufwerk öffnen" und im Dateidialog das USB-Laufwerk wählen.
+
+Erscheint das Laufwerk nicht, meldet „USB neu verbinden" den Regler neu an, wie Abziehen und Wiederanstecken (ohne Root). Bei vielen Oppo- und OnePlus-Handys muss außerdem die OTG-Verbindung in den Einstellungen eingeschaltet sein.
+
 ## Was ausgewertet wird
 
 - **Heck:** Pendeln im Schwebeflug, Einrasten nach Gier-Stopps, Servo am Anschlag, Ursache des Pendelns (Regelkreis oder äußere Anregung)
@@ -84,7 +94,7 @@ Android: Der Ordner `android-app` enthält nur die Capacitor-Konfiguration. `www
 |---|---|
 | `www/index.html` | die komplette App in einer Datei (Decoder, Analyse, Oberfläche) |
 | `src-tauri/` | Desktop-Hülle für Windows und macOS (Tauri 2) |
-| `android-app/` | Android-Hülle (Capacitor) |
+| `android-app/` | Android-Hülle (Capacitor), in `native/` das USB-Modul für „Heli per USB" |
 | `.github/workflows/` | Build- und Release-Workflow |
 | `docs/` | Bilder für diese Seite |
 

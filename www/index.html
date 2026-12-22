@@ -243,8 +243,21 @@ th{background:var(--raise)!important;color:var(--mut)!important}
 .find>b{display:inline}.find .farea{color:var(--dim);font-size:12.5px;margin-left:10px}
 .todo b{font-size:inherit!important;font-weight:600!important;color:var(--txt)}
 @media(max-width:700px){.kpi span{font-size:23px!important}.kpi{padding:12px 10px!important}.frow{grid-template-columns:10px 70px 1fr;gap:8px}.v-title{font-size:27px!important}#hero{margin-top:18px!important}}
+
+/* Heli per USB (Android) */
+#hudlg{background:var(--raise);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:20px 22px;width:min(560px,calc(100vw - 32px));max-height:85vh;overflow:auto}
+#hudlg::backdrop{background:rgba(8,12,16,.7)}
+.huhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.huhead h2{border:0!important;padding:0!important;margin:0;font-size:22px;font-stretch:85%;font-weight:700}
+.hudev{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:14px 0}
+.hum{font-size:13px;margin-top:3px;color:var(--mut)}.hum.m-msc{color:var(--ok)}.hum.m-serial{color:var(--info)}
+.hub{display:flex;gap:8px;flex-wrap:wrap}
+.hu-empty{color:var(--mut)}
+.humsg{min-height:1.4em;color:var(--mut)}.humsg.bad{color:var(--warn)}
+.hufoot{border-top:1px solid var(--line);padding-top:12px;margin-bottom:8px}
+#hudlg details{color:var(--mut)}#hudlg summary{cursor:pointer;color:var(--txt);font-size:14px}
 </style></head><body>
-<div class="top"><div class="brand"><svg style="width:44px;height:44px" viewBox="0 0 200 200" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="#60a5fa" stop-opacity=".02"/><stop offset=".8" stop-color="#8b5cf6" stop-opacity=".10"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".28"/></radialGradient></defs><g stroke="url(#g)" stroke-width="3" stroke-linecap="round"><path d="M86 78 V122"/><path d="M114 78 V122"/><path d="M80 78 H92"/><path d="M108 78 H120"/><path d="M80 122 H92"/><path d="M108 122 H120"/></g><rect x="97.5" y="116" width="5" height="68" rx="2.5" fill="url(#g)"/><path d="M100 150 L109 176 L100 172 Z" fill="url(#g)" opacity=".8"/><ellipse cx="100" cy="98" rx="15" ry="32" fill="url(#g)"/><ellipse cx="100" cy="84" rx="8" ry="13" fill="#0e1424" opacity=".55"/><g class="tr"><rect x="98.8" y="170" width="2.4" height="30" rx="1.2" fill="#c4b5fd"/><rect x="85" y="184.8" width="30" height="2.4" rx="1.2" fill="#c4b5fd"/></g><g class="mr"><circle cx="100" cy="100" r="92" fill="url(#disc)" stroke="#8da2ff" stroke-opacity=".35" stroke-dasharray="3 6"/><rect x="8" y="96.5" width="184" height="7" rx="3.5" fill="url(#g)"/><rect x="8" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><rect x="166" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><circle cx="100" cy="100" r="7" fill="#e6ebf5"/><circle cx="100" cy="100" r="3" fill="#0e1424"/></g></svg><div><h1>Rotorflight Log Analyzer</h1><small>Blackbox-Auswertung, offline, <span class="ver">v2.7.0</span></small></div></div>
+<div class="top"><div class="brand"><svg style="width:44px;height:44px" viewBox="0 0 200 200" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="#60a5fa" stop-opacity=".02"/><stop offset=".8" stop-color="#8b5cf6" stop-opacity=".10"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".28"/></radialGradient></defs><g stroke="url(#g)" stroke-width="3" stroke-linecap="round"><path d="M86 78 V122"/><path d="M114 78 V122"/><path d="M80 78 H92"/><path d="M108 78 H120"/><path d="M80 122 H92"/><path d="M108 122 H120"/></g><rect x="97.5" y="116" width="5" height="68" rx="2.5" fill="url(#g)"/><path d="M100 150 L109 176 L100 172 Z" fill="url(#g)" opacity=".8"/><ellipse cx="100" cy="98" rx="15" ry="32" fill="url(#g)"/><ellipse cx="100" cy="84" rx="8" ry="13" fill="#0e1424" opacity=".55"/><g class="tr"><rect x="98.8" y="170" width="2.4" height="30" rx="1.2" fill="#c4b5fd"/><rect x="85" y="184.8" width="30" height="2.4" rx="1.2" fill="#c4b5fd"/></g><g class="mr"><circle cx="100" cy="100" r="92" fill="url(#disc)" stroke="#8da2ff" stroke-opacity=".35" stroke-dasharray="3 6"/><rect x="8" y="96.5" width="184" height="7" rx="3.5" fill="url(#g)"/><rect x="8" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><rect x="166" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><circle cx="100" cy="100" r="7" fill="#e6ebf5"/><circle cx="100" cy="100" r="3" fill="#0e1424"/></g></svg><div><h1>Rotorflight Log Analyzer</h1><small>Blackbox-Auswertung, offline, <span class="ver">v2.8.0</span></small></div></div>
 <label class="btn go" style="cursor:pointer"><input id="file" type="file" accept=".bbl,.BBL" multiple style="display:none"><span id="fname">Log-Datei w&auml;hlen &hellip;</span></label>
 <label class="l">Zellen</label><input id="cells" type="number" min="0" max="14" value="0" style="width:60px" title="0 = automatisch">
 <select id="flight" style="display:none"></select></div>
@@ -3119,6 +3132,51 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     if (!e.target || e.target.id !== 'histimp' || !e.target.files || !e.target.files[0] || !window.RFH) return;
     var fr = new FileReader(); fr.onload = function () { var r = RFH.importJson(String(fr.result)); if (r.ok) { render(); var s = document.getElementById('histmsg'); if (s) s.textContent = r.added + ' Fluege importiert (gesamt ' + r.total + ').'; } else { var s2 = document.getElementById('histmsg'); if (s2) s2.textContent = r.error; } }; fr.readAsText(e.target.files[0]);
   });
+  /* Heli-USB (nur Android-App): Regler finden, in den Massenspeicher-Modus schalten, USB neu verbinden */
+  var HU = (function () { try { var C = window.Capacitor; if (!C || !(C.isNativePlatform ? C.isNativePlatform() : C.platform === 'android')) return null; return (C.Plugins && C.Plugins.HeliUsb) || (C.registerPlugin ? C.registerPlugin('HeliUsb') : null); } catch (e) { return null; } })();
+  var MODE = { msc: 'Massenspeicher (Laufwerk)', serial: 'Seriell (Configurator-Modus)', dfu: 'Bootloader (DFU)', other: 'anderes USB-Gerät' };
+  function hx(n) { return ('000' + n.toString(16).toUpperCase()).slice(-4); }
+  function huMsg(t, bad) { var s = $('humsg'); if (s) { s.textContent = t; s.className = 'humsg' + (bad ? ' bad' : ''); } }
+  function huList() {
+    var box = $('hulist'); if (!box || !HU) return; box.innerHTML = '<p class="small">Suche ...</p>';
+    HU.list().then(function (r) {
+      var d = r.devices || [];
+      if (d.some(function (x) { return x.mode === 'msc'; })) huMsg('Laufwerk erkannt. „Log vom Laufwerk öffnen“ und im Dateidialog das USB-Laufwerk wählen.');
+      if (!d.length) { box.innerHTML = '<p class="hu-empty">Kein USB-Gerät gefunden. Regler per OTG-Kabel anschließen und mit Strom versorgen (USB allein reicht bei den meisten Reglern), dann „Neu suchen“.</p>'; return; }
+      box.innerHTML = d.map(function (x) {
+        var b = '';
+        if (x.mode === 'serial') b += '<button class="btn go" data-hu="msc" data-id="' + x.id + '">In Massenspeicher-Modus schalten</button>';
+        if (x.mode === 'msc') b += '<button class="btn go" data-hu="open">Log vom Laufwerk öffnen</button>';
+        if (r.resetAvailable) b += '<button class="btn" data-hu="reset" data-id="' + x.id + '">USB neu verbinden</button>';
+        return '<div class="hudev"><div><b>' + esc(x.name || 'USB-Gerät') + '</b><span class="small"> ' + esc(x.maker || '') + ' (' + hx(x.vid) + ':' + hx(x.pid) + ')</span><div class="hum m-' + x.mode + '">' + MODE[x.mode] + '</div></div><div class="hub">' + b + '</div></div>';
+      }).join('');
+    }, function (e) { box.innerHTML = '<p class="hu-empty">Geräteliste nicht lesbar: ' + esc(e && e.message || e) + '</p>'; });
+  }
+  function huOpen() {
+    var dl = $('hudlg'); if (!dl) return; huMsg(''); huList();
+    if (dl.showModal) dl.showModal(); else dl.setAttribute('open', '');
+  }
+  if (HU) {
+    var top = document.querySelector('.top'), hb = document.createElement('button');
+    hb.className = 'btn'; hb.id = 'hubtn'; hb.textContent = 'Heli per USB'; top.insertBefore(hb, top.children[2] || null);
+    var dlg = document.createElement('dialog'); dlg.id = 'hudlg';
+    dlg.innerHTML = '<div class="huhead"><h2>Heli per USB</h2><button class="btn" data-hu="close">Schließen</button></div>' +
+      '<p class="small">Der Regler zeigt seine Logs als Laufwerk, wenn er im Massenspeicher-Modus startet. Danach die .bbl-Datei vom Laufwerk öffnen.</p>' +
+      '<div id="hulist"></div><p id="humsg" class="humsg"></p>' +
+      '<div class="hufoot"><button class="btn" data-hu="scan">Neu suchen</button></div>' +
+      '<details><summary>Wenn das Laufwerk nicht erscheint</summary><ul class="small"><li>„USB neu verbinden“ antippen: das Handy meldet den Regler neu an, wie ein Abziehen und Wiederanstecken.</li><li>Bei vielen Oppo- und OnePlus-Handys muss die OTG-Verbindung in den Einstellungen eingeschaltet sein. Sie schaltet sich nach einiger Zeit ohne Nutzung von selbst wieder ab.</li><li>Den Regler zusätzlich mit dem Flugakku versorgen, wenn das Handy über USB nicht genug Strom liefert.</li><li>Zurück in den normalen Modus: Kabel abziehen oder Akku trennen.</li></ul></details>';
+    document.body.appendChild(dlg);
+    hb.addEventListener('click', huOpen);
+    dlg.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-hu]'); if (!t) { if (e.target === dlg) dlg.close(); return; }
+      var a = t.getAttribute('data-hu'), id = +t.getAttribute('data-id');
+      if (a === 'close') dlg.close();
+      if (a === 'scan') huList();
+      if (a === 'open') { dlg.close(); $('file').click(); }
+      if (a === 'msc') { huMsg('Befehl wird gesendet ...'); HU.toMassStorage({ id: id }).then(function () { huMsg('Der Regler startet als Laufwerk neu. Einen Moment ...'); setTimeout(huList, 4000); }, function (er) { huMsg(String(er && er.message || er), true); }); }
+      if (a === 'reset') { huMsg('USB wird neu verbunden ...'); HU.reset({ id: id }).then(function () { huMsg('Neu verbunden. Das Laufwerk erscheint nach wenigen Sekunden.'); setTimeout(huList, 3000); }, function (er) { huMsg(String(er && er.message || er), true); }); }
+    });
+  }
   function jump(name) { if (!TABS) return; for (var i = 0; i < TABS.length; i++) if (TABS[i].title === name) { TAB = i; render(); return; } }
   $('body').addEventListener('click', function (e) { var g = e.target.closest && e.target.closest('[data-tab]'); if (g) jump(g.getAttribute('data-tab')); });
   $('body').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('seg')) { e.preventDefault(); jump(e.target.getAttribute('data-tab')); } });

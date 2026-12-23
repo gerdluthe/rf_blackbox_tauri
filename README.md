@@ -48,10 +48,11 @@ Erscheint das Laufwerk nicht, meldet „USB neu verbinden" den Regler neu an, wi
 
 - **Heck:** Pendeln im Schwebeflug, Einrasten nach Gier-Stopps, Servo am Anschlag, Ursache des Pendelns (Regelkreis oder äußere Anregung)
 - **Regelung:** Sprungantwort und Frequenzgang je Achse, Resonanzen, Stör-Empfindlichkeit
+- **Flugmodus:** Abschnitte im Winkel-, Horizont- oder Rettungsmodus werden erkannt und bei Roll/Nick nicht als Regelfehler gewertet
 - **Governor:** Hochlauf, Drehzahl-Band, Überschwinger, Pendeln, Reaktion auf Kollektiv-Wechsel, Vorschläge für die Governor-PIDs
 - **Antrieb und ESC:** Leistungsreserve, Temperatur
 - **Akku:** Spannungseinbruch, Verbrauch, Innenwiderstand je Zelle
-- **Vibration:** Spektrum vor und nach den Filtern, Rotor-Harmonische (1P, 2P …), Filter-Karte mit aktuellen und vorgeschlagenen Filtern
+- **Vibration:** Spektrum vor und nach den Filtern, Rotor-Harmonische (1P, 2P …), Heckrotor-Erkennung, Filter-Karte mit aktuellen und vorgeschlagenen Filtern
 - **PID & Filter:** aktuelle Werte und Vorschläge in der Darstellung des Rotorflight Configurators, dazu die fertigen CLI-Befehle
 - **Verlauf:** Kennzahlen aller Flüge eines Helis mit Trenddiagrammen, Export und Import als JSON
 - **Bericht:** komplette Auswertung als eigenständige HTML-Datei speichern
@@ -59,7 +60,7 @@ Erscheint das Laufwerk nicht, meldet „USB neu verbinden" den Regler neu an, wi
 ## Hinweise und Grenzen
 
 - Die Vorschläge sind Hinweise aus den Messdaten, keine Garantie. Änderungen in kleinen Schritten testen.
-- Die CLI-Parameternamen sind aus Rotorflight abgeleitet und nicht für jede Firmware-Version geprüft. Meldet der Configurator „invalid name", den Wert im passenden Reiter des Configurators setzen.
+- Die CLI-Parameternamen sind gegen den Rotorflight-Quellcode 4.5 und 4.6 geprüft.
 - Getestet mit Logs von Rotorflight 4.5 und 4.6.
 - Der Verlauf wird nur auf dem jeweiligen Gerät gespeichert. Zum Übertragen auf ein anderes Gerät „Verlauf exportieren" nutzen.
 
@@ -72,8 +73,8 @@ Die Builds laufen über GitHub Actions (`.github/workflows/windows.yml`):
 
   ```
   git push
-  git tag v2.7.0
-  git push origin v2.7.0
+  git tag v2.9.0
+  git push origin v2.9.0
   ```
 
   Erst pushen, dann den Tag setzen, sonst baut GitHub den alten Stand.

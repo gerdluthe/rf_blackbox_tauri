@@ -4,7 +4,7 @@ Offline-Auswertung von Rotorflight-Blackbox-Logs (`.bbl`) für RC-Helikopter. Di
 
 Alles läuft lokal auf dem Gerät: kein Server, keine Anmeldung, kein Internet nötig.
 
-![Übersicht mit Rotorkreis, Desktop und Handy](docs/screenshot.png)
+![Standard- und Experten-Ansicht, Desktop und Handy](docs/screenshot.png)
 
 ## Download
 
@@ -28,11 +28,11 @@ xattr -cr "/Applications/Rotorflight Log Analyzer.app"
 ## Bedienung
 
 1. „Log-Datei wählen" antippen und eine oder mehrere `.bbl`-Dateien auswählen.
-2. Die Übersicht zeigt den Rotorkreis: ein Segment pro Bereich, farbig nach Zustand. Ein Klick auf ein Segment öffnet den passenden Reiter.
-3. In den Reitern stehen die Befunde mit Messwerten und einem konkreten Ansatz, dazu die Diagramme.
-4. Immer nur einen Parameter pro Flug ändern. Der Reiter „Verlauf" vergleicht die Flüge und zeigt, ob die Änderung geholfen hat.
+2. Die **Standard-Ansicht** zeigt in einfachen Worten, was gut läuft und was nicht, und nennt genau einen nächsten Schritt: was am Heli zu prüfen ist, welche Einstellung du änderst und wo sie im Configurator steht.
+3. Oben rechts auf **Experte** umschalten für Messwerte, Diagramme, alle Vorschläge und Hintergrundwissen zu jedem Befund. Die App merkt sich die Ansicht.
+4. Immer nur einen Parameter pro Flug ändern und das nächste Log öffnen. Der Vergleich mit dem Flug davor zeigt, ob es geholfen hat.
 
-Die Zellenzahl wird automatisch erkannt. Bei Bedarf oben unter „Zellen" fest einstellen.
+Die Zellenzahl wird automatisch erkannt. Bei Bedarf in der Experten-Ansicht oben unter „Zellen" fest einstellen.
 
 ## Logs am Handy direkt vom Heli holen (Android)
 
@@ -55,7 +55,7 @@ Erscheint das Laufwerk nicht, meldet „USB neu verbinden" den Regler neu an, wi
 - **Vibration:** Spektrum vor und nach den Filtern, Rotor-Harmonische (1P, 2P …), Heckrotor-Erkennung, Filter-Karte mit aktuellen und vorgeschlagenen Filtern
 - **PID & Filter:** aktuelle Werte und Vorschläge in der Darstellung des Rotorflight Configurators, dazu die fertigen CLI-Befehle
 - **Verlauf:** Kennzahlen aller Flüge eines Helis mit Trenddiagrammen, Export und Import als JSON
-- **Bericht:** komplette Auswertung als eigenständige HTML-Datei speichern
+- **Bericht:** Auswertung in der gewählten Ansicht als eigenständige HTML-Datei speichern
 
 ## Hinweise und Grenzen
 
@@ -73,8 +73,8 @@ Die Builds laufen über GitHub Actions (`.github/workflows/windows.yml`):
 
   ```
   git push
-  git tag v2.9.0
-  git push origin v2.9.0
+  git tag v3.0.0
+  git push origin v3.0.0
   ```
 
   Erst pushen, dann den Tag setzen, sonst baut GitHub den alten Stand.

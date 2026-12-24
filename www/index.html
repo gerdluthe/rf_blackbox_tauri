@@ -181,7 +181,7 @@ body{background:var(--bg)!important;font-family:"Archivo Variable",Archivo,"Sego
 /* Uebersicht: Rotorkreis + Urteil */
 .ov-head{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center;margin:8px 0 30px}
 .dial{width:260px;height:260px;overflow:visible}
-.dial .seg{cursor:pointer;outline:none}
+.dial .seg{cursor:pointer;outline:none}.dial .seg text{pointer-events:bounding-box}
 .dial .seg path{transition:opacity .15s,transform .15s;transform-origin:130px 130px}
 .dial .seg:hover path,.dial .seg:focus-visible path{transform:scale(1.04)}
 .dial .seg text{fill:var(--mut);font-size:10.5px;font-stretch:85%}
@@ -262,12 +262,85 @@ th{background:var(--raise)!important;color:var(--mut)!important}
 .next h3{margin:0 0 8px!important}.next p{margin:0 0 8px;max-width:60ch}.next ul{margin:0;padding-left:18px}.next li{margin:0 0 4px}
 .next code{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;margin-bottom:8px;user-select:all}
 @media(max-width:820px){.next{grid-template-columns:1fr;gap:18px}}
+
+/* Umschalter Standard / Experte */
+#mode{display:flex;margin-left:auto;background:var(--raise);border-radius:22px;padding:3px}
+#mode button{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;font-weight:550;padding:7px 16px;border-radius:19px;cursor:pointer;min-height:34px}
+#mode button:hover{color:var(--txt)}
+#mode button[aria-pressed=true]{background:var(--txt);color:var(--bg)}
+#cellbox{display:flex;gap:8px;align-items:center}
+.std #cellbox,.std #tabs{display:none!important}
+#msg.empty{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:46ch;margin:0 auto;text-align:center;font-size:16px;line-height:1.5}
+#msg.empty>b{font-size:26px;font-stretch:85%;font-weight:700;color:var(--txt);line-height:1.15}
+#msg.empty .modes{font-size:14px;color:var(--mut);margin-top:10px}#msg.empty .modes b{color:var(--txt)}
+@media(max-width:700px){#mode{margin-left:0;order:5;width:100%}#mode button{flex:1;min-height:40px}#msg.empty>b{font-size:23px}}
+
+/* Hintergrund (Experte) */
+.bg{max-width:80ch;margin-top:8px}.bg summary{cursor:pointer;color:var(--mut);font-size:13.5px;padding:4px 0}.bg summary:hover{color:var(--txt)}
+.bg p{border-left:2px solid var(--line);padding-left:14px;margin:4px 0 0!important}
+pre{margin:6px 0 0;font-size:12.5px;background:var(--bg);color:var(--txt);border:1px solid var(--line);padding:10px 14px;border-radius:6px;overflow-x:auto}
+
+/* Standard-Ansicht */
+.std .wrap{max-width:900px;margin:0 auto!important;font-size:16.5px;line-height:1.55}
+.std #hero{margin-top:26px!important}
+.std #hero h2{font-size:16px!important}
+.std .ov-head{grid-template-columns:320px 1fr;gap:28px;margin:4px 0 26px}
+.std .dial{width:320px;height:245px}
+.std .dial .seg text{font-size:13px;fill:#aab4c0}
+.std .dial .s-none path{opacity:1}
+.std .dial .s-ok path{opacity:.75}
+.std .dial .dn{font-size:46px}.std .dial .dl{font-size:14px}.std .dial .dgood{fill:var(--ok)}
+.std .v-kick{font-size:15.5px}
+.std .v-title{font-size:36px!important}
+.std .v-step{font-size:18px;line-height:1.5}
+.std h3{font-size:22px!important;font-stretch:86%;font-weight:680!important;color:var(--txt)!important;margin:0 0 14px!important;letter-spacing:0!important}
+.std h4{font-size:17.5px;font-weight:650;margin:0 0 4px;color:var(--txt)}
+.std p{margin:0 0 8px;max-width:62ch}
+.std .where{color:var(--mut);font-size:14.5px}
+.facts{display:flex;flex-wrap:wrap;gap:18px 40px;margin:0 0 34px;padding:0}
+.facts dt{color:var(--mut);font-size:14px}.facts dd{margin:0;font-size:20px;font-weight:620;font-stretch:90%}
+.facts small{display:block;font-size:14px;font-weight:500;font-stretch:100%;color:var(--mut)}
+.facts .s-ok{color:var(--ok)}.facts .s-hint{color:var(--hint)}.facts .s-warn{color:var(--warn)}
+.plan{background:var(--raise2);border-radius:22px;padding:28px 32px 20px;margin:0 0 40px}
+.plan ol{list-style:none;counter-reset:s;margin:0;padding:0}
+.plan ol>li{counter-increment:s;position:relative;padding:0 0 22px 50px}
+.plan ol>li:before{content:counter(s);position:absolute;left:0;top:-3px;width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:680;font-size:16px}
+.plan ul{margin:4px 0 8px;padding-left:20px}.plan ul li{margin:0 0 6px;max-width:60ch}
+.setv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;background:var(--bg);border-radius:14px;padding:14px 20px;margin:10px 0 12px}
+.sn{font-weight:550;max-width:34ch;line-height:1.35}.sv{display:flex;align-items:baseline;gap:12px;font-stretch:84%;white-space:nowrap}
+.so{color:var(--mut);font-size:24px}.sa{color:var(--mut);font-size:20px}.sv b{font-size:38px;font-weight:720;color:var(--ok);line-height:1}
+.cli{margin:0 0 6px}.cli summary{cursor:pointer;color:var(--mut);font-size:14.5px;padding:6px 0}.cli summary:hover{color:var(--txt)}
+.cli code{background:var(--bg);border-radius:8px;padding:8px 12px;font-size:14.5px;user-select:all;display:inline-block;margin:0 6px 6px 0;overflow-wrap:anywhere}
+.areas{margin-bottom:40px}
+.grp{border-radius:14px;background:var(--raise);margin:0 0 8px;overflow:hidden;scroll-margin:90px}
+.grp>summary,div.grp{display:grid;grid-template-columns:12px 92px 1fr auto 14px;gap:14px;align-items:center;padding:14px 18px}
+.grp>summary{cursor:pointer;list-style:none}.grp>summary::-webkit-details-marker{display:none}
+.grp>summary:hover{background:var(--raise2)}
+.grp>summary:after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.grp[open]>summary:after{transform:rotate(225deg) translate(-2px,-2px)}
+.grp i{width:12px;height:12px;border-radius:50%;background:var(--dim)}
+.grp.s-warn i{background:var(--warn)}.grp.s-hint i{background:var(--hint)}.grp.s-ok i{background:var(--ok)}
+.gn{color:var(--mut);font-size:15px}.gt{font-weight:550;line-height:1.35}.gt small{font-weight:400;color:var(--mut);font-size:14px}
+.gw{font-size:14px;color:var(--mut)}.s-warn .gw{color:var(--warn)}.s-hint .gw{color:var(--hint)}.s-ok .gw{color:var(--ok)}
+.gb{padding:4px 20px 14px 44px}.it{padding:10px 0}.it+.it{border-top:1px solid var(--line)}.it p{margin:2px 0 0}.it .do{color:var(--mut)}
+.also{color:var(--mut);font-size:15px;padding-top:8px}
+.cl{list-style:none;padding:0;margin:14px 0 0}.cl li{display:flex;justify-content:space-between;gap:20px;padding:11px 2px;border-top:1px solid var(--line);max-width:640px}
+.cl b{font-weight:600;color:var(--mut)}.c-g b{color:var(--ok)}.c-b b{color:var(--warn)}
+.cmp{margin-bottom:50px}.warnline{color:var(--hint)}
+@media(max-width:820px){.std .ov-head{grid-template-columns:1fr;gap:8px}.std .dial{width:290px;height:222px}}
+@media(max-width:700px){
+.std .wrap{padding:0 16px 50px!important;font-size:16px}.std .v-title{font-size:28px!important}.std .v-step{font-size:16.5px}
+.plan{padding:22px 18px 10px;border-radius:18px;margin-left:-6px;margin-right:-6px}.plan ol>li{padding-left:42px}.plan ol>li:before{width:29px;height:29px;font-size:15px}
+.setv{margin-left:-42px;padding:14px 16px}.sv b{font-size:34px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.facts dd{font-size:18px}
+.grp>summary,div.grp{grid-template-columns:12px 1fr auto 12px;gap:2px 12px;padding:12px 14px}.gn{grid-column:2}.gt{grid-column:2/4;grid-row:2}.gw{grid-column:3;grid-row:1}.grp>summary:after{grid-column:4;grid-row:1}
+.gb{padding:2px 16px 12px 38px}}
 </style></head><body>
-<div class="top"><div class="brand"><svg style="width:44px;height:44px" viewBox="0 0 200 200" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="#60a5fa" stop-opacity=".02"/><stop offset=".8" stop-color="#8b5cf6" stop-opacity=".10"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".28"/></radialGradient></defs><g stroke="url(#g)" stroke-width="3" stroke-linecap="round"><path d="M86 78 V122"/><path d="M114 78 V122"/><path d="M80 78 H92"/><path d="M108 78 H120"/><path d="M80 122 H92"/><path d="M108 122 H120"/></g><rect x="97.5" y="116" width="5" height="68" rx="2.5" fill="url(#g)"/><path d="M100 150 L109 176 L100 172 Z" fill="url(#g)" opacity=".8"/><ellipse cx="100" cy="98" rx="15" ry="32" fill="url(#g)"/><ellipse cx="100" cy="84" rx="8" ry="13" fill="#0e1424" opacity=".55"/><g class="tr"><rect x="98.8" y="170" width="2.4" height="30" rx="1.2" fill="#c4b5fd"/><rect x="85" y="184.8" width="30" height="2.4" rx="1.2" fill="#c4b5fd"/></g><g class="mr"><circle cx="100" cy="100" r="92" fill="url(#disc)" stroke="#8da2ff" stroke-opacity=".35" stroke-dasharray="3 6"/><rect x="8" y="96.5" width="184" height="7" rx="3.5" fill="url(#g)"/><rect x="8" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><rect x="166" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><circle cx="100" cy="100" r="7" fill="#e6ebf5"/><circle cx="100" cy="100" r="3" fill="#0e1424"/></g></svg><div><h1>Rotorflight Log Analyzer</h1><small>Blackbox-Auswertung, offline, <span class="ver">v2.9.0</span></small></div></div>
+<div class="top"><div class="brand"><svg style="width:44px;height:44px" viewBox="0 0 200 200" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="#60a5fa" stop-opacity=".02"/><stop offset=".8" stop-color="#8b5cf6" stop-opacity=".10"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".28"/></radialGradient></defs><g stroke="url(#g)" stroke-width="3" stroke-linecap="round"><path d="M86 78 V122"/><path d="M114 78 V122"/><path d="M80 78 H92"/><path d="M108 78 H120"/><path d="M80 122 H92"/><path d="M108 122 H120"/></g><rect x="97.5" y="116" width="5" height="68" rx="2.5" fill="url(#g)"/><path d="M100 150 L109 176 L100 172 Z" fill="url(#g)" opacity=".8"/><ellipse cx="100" cy="98" rx="15" ry="32" fill="url(#g)"/><ellipse cx="100" cy="84" rx="8" ry="13" fill="#0e1424" opacity=".55"/><g class="tr"><rect x="98.8" y="170" width="2.4" height="30" rx="1.2" fill="#c4b5fd"/><rect x="85" y="184.8" width="30" height="2.4" rx="1.2" fill="#c4b5fd"/></g><g class="mr"><circle cx="100" cy="100" r="92" fill="url(#disc)" stroke="#8da2ff" stroke-opacity=".35" stroke-dasharray="3 6"/><rect x="8" y="96.5" width="184" height="7" rx="3.5" fill="url(#g)"/><rect x="8" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><rect x="166" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><circle cx="100" cy="100" r="7" fill="#e6ebf5"/><circle cx="100" cy="100" r="3" fill="#0e1424"/></g></svg><div><h1>Rotorflight Log Analyzer</h1><small>Blackbox-Auswertung, offline, <span class="ver">v3.0.0</span></small></div></div>
 <label class="btn go" style="cursor:pointer"><input id="file" type="file" accept=".bbl,.BBL" multiple style="display:none"><span id="fname">Log-Datei w&auml;hlen &hellip;</span></label>
-<label class="l">Zellen</label><input id="cells" type="number" min="0" max="14" value="0" style="width:60px" title="0 = automatisch">
-<select id="flight" style="display:none"></select></div>
-<div id="layout"><div id="tabs"></div><div class="wrap"><div id="hero"></div><div id="body"><div id="msg" class="empty"><svg class="rotor" viewBox="0 0 200 200" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="#60a5fa" stop-opacity=".02"/><stop offset=".8" stop-color="#8b5cf6" stop-opacity=".10"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".28"/></radialGradient></defs><g stroke="url(#g)" stroke-width="3" stroke-linecap="round"><path d="M86 78 V122"/><path d="M114 78 V122"/><path d="M80 78 H92"/><path d="M108 78 H120"/><path d="M80 122 H92"/><path d="M108 122 H120"/></g><rect x="97.5" y="116" width="5" height="68" rx="2.5" fill="url(#g)"/><path d="M100 150 L109 176 L100 172 Z" fill="url(#g)" opacity=".8"/><ellipse cx="100" cy="98" rx="15" ry="32" fill="url(#g)"/><ellipse cx="100" cy="84" rx="8" ry="13" fill="#0e1424" opacity=".55"/><g class="tr"><rect x="98.8" y="170" width="2.4" height="30" rx="1.2" fill="#c4b5fd"/><rect x="85" y="184.8" width="30" height="2.4" rx="1.2" fill="#c4b5fd"/></g><g class="mr"><circle cx="100" cy="100" r="92" fill="url(#disc)" stroke="#8da2ff" stroke-opacity=".35" stroke-dasharray="3 6"/><rect x="8" y="96.5" width="184" height="7" rx="3.5" fill="url(#g)"/><rect x="8" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><rect x="166" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><circle cx="100" cy="100" r="7" fill="#e6ebf5"/><circle cx="100" cy="100" r="3" fill="#0e1424"/></g></svg>Tippe oben auf &bdquo;Log-Datei w&auml;hlen&ldquo; (.bbl) &ndash; die Auswertung startet sofort. Alles l&auml;uft lokal auf dem Ger&auml;t.</div></div></div></div>
+<span id="cellbox"><label class="l" for="cells">Zellen</label><input id="cells" type="number" min="0" max="14" value="0" style="width:60px" title="0 = automatisch"></span>
+<select id="flight" aria-label="Flug" style="display:none"></select><div id="mode" role="group" aria-label="Ansicht"><button data-mode="standard" aria-pressed="true">Standard</button><button data-mode="expert" aria-pressed="false">Experte</button></div></div>
+<div id="layout"><div id="tabs"></div><div class="wrap"><div id="hero"></div><div id="body"><div id="msg" class="empty"><svg class="rotor" viewBox="0 0 200 200" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><radialGradient id="disc"><stop offset="0" stop-color="#60a5fa" stop-opacity=".02"/><stop offset=".8" stop-color="#8b5cf6" stop-opacity=".10"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".28"/></radialGradient></defs><g stroke="url(#g)" stroke-width="3" stroke-linecap="round"><path d="M86 78 V122"/><path d="M114 78 V122"/><path d="M80 78 H92"/><path d="M108 78 H120"/><path d="M80 122 H92"/><path d="M108 122 H120"/></g><rect x="97.5" y="116" width="5" height="68" rx="2.5" fill="url(#g)"/><path d="M100 150 L109 176 L100 172 Z" fill="url(#g)" opacity=".8"/><ellipse cx="100" cy="98" rx="15" ry="32" fill="url(#g)"/><ellipse cx="100" cy="84" rx="8" ry="13" fill="#0e1424" opacity=".55"/><g class="tr"><rect x="98.8" y="170" width="2.4" height="30" rx="1.2" fill="#c4b5fd"/><rect x="85" y="184.8" width="30" height="2.4" rx="1.2" fill="#c4b5fd"/></g><g class="mr"><circle cx="100" cy="100" r="92" fill="url(#disc)" stroke="#8da2ff" stroke-opacity=".35" stroke-dasharray="3 6"/><rect x="8" y="96.5" width="184" height="7" rx="3.5" fill="url(#g)"/><rect x="8" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><rect x="166" y="96.5" width="26" height="7" rx="3.5" fill="#f472b6" opacity=".9"/><circle cx="100" cy="100" r="7" fill="#e6ebf5"/><circle cx="100" cy="100" r="3" fill="#0e1424"/></g></svg><b>W&auml;hle ein Log von deinem Flug.</b><span>Du erf&auml;hrst, was gut l&auml;uft, was nicht, und was du als N&auml;chstes &auml;nderst. Alles bleibt auf diesem Ger&auml;t.</span><span class="modes"><b>Standard</b> zeigt das Ergebnis und den n&auml;chsten Schritt. <b>Experte</b> zeigt zus&auml;tzlich Messwerte, Diagramme und Hintergr&uuml;nde. Oben kannst du jederzeit umschalten.</span></div></div></div></div>
 <script type="text/js-worker" id="wsrc">/* Rotorflight/Betaflight Blackbox (BBL) Parser - Nachbau der Logik von blackbox_decode (blackbox-tools).
    Liefert pro Log: header, names, n, cols{name: Float64Array}. Werte wie in der CSV von blackbox_decode (roh). */
 (function (root) {
@@ -591,7 +664,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     if (noTgt) { var hv = []; for (i = i0; i <= i1; i++) hv.push(hs[i]); hv.sort(function (a, b) { return a - b; }); var p90 = hv[Math.floor(hv.length * 0.9)]; var hh = hv.filter(function (x) { return x > 0.9 * p90; }); tgtMed = hh.length ? median(hh) : nanmax(hs); }
     else tgtMed = median(pos);
     if (pos.length) { var c2 = 0; pos.forEach(function (x) { if (Math.abs(x - tgtMed) <= 2) c2++; }); fixedFrac = c2 / pos.length; }
-    m.target = tgtMed; m.target_fixed = fixedFrac > 0.6;
+    m.target = tgtMed; m.target_fixed = fixedFrac > 0.6; m.no_target = noTgt;
     // Hochlauf / Gaskappung / Auslauf
     var iUp = i0, upFound = false; for (i = i0; i <= i1; i++) if (hs[i] >= 0.95 * tgtMed) { iUp = i; upFound = true; break; }
     m.spool_up_s = upFound ? t[iUp] - t[i0] : NaN;
@@ -639,7 +712,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     var tailV = [], tEnd = t[n - 1]; for (i = 0; i < n; i++) if (t[i] > tEnd - 3 && I[i] < 2) tailV.push(V[i]);
     m.v_rest_cell = tailV.length > 20 ? nanmean(tailV) / m.cells : NaN;
     var te = df.get('Tesc'), ts3 = []; for (i = 0; i < n && t[i] < 3; i++) ts3.push(te[i]);
-    m.t_esc_start = nanmean(ts3); m.t_esc_max = nanmax(te);
+    m.t_esc_start = nanmean(ts3); var teOk = Float64Array.from(te, function (x) { return x > -40 && x < 200 ? x : NaN; }); m.t_esc_max = nanmax(teOk); /* unmögliche Werte sind Übertragungsfehler */
     // Governor
     var flHs = fl.get('headspeed'), flTg = fl.get('govTarget'); m.gov = {};
     if (m.target_fixed) {
@@ -695,7 +768,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
       for (k = 0; k < 3; k++) {
         var sp = new Float64Array(hov[0][k].length); for (var h = 0; h < hov.length; h++) for (j = 0; j < sp.length; j++) sp[j] += hov[h][k][j] / hov.length;
         m.hover_spec.axes.push(sp);
-        for (j = Math.floor(3 / df2); j < Math.floor(40 / df2); j++) {
+        for (j = Math.round(3 / df2); j < Math.floor(40 / df2); j++) {
           var loc = pySlice(sp, j - 8, j - 2).concat(pySlice(sp, j + 3, j + 9)), mx = Math.max.apply(null, pySlice(sp, j - 2, j + 3));
           if (sp[j] === mx && sp[j] / Math.max(median(loc), 1e-9) >= THRESH.peak_prominence) m.hover_peaks.push([labs[k], j * df2, sp[j] / Math.max(median(loc), 1e-9)]);
         }
@@ -745,7 +818,9 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     var sv = {}; for (k = 0; k < 4; k++) if (fl.has('servo[' + k + ']')) {
       var x = fl.get('servo[' + k + ']'), okAll = true; for (i = 0; i < x.length; i++) if (x[i] !== x[i]) { okAll = false; break; }
       if (!okAll) continue; var lo = nanmin(x), hi = nanmax(x), cl = 0, ch = 0; for (i = 0; i < x.length; i++) { if (x[i] <= lo + 1) cl++; if (x[i] >= hi - 1) ch++; }
-      sv[k] = { lo: lo, hi: hi, pct_lo: cl / x.length * 100, pct_hi: ch / x.length * 100 };
+      var c3s = fl.has('rcCommand[3]') ? fl.get('rcCommand[3]') : null, c3a = c3s ? nanmin(c3s) : 0, c3b = c3s ? nanmax(c3s) : 0, rl = 0, rh = 0, lastS = 0, lastI = -1e9;
+      for (i = 0; i < x.length; i++) { var sd = x[i] <= lo + 1 ? -1 : x[i] >= hi - 1 ? 1 : 0; if (!sd) continue; if (c3s && (c3s[i] <= c3a + 5 || c3s[i] >= c3b - 5)) continue; if (sd !== lastS || i - lastI > 0.3 * fs) { if (sd < 0) rl++; else rh++; } lastS = sd; lastI = i; }
+      sv[k] = { rep: Math.max(cl >= ch ? rl : rh, 0), lo: lo, hi: hi, pct_lo: cl / x.length * 100, pct_hi: ch / x.length * 100 };
     }
     m.servo = sv;
     // Antrieb / Reserve
@@ -769,6 +844,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     if (fl.has('setpoint[0]') && fl.has('setpoint[1]')) { var s0a = fl.get('setpoint[0]'), s1a = fl.get('setpoint[1]'), mx = new Float64Array(fl.n); for (i = 0; i < fl.n; i++) mx[i] = lvl[i] ? 0 : Math.max(Math.abs(s0a[i]), Math.abs(s1a[i])); dm.sp = percentile(mx, 95); }
     if (fl.has('rcCommand[3]')) { var c3 = fl.get('rcCommand[3]'); dm.coll = percentile(c3, 95) - percentile(c3, 5); }
     dm.type = (fin(dm.sp) && dm.sp >= 250) || (fin(dm.coll) && dm.coll >= 450) || (fin(dm.ipk) && dm.ipk >= 220) ? 'hart' : ((fin(dm.sp) && dm.sp >= 100) || (fin(dm.coll) && dm.coll >= 200) ? 'Manöver' : 'Schwebeflug');
+    if (fl.has('rcCommand[0]') && fl.has('rcCommand[1]')) { var r0 = fl.get('rcCommand[0]'), r1 = fl.get('rcCommand[1]'), mr2 = 0; for (i = 0; i < fl.n; i++) mr2 = Math.max(mr2, Math.abs(r0[i] || 0), Math.abs(r1[i] || 0)); dm.noCyc = mr2 < 5; if (dm.noCyc) dm.type = 'ohne Zyklik'; } // Roll/Nick nie bewegt: eher Boden- oder Testlauf
     m.demand = dm;
     return m;
   }
@@ -798,6 +874,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
         : 'auch auf Roll/Nick sichtbar (Gier-Peak nur ' + f1(y.ratio) + 'x höher) - kann Gesamtstörung oder Mechanik sein';
       var obs = 'Bei ruhigem Gier-Stick fällt die stärkste Schwingung bei ' + f1(y.f_max) + ' Hz auf, ' + axis + '. Spitzenwert ' + f0(y.max) + ', typischer Wert ' + f0(y.median) +
         ' (Richtwerte: ab ' + f0(T.yaw_spike_hint) + ' Hinweis, ab ' + f0(T.yaw_spike_warn) + ' Handlungsbedarf).';
+      if (y.f_max <= 8.5) obs += ' Das ist der untere Rand des Messbands (8-20 Hz): die eigentliche Bewegung kann langsamer sein.';
       if (below) obs += ' Sie liegt unter der Notch-Filtergrenze (' + f0(notch) + ' Hz) - die Filter können hier nichts ausrichten, es muss an der Quelle behoben werden.';
       var todoPid = 'Yaw-P in Schritten von 10-15 % senken (nur einen Wert pro Flug ändern), danach Log vergleichen. Reicht das nicht: yaw_stop_gain senken (laut Rotorflight-Doku kann ein zu hoher Wert schnelle Schwingungen auslösen) oder Yaw-D prüfen. Rotorflight-Tuning-Doku: schnelle Schwingungen sind typisch für zu hohes P bzw. D.';
       var todoMech = 'Mechanik prüfen: Heckantrieb (Riemenspannung/Zahnspiel), Heckrotorlager, Blattgriffe, Rahmenschrauben/Elektronikdämpfung. Zusätzlich ist eine Yaw-P-Senkung um 10-15 % ein risikoarmer Test.';
@@ -814,13 +891,15 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     }
     // ---------- Governor ----------
     var g = m.gov;
-    if (g.variable) {
+    if (m.no_target) add('info', 'Governor', 'Zieldrehzahl steht nicht im Log', 'Das Feld für die Zieldrehzahl fehlt in diesem Log. Aus der gemessenen Drehzahl allein (typisch ' + f0(m.target) + ' U/min) lassen sich Überschwinger und Einbrüche nicht bewerten.', 'Im Configurator (Blackbox) das Governor-Feld einschalten, falls vorhanden.');
+    else if (g.variable) {
       add('info', 'Governor', 'Variables Drehzahlziel (Ziel folgt dem Gasstick/Kurve)', f0(g.within20) + ' % der Zeit innerhalb +-20 U/min, größte Abweichung ' + f0(g.maxdev) + '. Überschwinger-Statistik ist bei variablem Ziel nicht aussagekräftig.',
         'Für eine saubere Governor-Beurteilung ein festes Ziel fliegen (Gas auf Anschlag/Profilumschaltung).');
     } else if (g.rate !== undefined) {
       var o2 = 'Bei festem Ziel ' + f0(m.target) + ': ' + f0(g.within20) + ' % der Zeit innerhalb +-20 U/min; ' + f0(g.rate) + ' Überschwinger (>' + T.over_event_rpm + ' U/min) pro Minute, 99-%-Wert +' + f0(g.p99) + ', größter +' + f0(g.maxover) + '; untere Seite (1-%-Wert) ' + f0(g.p01) + '.';
       var overDom = g.p99 > 2 * Math.abs(g.p01);
-      var td = overDom ? "Die Drehzahl liegt deutlich häufiger UEBER als UNTER dem Ziel. Laut Rotorflight-Governor-Doku führt ein zu hohes F-Gain dazu, dass die Drehzahl kurzzeitig zu hoch ist (zu niedriges F: sie fällt bei Pitch-Pumps ein). Prüfe daher F-Gain und die Vorsteuerungs-Gewichte Collective/Cyclic/Yaw im Governor-Profil (stehen nicht im Log-Header) und senke sie in 10er-Schritten. Schaue dir die Form an: einmalige Spitze = Vorsteuerung zu hoch; periodisches Pendeln siehe Befund 'Drehzahl pendelt'."
+      var td = overDom ? "Die Drehzahl liegt deutlich häufiger über als unter dem Ziel. Laut Rotorflight-Governor-Doku führt ein zu hohes F-Gain dazu, dass die Drehzahl kurzzeitig zu hoch ist (zu niedriges F: sie fällt bei Pitch-Pumps ein). Prüfe daher F-Gain und die Vorsteuerungs-Gewichte Collective/Cyclic/Yaw im Governor-Profil (stehen nicht im Log-Header) und senke sie in 10er-Schritten. Schaue dir die Form an: einmalige Spitze = Vorsteuerung zu hoch; periodisches Pendeln siehe Befund 'Drehzahl pendelt'."
+        : Math.abs(g.p01) <= 1.2 * g.p99 ? 'Die Drehzahl weicht bei Lastwechseln in beide Richtungen ab. Nicht mehrere Werte gleichzeitig ändern: zuerst den ersten Schritt der Governor-PID-Empfehlungen testen, dann vergleichen.'
         : 'Die Drehzahl bricht eher ein als sie überschießt: F-Gain bzw. Vorsteuerung (Collective/Cyclic/Yaw) erhöhen (10er-Schritte), dann P/I prüfen und Leistungsreserve (Akku, ESC) kontrollieren.';
       td += ' Flugstil beeinflusst die Zahlen stark - vergleiche nur Flüge mit ähnlicher Belastung.';
       if (g.rate >= T.over_rate_warn || g.p99 >= T.over_p99_hint * 1.5) add('warn', 'Governor', 'Drehzahl schießt bei Lastwechseln deutlich über das Ziel', o2, td);
@@ -836,6 +915,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
         else add('ok', 'Governor', 'Kein nennenswertes Drehzahl-Pendeln', ob);
       }
     }
+    if (m.demand && m.demand.noCyc) add('info', 'Regelung', 'Roll und Nick wurden nicht gesteuert', 'Roll- und Nick-Stick standen während des ganzen Laufs in der Mitte. Das spricht für einen Boden- oder Testlauf; die Bewertungen sind dann nur eingeschränkt auf einen Flug übertragbar.', 'Für eine Bewertung einen normalen Flug loggen.');
     // Hochlauf / Auslauf
     if (fin(m.spool_down_s) && m.spool_down_s < T.spool_down_loss_s && m.hs_at_cut > 500) {
       add('hint', 'ESC/Telemetrie', 'Drehzahl-Telemetrie bricht nach Gaskappung sofort ab', 'Von ' + f0(m.hs_at_cut) + ' auf 0 in ' + f1(m.spool_down_s) + ' s - ein freilaufender Rotor kann das physikalisch kaum. Entweder meldet der ESC nach der Gaskappung keine RPM mehr, oder er bremst den Rotor aktiv.',
@@ -881,7 +961,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     // ---------- Servos ----------
     var tailOk = m.servo[3] && (m.servo[3].hi - m.servo[3].lo) >= 150; // Heck-Servo wird im Reiter Heck genauer ausgewertet
     var bad = [], names = { 0: 'Servo 1', 1: 'Servo 2', 2: 'Servo 3', 3: 'Heck-Servo/Servo 4' };
-    Object.keys(m.servo).forEach(function (k) { var s = m.servo[k], w = Math.max(s.pct_lo, s.pct_hi); if (k === '3' && tailOk) return; if (s.hi - s.lo >= 150 && w >= T.servo_limit_pct_warn) bad.push([k, w]); });
+    Object.keys(m.servo).forEach(function (k) { var s = m.servo[k], w = Math.max(s.pct_lo, s.pct_hi); if (k === '3' && tailOk) return; if (s.hi - s.lo >= 150 && w >= T.servo_limit_pct_warn && s.rep >= 3 && !(m.demand && m.demand.noCyc)) bad.push([k, w]); });
     if (bad.length) add('warn', 'Servos', 'Servo läuft länger am Endanschlag', bad.map(function (b) { return names[b[0]] + ': ' + f1(b[1]) + ' % der Zeit'; }).join(', '), 'Servoweg/Mixer-Limits, Taumelscheiben-Geometrie und Kollektiv-Range prüfen; beim Heck: Hebelarm/Weg und Yaw-Gain.');
     else { var mx = 0; Object.keys(m.servo).forEach(function (k) { mx = Math.max(mx, m.servo[k].pct_lo, m.servo[k].pct_hi); }); add('ok', 'Servos', 'Kein Servo dauerhaft am Anschlag', 'Höchster Wert: ' + f2(mx) + ' % der Zeit am Anschlag.'); }
     // ---------- Hover ----------
@@ -904,12 +984,12 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     var tk = m.track || {}, lowAx = [];
     ['Roll', 'Nick'].forEach(function (ax) { var t = tk[ax]; if (t && t[3] === t[3] && t[3] < 0.5 && t[4] > 400) lowAx.push(ax + ' ' + f0(t[3] * 100) + ' %'); });
     if (lowAx.length) add('info', 'Regelung', 'Soll-Rate wird nicht erreicht', 'Bei Sollwerten über 150 °/s (nur Abschnitte ohne Winkel-/Rettungsmodus) erreicht das Gyro im Mittel nur: ' + lowAx.join(', ') + ' der vorgegebenen Drehrate (Gier zum Vergleich: ' + (tk.Gier && tk.Gier[3] === tk.Gier[3] ? f0(tk.Gier[3] * 100) + ' %' : '-') + ').',
-      'Mehr F/D-Gain hilft dagegen nicht. Mögliche Ursachen: Zyklik-Limit (Taumelscheiben-/Servo-Limit, Kollektiv-Reserve), Akkueinbruch bei hartem Stick, oder die Rate-Einstellung verlangt mehr, als der Heli physisch dreht. Prüfe Rates (Reiter Drehraten) und Zyklik-Limits; im ruhigen Flug ist der Wert dagegen meist über 80 %.');
+      'Mehr F/D-Gain hilft dagegen nicht. Mögliche Ursachen: Zyklik-Limit (Taumelscheiben-/Servo-Limit, Kollektiv-Reserve), Akkueinbruch bei hartem Stick, oder die Rate-Einstellung verlangt mehr, als der Heli physisch dreht. Prüfe Rates (im Configurator: Drehraten) und Zyklik-Limits; im ruhigen Flug ist der Wert dagegen meist über 80 %.');
     // Flugmodus
     var md = m.modes;
     if (md && md.known && md.share > 0.01) add('info', 'Regelung', 'Stabilisierter Flugmodus aktiv: ' + md.list.map(function (x) { return x[0] + ' ' + f0(x[1] * 100) + ' %'; }).join(', '),
       'In ' + f0(md.share * 100) + ' % der Flugzeit war ein stabilisierter Modus eingeschaltet. Dort gibt der Roll-/Nick-Stick einen Winkel vor und keine Drehrate.', 'Diese Abschnitte zählen bei Roll und Nick nicht für Regelabweichung und Sprungantwort. Für eine Abstimmung von Roll/Nick im Rate-Modus (Acro) fliegen. Die Heck-Auswertung ist nicht betroffen.');
-    if (md && md.rescue.length) add('hint', 'Signal', 'Rettung ausgelöst (' + md.rescue.length + 'x)', 'Rettungsmodus bei ' + md.rescue.slice(0, 5).map(function (x) { return f0(x) + ' s'; }).join(', ') + '.', 'War das nicht beabsichtigt, Schalterbelegung (Reiter Modi) prüfen.');
+    if (md && md.rescue.length) add('hint', 'Signal', 'Rettung ausgelöst (' + md.rescue.length + 'x)', 'Rettungsmodus bei ' + md.rescue.slice(0, 5).map(function (x) { return f0(x) + ' s'; }).join(', ') + '.', 'War das nicht beabsichtigt, Schalterbelegung (im Configurator: Modi) prüfen.');
     // Zyklik-Limit
     var cy = m.cyc;
     if (cy && cy.real) add(cy.sat >= 0.05 ? 'hint' : 'info', 'Regelung', 'Zyklik erreicht das Limit', 'In ' + f1(cy.sat * 100) + ' % der Flugzeit steht der zyklische Ausschlag am Mischer-Limit (' + f0(cy.max / 10) + ' % des Nennausschlags)' + (cy.demS >= 2 ? '; bei hoher Drehraten-Vorgabe im Rate-Modus sind es ' + f0(cy.demSat * 100) + ' % (' + f0(cy.demS) + ' s)' : '') + '.',
@@ -964,7 +1044,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
       else if (near2) { cause = '2/rev des Hauptrotors (' + f1(2 * main) + ' Hz) - Spurlauf oder Taumelscheiben-Asymmetrie'; action = 'Spurlauf aller Blätter überprüfen.'; }
       else if (freq >= 12) { cause = 'liegt nicht auf einem Vielfachen der Kopfdrehzahl (' + f1(main) + ' Hz) - eher Eigenschwingung von Kufen, Heckrohr oder Akku-/Reglerhalterung'; action = 'Befestigungen prüfen. Kein fester Notch: so tief sitzend verzögert er die Regelung stark (rund 20 Grad Phase bei 10 Hz) und macht den Heli unruhiger.'; }
       else return;
-      recs.push({ area: 'Filter', title: 'Peak bei ' + f1(freq) + ' Hz (' + lab + ')', obs: 'Gyro-Spektrum-Peak (' + lab + ') bei ' + f1(freq) + ' Hz, ' + f1(prom) + 'x über Grundpegel. Ursache: ' + cause + '. ' + action, cli: cli });
+      recs.push({ area: 'Mechanik', title: 'Resonanz bei ' + f1(freq) + ' Hz (' + lab + '): Befestigungen prüfen', obs: 'Gyro-Spektrum-Peak (' + lab + ') bei ' + f1(freq) + ' Hz, ' + f1(prom) + 'x über Grundpegel. Ursache: ' + cause + '. ' + action, cli: cli });
     });
     return recs;
   }
@@ -1122,7 +1202,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     var wi = 0; V.hfA.forEach(function (x, i) { if (x > V.hfA[wi]) wi = i; });
     var lv = V.hfA[wi], sev = lv >= VT.lvl_warn ? 'warn' : lv >= VT.lvl_hint ? 'hint' : 'ok';
     var lvTxt = V.hfA.map(function (x, i) { return AX[i] + ' ' + f1(x); }).join(', ');
-    add(sev, sev === 'ok' ? 'Restvibration nach den Filtern niedrig' : 'Restvibration nach den Filtern erhöht',
+    add(sev, sev === 'ok' ? 'Restvibration nach den Filtern niedrig' : sev === 'warn' ? 'Restvibration nach den Filtern stark' : 'Restvibration nach den Filtern erhöht',
       'Verbleibende Vibration im gefilterten Gyro oberhalb 20 Hz (Effektivwert in °/s): ' + lvTxt + '. Schwerpunkt: ' + AX[wi] + '. (Richtwerte: unter ' + VT.lvl_hint + ' ruhig, ab ' + VT.lvl_hint + ' Hinweis, ab ' + VT.lvl_warn + ' deutlich.)' +
       (V.hasRaw ? ' Vor den Filtern lag der Pegel bei ' + V.hfR.map(function (x, i) { return AX[i] + ' ' + f1(x); }).join(', ') + '.' : ''),
       sev === 'ok' ? '' : 'Zuerst die Mechanik prüfen (Blattspur und -gewicht, Rotorkopf-Spiel, Lager, Zahnräder, Heckrotor, lockere Anbauteile), erst danach die Filter verschärfen - Filter verdecken Probleme und kosten Phase.');
@@ -1265,7 +1345,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
   var A = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./analysis.js') : root.RFA, U = A.util;
   var median = U.median, fin = U.fin, pctl = U.percentile;
   var f0 = function (x) { return x.toFixed(0); }, f1 = function (x) { return x.toFixed(1); };
-  var WT = { stick_yaw: 40, stick_pure: 60, stick_rp: 200, win_s: 2, hint: 2.5, warn: 10, min_win: 3, f_lo: 1.5, f_hi: 5, ip_ratio: 1.3 };
+  var WT = { stick_yaw: 40, stick_pure: 60, stick_rp: 200, win_s: 2, hint: 1.5, warn: 6, min_win: 3, f_lo: 1.5, f_hi: 5, ip_ratio: 1.3 };
 
   function bandDft(y, off, N, fs, freqs, w) {   // Hann-DFT an festen Frequenzen -> Amplituden (Spitze) je Frequenz
     var i, mean = 0, out = new Float64Array(freqs.length), ws = 0;
@@ -1292,7 +1372,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
       for (i = a; i < a + N; i++) { var q = sy[i]; if (q !== q || g[i] !== g[i]) { bad = true; break; } my = Math.max(my, Math.abs(q)); mr = Math.max(mr, Math.abs(sr[i]), Math.abs(sp[i])); }
       if (bad || my >= WT.stick_yaw) continue;
       var A1 = bandDft(g, a, N, fs, freqs, w), k0 = 0; for (var k = 1; k < A1.length; k++) if (A1[k] > A1[k0]) k0 = k;
-      var rms = 0; for (k = 0; k < A1.length; k++) rms += A1[k] * A1[k] / 2; rms = Math.sqrt(rms);
+      var rms = 0; for (k = 0; k < A1.length; k++) rms += A1[k] * A1[k] / 2; rms = Math.sqrt(rms / 3); // Hann-Fenster 2 s, Raster 0,25 Hz: Rauschbandbreite 0,75 Hz = 3 Rasterschritte
       var wn = { t: fl.t[a], rms: rms, f: freqs[k0], aP: NaN, aI: NaN, rp: mr };
       if (gP && gI) { wn.aP = bandDft(gP, a, N, fs, [freqs[k0]], w)[0]; wn.aI = bandDft(gI, a, N, fs, [freqs[k0]], w)[0]; }
       all.push(wn); if (mr < WT.stick_rp) hov.push(wn); if (mr < WT.stick_pure && my < WT.stick_pure) pure.push(wn);
@@ -1318,7 +1398,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     if (W.rms_med >= WT.hint) {
       var todo = W.pureOk
         ? 'Das Pendeln ist im reinen Schwebeflug messbar, also keine Stick-Wirkung. Ob Gier-I höher oder niedriger besser ist, hängt vom Heli ab: pro Flug nur einen Wert um etwa 15 % ändern und im Tab Verlauf vergleichen (Spalte "Heck ruhig"). Bleibt das Pendeln unabhängig von den Gains, Mechanik prüfen: Spiel in Pitchschieber/Servoarm/Gestänge, Heckriemen, Heckwellenlager.'
-        : 'Die Fenster enthalten leichte Stick-Bewegungen, die ein Pendeln vortäuschen können - eine sichere Aussage ist daher nicht möglich. Für eine saubere Messung 30 s Schwebeflug ganz ohne Stick-Eingabe loggen; erst danach Gier-I/P ändern.';
+        : 'Die Fenster enthalten leichte Stick-Bewegungen, die ein Pendeln vortäuschen können - eine sichere Aussage ist daher nicht möglich. Für eine saubere Messung 30 s möglichst ruhig schweben, nur mit kleinen Korrekturen und genug Abstand; erst danach Gier-I/P ändern.';
       F.push({ sev: W.pureOk ? (W.rms_med >= WT.warn ? 'warn' : 'hint') : 'info', area: 'Heck', title: 'Heck pendelt langsam im Schwebeflug (' + f1(W.f) + ' Hz)' + (W.pureOk ? '' : ' - nicht eindeutig'), obs: obs, todo: todo });
     } else F.push({ sev: 'ok', area: 'Heck', title: 'Kein langsames Heck-Pendeln im Schwebeflug', obs: obs });
     return F;
@@ -1390,7 +1470,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     }
     var sev = (T.pct >= TT.warn_pct && T.lost.length >= 2) ? 'warn' : ((T.pct >= TT.hint_pct || T.lost.length) ? 'hint' : 'ok');
     if (sev === 'ok') return F;
-    F.push({ sev: sev, area: 'Heck', title: 'Heck-Servo am Anschlag - Heck verliert Kontrolle', obs: obs, todo: todo });
+    F.push({ sev: sev, area: 'Heck', title: sev === 'warn' ? 'Heck-Servo am Anschlag - Heck verliert Kontrolle' : 'Heck-Servo kurz am Anschlag', obs: obs, todo: todo });
     return F;
   }
   var api = { analyze: analyze, findings: findings, TT: TT };
@@ -1403,7 +1483,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
   var A = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./analysis.js') : root.RFA, U = A.util;
   var median = U.median, fin = U.fin;
   var f0 = function (x) { return x.toFixed(0); }, f1 = function (x) { return x.toFixed(1); };
-  var ST = { peak: 250, low: 50, drop_s: 0.15, rest_soft: 0.25, swing_bounce: 0.25, min_n: 2, asym: 0.15, settle_ms: 100, gap_s: 0.5 };
+  var ST = { peak: 250, low: 50, drop_s: 0.15, rest_soft: 0.25, swing_bounce: 0.25, min_n: 3, hold_s: 0.2, swing_s: 0.6, asym: 0.15, settle_ms: 100, gap_s: 0.5 };
 
   function analyze(m) {
     var T = { ok: false }, fl = m.fl;
@@ -1414,30 +1494,35 @@ th{background:var(--raise)!important;color:var(--mut)!important}
       if (Math.abs(sp[i - 1]) >= ST.peak && Math.abs(sp[i]) < ST.peak) {
         var jj = -1, k; for (k = 0; k < drop && i + k < n; k++) if (Math.abs(sp[i + k]) < ST.low) { jj = i + k; break; }
         if (jj < 0) continue;
+        // echter Stopp: die Vorgabe bleibt nahe null (kein Tippen, kein Richtungswechsel). Gegenschwung nur, wenn sie lange genug ruhig bleibt.
+        var hold = 0; while (jj + hold < n && hold < post && Math.abs(sp[jj + hold]) < ST.low) hold++;
+        if (hold < ST.hold_s * fs) { i = jj + hold; continue; }
+        var swOk = hold >= ST.swing_s * fs;
         var s0 = sp[i - 1] > 0 ? 1 : -1, pk = 0; for (k = Math.max(i - Math.floor(0.5 * fs), 0); k < i; k++) pk = Math.max(pk, Math.abs(sp[k]));
         var thr = Math.max(0.12 * pk, 20), t40 = NaN, swing = 0;
-        for (k = 0; k < post; k++) { var v = s0 * g[jj + k]; if (Math.abs(v) < thr && isNaN(t40)) t40 = k / fs; if (k < sw) swing = Math.max(swing, -v); }
-        ev.push({ t: fl.t[jj], dir: s0 > 0 ? 'plus' : 'minus', pk: pk, rest: Math.max(s0 * g[jj + t100], 0) / pk, t_s: isNaN(t40) ? 1.0 : t40, swing: Math.max(swing, 0) / pk });
+        for (k = 0; k < hold; k++) { var v = s0 * g[jj + k]; if (Math.abs(v) < thr && isNaN(t40)) t40 = k / fs; if (k < sw) swing = Math.max(swing, -v); }
+        ev.push({ t: fl.t[jj], dir: s0 > 0 ? 'plus' : 'minus', pk: pk, rest: Math.max(s0 * g[jj + t100], 0) / pk, t_s: isNaN(t40) ? 1.0 : t40, swing: swOk ? Math.max(swing, 0) / pk : NaN });
         i = jj + Math.floor(ST.gap_s * fs);
       }
     }
     T.ok = true; T.n = ev.length; T.ev = ev; T.dirs = {};
     ['plus', 'minus'].forEach(function (d) {
       var e = ev.filter(function (x) { return x.dir === d; });
-      if (e.length) T.dirs[d] = { n: e.length, rest: median(e.map(function (x) { return x.rest; })), t_s: median(e.map(function (x) { return x.t_s; })), swing: median(e.map(function (x) { return x.swing; })), pk: median(e.map(function (x) { return x.pk; })) };
+      if (e.length) T.dirs[d] = { n: e.length, rest: median(e.map(function (x) { return x.rest; })), t_s: median(e.map(function (x) { return x.t_s; })), nS: e.filter(function (x) { return fin(x.swing); }).length, swing: median(e.map(function (x) { return x.swing; }).filter(fin)), pk: median(e.map(function (x) { return x.pk; })) };
     });
-    var all = ev.length >= ST.min_n; T.rest = all ? median(ev.map(function (x) { return x.rest; })) : NaN; T.swing = all ? median(ev.map(function (x) { return x.swing; })) : NaN; T.t_s = all ? median(ev.map(function (x) { return x.t_s; })) : NaN;
+    var all = ev.length >= ST.min_n; T.rest = all ? median(ev.map(function (x) { return x.rest; })) : NaN; T.swing = all ? median(ev.map(function (x) { return x.swing; }).filter(fin)) : NaN; T.t_s = all ? median(ev.map(function (x) { return x.t_s; })) : NaN;
     var sg = String((m.hdr || {}).yaw_stop_gain || '').split(',').map(parseFloat); T.stop = sg.length >= 2 && fin(sg[0]) && fin(sg[1]) ? sg : null;
     return T;
   }
   function findings(T, m) {
     var F = []; if (!T || !T.ok) return F;
-    if (T.n < ST.min_n) { F.push({ sev: 'info', area: 'Heck', title: 'Heck-Einrasten: keine Stopps im Log', obs: 'Im Log gibt es (fast) keine harten Gier-Stopps, daher lässt sich das Einrasten nicht beurteilen.', todo: 'Für die Auswertung im Schwebeflug 6-8x abwechselnd links und rechts ca. 90 Grad Pirouette und hart stoppen (Stick zurück in die Mitte), danach einige Sekunden Schwebeflug ohne Eingabe.' }); return F; }
+    var enough = Object.keys(T.dirs).some(function (d) { return T.dirs[d].n >= ST.min_n; });
+    if (!enough) { F.push({ sev: 'info', area: 'Heck', title: 'Heck-Einrasten: zu wenige saubere Stopps im Log', obs: 'Gefunden: ' + T.n + ' saubere Gier-Stopps. Gezählt wird nur, wenn der Stick danach mindestens 0,2 s in der Mitte bleibt; Tippen und Richtungswechsel zählen nicht. Für eine Aussage braucht es mindestens ' + ST.min_n + ' je Richtung, daher lässt sich das Einrasten nicht beurteilen.', todo: 'Für die Auswertung im Schwebeflug 6-8x abwechselnd links und rechts ca. 90 Grad Pirouette und hart stoppen (Stick zurück in die Mitte), danach einige Sekunden Schwebeflug ohne Eingabe.' }); return F; }
     var names = { plus: 'Richtung + (gegen Uhrzeigersinn)', minus: 'Richtung - (im Uhrzeigersinn)' }, lines = [], bad = [];
-    Object.keys(T.dirs).forEach(function (d) { var x = T.dirs[d]; lines.push(names[d] + ' (' + x.n + 'x): Restdrehung ' + f0(x.rest * 100) + ' % nach 0,1 s, unter ' + f0(Math.max(0.12 * x.pk, 20)) + ' °/s nach ' + f1(x.t_s) + ' s, Gegenschwung ' + f0(x.swing * 100) + ' %'); });
-    var obs = 'Nach hartem Gier-Stopp (Stick zurück auf Mitte, ' + T.n + ' Ereignisse): ' + lines.join('; ') + '. (Richtwerte: Restdrehung ab ' + f0(ST.rest_soft * 100) + ' % = weich, Gegenschwung ab ' + f0(ST.swing_bounce * 100) + ' % = Nachschwingen.)';
+    Object.keys(T.dirs).forEach(function (d) { var x = T.dirs[d]; lines.push(names[d] + ' (' + x.n + 'x): Restdrehung ' + f0(x.rest * 100) + ' % nach 0,1 s, unter ' + f0(Math.max(0.12 * x.pk, 20)) + ' °/s nach ' + f1(x.t_s) + ' s, Gegenschwung ' + (fin(x.swing) ? f0(x.swing * 100) + ' %' : 'nicht messbar') + (x.n < ST.min_n ? ' (zu wenige für eine Bewertung)' : '')); });
+    var obs = 'Nach hartem Gier-Stopp (Stick zurück auf Mitte, ' + T.n + ' saubere Stopps): ' + lines.join('; ') + '. (Richtwerte: Restdrehung ab ' + f0(ST.rest_soft * 100) + ' % = weich, Gegenschwung ab ' + f0(ST.swing_bounce * 100) + ' % = Nachschwingen.)';
     var soft = [], bounce = [];
-    Object.keys(T.dirs).forEach(function (d) { var x = T.dirs[d]; if (x.n >= ST.min_n) { if (x.rest >= ST.rest_soft) soft.push(d); if (x.swing >= ST.swing_bounce) bounce.push(d); } });
+    Object.keys(T.dirs).forEach(function (d) { var x = T.dirs[d]; if (x.n >= ST.min_n) { if (x.rest >= ST.rest_soft) soft.push(d); if (x.nS >= ST.min_n && x.swing >= ST.swing_bounce) bounce.push(d); } });
     var sg = T.stop ? ' Aktuell: yaw_stop_gain = ' + T.stop.join(',') + '. Der erste Wert (yaw_cw_stop_gain) wirkt beim Stopp in Richtung -, der zweite (yaw_ccw_stop_gain) in Richtung +.' : '';
     if (bounce.length) F.push({ sev: 'hint', area: 'Heck', title: 'Heck schwingt nach dem Stopp nach', obs: obs, todo: 'Der Stopp überschwingt in die Gegenrichtung: Stop-Gain der betroffenen Richtung um 10-15 % senken, einen Wert pro Flug.' + sg });
     else if (soft.length) F.push({ sev: 'hint', area: 'Heck', title: 'Heck rastet nach dem Stopp weich ein', obs: obs, todo: 'Das Heck dreht nach dem Stopp-Befehl noch deutlich weiter. Stop-Gain der weicheren Richtung um 10-15 % erhöhen, einen Wert pro Flug; auch ein höheres Yaw-P/-D macht das Einrasten knackiger.' + sg });
@@ -1448,7 +1533,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     var R = []; if (!T || !T.ok || T.n < ST.min_n) return R;
     var d = T.dirs, ks = Object.keys(d), sg = T.stop, up = function (x, f) { return Math.round(x * f); };
     ks = ks.filter(function (k) { return d[k].n >= ST.min_n; });
-    var soft = ks.filter(function (k) { return d[k].rest >= ST.rest_soft; }), bounce = ks.filter(function (k) { return d[k].swing >= ST.swing_bounce; });
+    var soft = ks.filter(function (k) { return d[k].rest >= ST.rest_soft; }), bounce = ks.filter(function (k) { return d[k].nS >= ST.min_n && d[k].swing >= ST.swing_bounce; });
     if (!sg) return R;
     // Firmware (pid.c): P wird bei positivem Fehler mit yaw_cw_stop_gain, bei negativem mit yaw_ccw_stop_gain multipliziert.
     // Beim Stopp einer Drehung in Richtung + ist der Fehler negativ -> yaw_ccw_stop_gain, in Richtung - -> yaw_cw_stop_gain.
@@ -1470,7 +1555,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
   var A = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./analysis.js') : root.RFA, U = A.util, T = A.THRESH;
   var median = U.median, fin = U.fin, pctl = U.percentile;
   var f0 = function (x) { return x.toFixed(0); }, f1 = function (x) { return x.toFixed(1); };
-  var GT = { ev_min: 8, err_hint: 15, rec_slow: 0.6, offset: 8, dip_p01: -60 };
+  var GT = { ev_min: 8, err_hint: 20, rec_slow: 0.6, offset: 8, dip_p01: -60 };
 
   function moments(a, idx) { var s = 0, s2 = 0, c = 0; for (var k = 0; k < idx.length; k++) { var v = a[idx[k]]; if (v === v) { s += v; s2 += v * v; c++; } } if (!c) return { mean: NaN, std: NaN }; var mu = s / c; return { mean: mu, std: Math.sqrt(Math.max(0, s2 / c - mu * mu)) }; }
 
@@ -1537,7 +1622,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     function cand(prio, param, name, cur, dir, pct, why, title) {
       if (!(cur === cur) || seen[param + dir]) return;
       var nv = Math.max(0, cur + dir * step(cur, pct));
-      cands.push({ prio: prio, param: param, title: title, why: why, cli: ['set ' + param + ' = ' + nv + '  # war ' + f0(cur) + ', ' + (dir > 0 ? '+' : '-') + pct + ' %'], name: name });
+      cands.push({ prio: prio, param: param, title: title, why: why, cli: ['set ' + param + ' = ' + nv + '  # war ' + f0(cur) + (cur > 0 ? ', ' + (nv >= cur ? '+' : '-') + f0(Math.abs(nv - cur) / cur * 100) + ' %' : '')], name: name });
       seen[param + dir] = true;
     }
     if (powerLimit) { R.push({ area: 'PID Governor', title: 'Governor-PIDs erst nach der Leistungsreserve beurteilen', obs: 'Der Gas-Ausgang läuft zeitweise am Limit. Einbrüche der Drehzahl sind dann eine Antriebsgrenze, keine Gain-Frage - zuerst Antrieb (Ritzel, Akku, Headspeed) prüfen.', cli: [], note: 'Siehe Reiter Antrieb.' }); return R; }
@@ -1556,7 +1641,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
       if (slow) cand(2, 'gov_i_gain', 'I', I, -1, 10, 'In ' + f0(oscPct) + ' % der Fenster pendelt die Drehzahl langsam (' + f1(oscF) + ' Hz): typisch für einen zu hohen Integralanteil.', 'I senken (langsames Pendeln)');
       else cand(2, 'gov_p_gain', 'P', P, -1, 10, 'In ' + f0(oscPct) + ' % der Fenster pendelt die Drehzahl' + (oscF === oscF ? ' mit ' + f1(oscF) + ' Hz' : '') + ': typisch für ein zu hohes P (Doku-Regel: P bis zu leichten Schwingungen erhöhen, dann um ein Drittel zurück).', 'P senken (Pendeln)');
     }
-    if (gv.median !== undefined && Math.abs(gv.median) >= GT.offset) cand(4, 'gov_i_gain', 'I', I, gv.median < 0 ? 1 : -1, 10, 'Die mittlere Abweichung vom Ziel beträgt ' + (gv.median >= 0 ? '+' : '') + f0(gv.median) + ' U/min: der Integralanteil gleicht den Dauerfehler nicht aus.', 'I anpassen (Dauerabweichung)');
+    if (gv.median !== undefined && Math.abs(gv.median) >= GT.offset) cand(4, 'gov_i_gain', 'I', I, gv.median < 0 ? 1 : -1, 10, 'Die mittlere Abweichung vom Ziel beträgt ' + (gv.median >= 0 ? '+' : '') + f0(gv.median) + ' U/min: der Integralanteil gleicht den Dauerfehler nicht aus.', gv.median < 0 ? 'I erhöhen (Drehzahl dauerhaft zu niedrig)' : 'I senken (Drehzahl dauerhaft zu hoch)');
     cands.sort(function (a, b) { return a.prio - b.prio; });
     var params = {}, firstDone = false;
     cands.forEach(function (c) {
@@ -1657,7 +1742,7 @@ th{background:var(--raise)!important;color:var(--mut)!important}
     }
     // Ursache des Heck-Pendelns im Schwebeflug
     var W = m.wob;
-    if (W && W.ok && W.pureOk && isFinite(W.f) && isFinite(W.pureMed) && W.pureMed >= 2.5) {
+    if (W && W.ok && W.pureOk && isFinite(W.f) && isFinite(W.pureMed) && W.pureMed >= 1.5) {
       var a = at(Y, W.f);
       if (Y && Y.ok && a.coh >= RT.lin_coh) {
         var c = classify(a.s); R.wobDiag = { f: W.f, g: a.g, s: a.s, coh: a.coh, cls: c, src: 'log' };
@@ -1752,10 +1837,17 @@ self.onmessage = function (e) {
         try { var Wb = RFW.analyze(m); m.wob = Wb; var wf = RFW.findings(Wb, m); if (wf.length && wf[0].sev !== 'ok') item.F = item.F.filter(function (x) { return !(x.area === 'Heck' && x.sev === 'ok' && /Heck ruhig/.test(x.title)); }); item.F = item.F.concat(wf); item.R = RFW.recommendations(Wb, m).concat(item.R); } catch (e3) { m.wob = { ok: false }; }
         try { var Tt = RFT.analyze(m); m.tailend = Tt; m.tailLimit = !!(Tt.ok && Tt.pct >= 1 && Tt.lost.length >= 2); item.F = item.F.concat(RFT.findings(Tt, m)); } catch (e4) { m.tailend = { ok: false }; }
         try { var Ss = RFS.analyze(m); m.stop = Ss; item.F = item.F.concat(RFS.findings(Ss, m)); item.R = RFS.recommendations(Ss, m).concat(item.R); } catch (e5) { m.stop = { ok: false }; }
-        try { var G = RFG.analyze(m); m.gtune = G; item.GR = RFG.recommendations(G, m); if (G.internal && G.ev) item.F.forEach(function (x) { if (x.area === 'Governor' && /Überschwinger|schießt/.test(x.title) && x.todo) x.todo += ' Ob F wirklich die Ursache ist, zeigt die Lastwechsel-Auswertung weiter unten - maßgeblich sind die Governor-PID-Empfehlungen.'; }); item.F = item.F.concat(RFG.findings(G, m)); item.R = item.R.filter(function (r) { return r.area !== 'PID Governor'; }).concat(item.GR); } catch (e2) { m.gtune = { ok: false }; item.GR = []; }
+        try { var G = RFG.analyze(m); m.gtune = G; item.GR = RFG.recommendations(G, m); if (G.internal && G.ev) item.F.forEach(function (x) { if (x.area === 'Governor' && /Überschwinger|schießt|bricht unter Last/.test(x.title) && x.todo) x.todo += ' Ob F wirklich die Ursache ist, zeigt die Lastwechsel-Auswertung weiter unten - maßgeblich sind die Governor-PID-Empfehlungen.'; }); item.F = item.F.concat(RFG.findings(G, m)); item.R = item.R.filter(function (r) { return r.area !== 'PID Governor'; }).concat(item.GR); } catch (e2) { m.gtune = { ok: false }; item.GR = []; }
         try { var Sr = RFR.analyze(m.fl, m.fs || 500); m.sr = Sr; item.F = item.F.concat(RFR.findings(Sr, m));
           if (Sr.wobDiag && Sr.wobDiag.src === 'log' && Sr.wobDiag.cls === 'ext') { item.F.forEach(function (x) { if (x.area === 'Heck' && /pendelt langsam/.test(x.title)) x.todo = 'Die Regelkreis-Messung dieses Fluges zeigt: das Pendeln wird von außen angeregt (siehe "Pendeln kommt eher von außen"). Gains ändern bringt hier wenig.'; }); item.R = item.R.filter(function (r) { return !/Gier-I: in kleinen Schritten/.test(r.title); }); } } catch (e7) { m.sr = { ok: false, error: String(e7) }; }
         if (m.tailLimit) item.R = item.R.filter(function (r) { return r.area !== 'PID Gier'; }); // Abweichung stammt vom Servo-Anschlag
+        var resHi = item.F.some(function (x) { return /Gier-Regelkreis hat eine Resonanz/.test(x.title) && /zu viel Gier-P/.test(x.todo); });
+        item.F.forEach(function (x) {
+          if (x.area !== 'Heck') return;
+          if (resHi && /rastet nach dem Stopp weich/.test(x.title)) x.todo = x.todo.replace('; auch ein höheres Yaw-P/-D macht das Einrasten knackiger', '. Gier-P dafür nicht erhöhen: der Regelkreis hat bereits eine Resonanz');
+          if (m.tailLimit && /nach dem Stopp|Resonanz bei|pendelt langsam|Schwingungsspitzen|schwingt bei/.test(x.title)) x.todo = 'Erst den Anschlag des Heck-Servos beheben, vorher keine Gier-Werte ändern: am Anschlag kann der Regler nichts ausgleichen und die Messung hier ist verfälscht. Danach: ' + x.todo;
+        });
+        if (m.tailLimit) item.R = item.R.filter(function (r) { return !/^Gier-I|^Yaw-P/.test(r.title); });
         try { if (m.vib && m.vib.ok) m.vib.fm = RFL.build(logs[i].header, item.R); } catch (e6) { }
         item.R.concat(item.GR || []).forEach(function (r) { if (r.cli) r.cli = r.cli.map(function (l) { return l.replace(/[äöüÄÖÜß°]/g, function (c) { return { "ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss", "°": "" }[c]; }); }); });
         item.sev = RFF.overallState(item.F); }
@@ -1892,7 +1984,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     if (noTgt) { var hv = []; for (i = i0; i <= i1; i++) hv.push(hs[i]); hv.sort(function (a, b) { return a - b; }); var p90 = hv[Math.floor(hv.length * 0.9)]; var hh = hv.filter(function (x) { return x > 0.9 * p90; }); tgtMed = hh.length ? median(hh) : nanmax(hs); }
     else tgtMed = median(pos);
     if (pos.length) { var c2 = 0; pos.forEach(function (x) { if (Math.abs(x - tgtMed) <= 2) c2++; }); fixedFrac = c2 / pos.length; }
-    m.target = tgtMed; m.target_fixed = fixedFrac > 0.6;
+    m.target = tgtMed; m.target_fixed = fixedFrac > 0.6; m.no_target = noTgt;
     // Hochlauf / Gaskappung / Auslauf
     var iUp = i0, upFound = false; for (i = i0; i <= i1; i++) if (hs[i] >= 0.95 * tgtMed) { iUp = i; upFound = true; break; }
     m.spool_up_s = upFound ? t[iUp] - t[i0] : NaN;
@@ -1940,7 +2032,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     var tailV = [], tEnd = t[n - 1]; for (i = 0; i < n; i++) if (t[i] > tEnd - 3 && I[i] < 2) tailV.push(V[i]);
     m.v_rest_cell = tailV.length > 20 ? nanmean(tailV) / m.cells : NaN;
     var te = df.get('Tesc'), ts3 = []; for (i = 0; i < n && t[i] < 3; i++) ts3.push(te[i]);
-    m.t_esc_start = nanmean(ts3); m.t_esc_max = nanmax(te);
+    m.t_esc_start = nanmean(ts3); var teOk = Float64Array.from(te, function (x) { return x > -40 && x < 200 ? x : NaN; }); m.t_esc_max = nanmax(teOk); /* unmögliche Werte sind Übertragungsfehler */
     // Governor
     var flHs = fl.get('headspeed'), flTg = fl.get('govTarget'); m.gov = {};
     if (m.target_fixed) {
@@ -1996,7 +2088,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
       for (k = 0; k < 3; k++) {
         var sp = new Float64Array(hov[0][k].length); for (var h = 0; h < hov.length; h++) for (j = 0; j < sp.length; j++) sp[j] += hov[h][k][j] / hov.length;
         m.hover_spec.axes.push(sp);
-        for (j = Math.floor(3 / df2); j < Math.floor(40 / df2); j++) {
+        for (j = Math.round(3 / df2); j < Math.floor(40 / df2); j++) {
           var loc = pySlice(sp, j - 8, j - 2).concat(pySlice(sp, j + 3, j + 9)), mx = Math.max.apply(null, pySlice(sp, j - 2, j + 3));
           if (sp[j] === mx && sp[j] / Math.max(median(loc), 1e-9) >= THRESH.peak_prominence) m.hover_peaks.push([labs[k], j * df2, sp[j] / Math.max(median(loc), 1e-9)]);
         }
@@ -2046,7 +2138,9 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     var sv = {}; for (k = 0; k < 4; k++) if (fl.has('servo[' + k + ']')) {
       var x = fl.get('servo[' + k + ']'), okAll = true; for (i = 0; i < x.length; i++) if (x[i] !== x[i]) { okAll = false; break; }
       if (!okAll) continue; var lo = nanmin(x), hi = nanmax(x), cl = 0, ch = 0; for (i = 0; i < x.length; i++) { if (x[i] <= lo + 1) cl++; if (x[i] >= hi - 1) ch++; }
-      sv[k] = { lo: lo, hi: hi, pct_lo: cl / x.length * 100, pct_hi: ch / x.length * 100 };
+      var c3s = fl.has('rcCommand[3]') ? fl.get('rcCommand[3]') : null, c3a = c3s ? nanmin(c3s) : 0, c3b = c3s ? nanmax(c3s) : 0, rl = 0, rh = 0, lastS = 0, lastI = -1e9;
+      for (i = 0; i < x.length; i++) { var sd = x[i] <= lo + 1 ? -1 : x[i] >= hi - 1 ? 1 : 0; if (!sd) continue; if (c3s && (c3s[i] <= c3a + 5 || c3s[i] >= c3b - 5)) continue; if (sd !== lastS || i - lastI > 0.3 * fs) { if (sd < 0) rl++; else rh++; } lastS = sd; lastI = i; }
+      sv[k] = { rep: Math.max(cl >= ch ? rl : rh, 0), lo: lo, hi: hi, pct_lo: cl / x.length * 100, pct_hi: ch / x.length * 100 };
     }
     m.servo = sv;
     // Antrieb / Reserve
@@ -2070,6 +2164,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     if (fl.has('setpoint[0]') && fl.has('setpoint[1]')) { var s0a = fl.get('setpoint[0]'), s1a = fl.get('setpoint[1]'), mx = new Float64Array(fl.n); for (i = 0; i < fl.n; i++) mx[i] = lvl[i] ? 0 : Math.max(Math.abs(s0a[i]), Math.abs(s1a[i])); dm.sp = percentile(mx, 95); }
     if (fl.has('rcCommand[3]')) { var c3 = fl.get('rcCommand[3]'); dm.coll = percentile(c3, 95) - percentile(c3, 5); }
     dm.type = (fin(dm.sp) && dm.sp >= 250) || (fin(dm.coll) && dm.coll >= 450) || (fin(dm.ipk) && dm.ipk >= 220) ? 'hart' : ((fin(dm.sp) && dm.sp >= 100) || (fin(dm.coll) && dm.coll >= 200) ? 'Manöver' : 'Schwebeflug');
+    if (fl.has('rcCommand[0]') && fl.has('rcCommand[1]')) { var r0 = fl.get('rcCommand[0]'), r1 = fl.get('rcCommand[1]'), mr2 = 0; for (i = 0; i < fl.n; i++) mr2 = Math.max(mr2, Math.abs(r0[i] || 0), Math.abs(r1[i] || 0)); dm.noCyc = mr2 < 5; if (dm.noCyc) dm.type = 'ohne Zyklik'; } // Roll/Nick nie bewegt: eher Boden- oder Testlauf
     m.demand = dm;
     return m;
   }
@@ -2099,6 +2194,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
         : 'auch auf Roll/Nick sichtbar (Gier-Peak nur ' + f1(y.ratio) + 'x höher) - kann Gesamtstörung oder Mechanik sein';
       var obs = 'Bei ruhigem Gier-Stick fällt die stärkste Schwingung bei ' + f1(y.f_max) + ' Hz auf, ' + axis + '. Spitzenwert ' + f0(y.max) + ', typischer Wert ' + f0(y.median) +
         ' (Richtwerte: ab ' + f0(T.yaw_spike_hint) + ' Hinweis, ab ' + f0(T.yaw_spike_warn) + ' Handlungsbedarf).';
+      if (y.f_max <= 8.5) obs += ' Das ist der untere Rand des Messbands (8-20 Hz): die eigentliche Bewegung kann langsamer sein.';
       if (below) obs += ' Sie liegt unter der Notch-Filtergrenze (' + f0(notch) + ' Hz) - die Filter können hier nichts ausrichten, es muss an der Quelle behoben werden.';
       var todoPid = 'Yaw-P in Schritten von 10-15 % senken (nur einen Wert pro Flug ändern), danach Log vergleichen. Reicht das nicht: yaw_stop_gain senken (laut Rotorflight-Doku kann ein zu hoher Wert schnelle Schwingungen auslösen) oder Yaw-D prüfen. Rotorflight-Tuning-Doku: schnelle Schwingungen sind typisch für zu hohes P bzw. D.';
       var todoMech = 'Mechanik prüfen: Heckantrieb (Riemenspannung/Zahnspiel), Heckrotorlager, Blattgriffe, Rahmenschrauben/Elektronikdämpfung. Zusätzlich ist eine Yaw-P-Senkung um 10-15 % ein risikoarmer Test.';
@@ -2115,13 +2211,15 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     }
     // ---------- Governor ----------
     var g = m.gov;
-    if (g.variable) {
+    if (m.no_target) add('info', 'Governor', 'Zieldrehzahl steht nicht im Log', 'Das Feld für die Zieldrehzahl fehlt in diesem Log. Aus der gemessenen Drehzahl allein (typisch ' + f0(m.target) + ' U/min) lassen sich Überschwinger und Einbrüche nicht bewerten.', 'Im Configurator (Blackbox) das Governor-Feld einschalten, falls vorhanden.');
+    else if (g.variable) {
       add('info', 'Governor', 'Variables Drehzahlziel (Ziel folgt dem Gasstick/Kurve)', f0(g.within20) + ' % der Zeit innerhalb +-20 U/min, größte Abweichung ' + f0(g.maxdev) + '. Überschwinger-Statistik ist bei variablem Ziel nicht aussagekräftig.',
         'Für eine saubere Governor-Beurteilung ein festes Ziel fliegen (Gas auf Anschlag/Profilumschaltung).');
     } else if (g.rate !== undefined) {
       var o2 = 'Bei festem Ziel ' + f0(m.target) + ': ' + f0(g.within20) + ' % der Zeit innerhalb +-20 U/min; ' + f0(g.rate) + ' Überschwinger (>' + T.over_event_rpm + ' U/min) pro Minute, 99-%-Wert +' + f0(g.p99) + ', größter +' + f0(g.maxover) + '; untere Seite (1-%-Wert) ' + f0(g.p01) + '.';
       var overDom = g.p99 > 2 * Math.abs(g.p01);
-      var td = overDom ? "Die Drehzahl liegt deutlich häufiger UEBER als UNTER dem Ziel. Laut Rotorflight-Governor-Doku führt ein zu hohes F-Gain dazu, dass die Drehzahl kurzzeitig zu hoch ist (zu niedriges F: sie fällt bei Pitch-Pumps ein). Prüfe daher F-Gain und die Vorsteuerungs-Gewichte Collective/Cyclic/Yaw im Governor-Profil (stehen nicht im Log-Header) und senke sie in 10er-Schritten. Schaue dir die Form an: einmalige Spitze = Vorsteuerung zu hoch; periodisches Pendeln siehe Befund 'Drehzahl pendelt'."
+      var td = overDom ? "Die Drehzahl liegt deutlich häufiger über als unter dem Ziel. Laut Rotorflight-Governor-Doku führt ein zu hohes F-Gain dazu, dass die Drehzahl kurzzeitig zu hoch ist (zu niedriges F: sie fällt bei Pitch-Pumps ein). Prüfe daher F-Gain und die Vorsteuerungs-Gewichte Collective/Cyclic/Yaw im Governor-Profil (stehen nicht im Log-Header) und senke sie in 10er-Schritten. Schaue dir die Form an: einmalige Spitze = Vorsteuerung zu hoch; periodisches Pendeln siehe Befund 'Drehzahl pendelt'."
+        : Math.abs(g.p01) <= 1.2 * g.p99 ? 'Die Drehzahl weicht bei Lastwechseln in beide Richtungen ab. Nicht mehrere Werte gleichzeitig ändern: zuerst den ersten Schritt der Governor-PID-Empfehlungen testen, dann vergleichen.'
         : 'Die Drehzahl bricht eher ein als sie überschießt: F-Gain bzw. Vorsteuerung (Collective/Cyclic/Yaw) erhöhen (10er-Schritte), dann P/I prüfen und Leistungsreserve (Akku, ESC) kontrollieren.';
       td += ' Flugstil beeinflusst die Zahlen stark - vergleiche nur Flüge mit ähnlicher Belastung.';
       if (g.rate >= T.over_rate_warn || g.p99 >= T.over_p99_hint * 1.5) add('warn', 'Governor', 'Drehzahl schießt bei Lastwechseln deutlich über das Ziel', o2, td);
@@ -2137,6 +2235,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
         else add('ok', 'Governor', 'Kein nennenswertes Drehzahl-Pendeln', ob);
       }
     }
+    if (m.demand && m.demand.noCyc) add('info', 'Regelung', 'Roll und Nick wurden nicht gesteuert', 'Roll- und Nick-Stick standen während des ganzen Laufs in der Mitte. Das spricht für einen Boden- oder Testlauf; die Bewertungen sind dann nur eingeschränkt auf einen Flug übertragbar.', 'Für eine Bewertung einen normalen Flug loggen.');
     // Hochlauf / Auslauf
     if (fin(m.spool_down_s) && m.spool_down_s < T.spool_down_loss_s && m.hs_at_cut > 500) {
       add('hint', 'ESC/Telemetrie', 'Drehzahl-Telemetrie bricht nach Gaskappung sofort ab', 'Von ' + f0(m.hs_at_cut) + ' auf 0 in ' + f1(m.spool_down_s) + ' s - ein freilaufender Rotor kann das physikalisch kaum. Entweder meldet der ESC nach der Gaskappung keine RPM mehr, oder er bremst den Rotor aktiv.',
@@ -2182,7 +2281,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     // ---------- Servos ----------
     var tailOk = m.servo[3] && (m.servo[3].hi - m.servo[3].lo) >= 150; // Heck-Servo wird im Reiter Heck genauer ausgewertet
     var bad = [], names = { 0: 'Servo 1', 1: 'Servo 2', 2: 'Servo 3', 3: 'Heck-Servo/Servo 4' };
-    Object.keys(m.servo).forEach(function (k) { var s = m.servo[k], w = Math.max(s.pct_lo, s.pct_hi); if (k === '3' && tailOk) return; if (s.hi - s.lo >= 150 && w >= T.servo_limit_pct_warn) bad.push([k, w]); });
+    Object.keys(m.servo).forEach(function (k) { var s = m.servo[k], w = Math.max(s.pct_lo, s.pct_hi); if (k === '3' && tailOk) return; if (s.hi - s.lo >= 150 && w >= T.servo_limit_pct_warn && s.rep >= 3 && !(m.demand && m.demand.noCyc)) bad.push([k, w]); });
     if (bad.length) add('warn', 'Servos', 'Servo läuft länger am Endanschlag', bad.map(function (b) { return names[b[0]] + ': ' + f1(b[1]) + ' % der Zeit'; }).join(', '), 'Servoweg/Mixer-Limits, Taumelscheiben-Geometrie und Kollektiv-Range prüfen; beim Heck: Hebelarm/Weg und Yaw-Gain.');
     else { var mx = 0; Object.keys(m.servo).forEach(function (k) { mx = Math.max(mx, m.servo[k].pct_lo, m.servo[k].pct_hi); }); add('ok', 'Servos', 'Kein Servo dauerhaft am Anschlag', 'Höchster Wert: ' + f2(mx) + ' % der Zeit am Anschlag.'); }
     // ---------- Hover ----------
@@ -2205,12 +2304,12 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     var tk = m.track || {}, lowAx = [];
     ['Roll', 'Nick'].forEach(function (ax) { var t = tk[ax]; if (t && t[3] === t[3] && t[3] < 0.5 && t[4] > 400) lowAx.push(ax + ' ' + f0(t[3] * 100) + ' %'); });
     if (lowAx.length) add('info', 'Regelung', 'Soll-Rate wird nicht erreicht', 'Bei Sollwerten über 150 °/s (nur Abschnitte ohne Winkel-/Rettungsmodus) erreicht das Gyro im Mittel nur: ' + lowAx.join(', ') + ' der vorgegebenen Drehrate (Gier zum Vergleich: ' + (tk.Gier && tk.Gier[3] === tk.Gier[3] ? f0(tk.Gier[3] * 100) + ' %' : '-') + ').',
-      'Mehr F/D-Gain hilft dagegen nicht. Mögliche Ursachen: Zyklik-Limit (Taumelscheiben-/Servo-Limit, Kollektiv-Reserve), Akkueinbruch bei hartem Stick, oder die Rate-Einstellung verlangt mehr, als der Heli physisch dreht. Prüfe Rates (Reiter Drehraten) und Zyklik-Limits; im ruhigen Flug ist der Wert dagegen meist über 80 %.');
+      'Mehr F/D-Gain hilft dagegen nicht. Mögliche Ursachen: Zyklik-Limit (Taumelscheiben-/Servo-Limit, Kollektiv-Reserve), Akkueinbruch bei hartem Stick, oder die Rate-Einstellung verlangt mehr, als der Heli physisch dreht. Prüfe Rates (im Configurator: Drehraten) und Zyklik-Limits; im ruhigen Flug ist der Wert dagegen meist über 80 %.');
     // Flugmodus
     var md = m.modes;
     if (md && md.known && md.share > 0.01) add('info', 'Regelung', 'Stabilisierter Flugmodus aktiv: ' + md.list.map(function (x) { return x[0] + ' ' + f0(x[1] * 100) + ' %'; }).join(', '),
       'In ' + f0(md.share * 100) + ' % der Flugzeit war ein stabilisierter Modus eingeschaltet. Dort gibt der Roll-/Nick-Stick einen Winkel vor und keine Drehrate.', 'Diese Abschnitte zählen bei Roll und Nick nicht für Regelabweichung und Sprungantwort. Für eine Abstimmung von Roll/Nick im Rate-Modus (Acro) fliegen. Die Heck-Auswertung ist nicht betroffen.');
-    if (md && md.rescue.length) add('hint', 'Signal', 'Rettung ausgelöst (' + md.rescue.length + 'x)', 'Rettungsmodus bei ' + md.rescue.slice(0, 5).map(function (x) { return f0(x) + ' s'; }).join(', ') + '.', 'War das nicht beabsichtigt, Schalterbelegung (Reiter Modi) prüfen.');
+    if (md && md.rescue.length) add('hint', 'Signal', 'Rettung ausgelöst (' + md.rescue.length + 'x)', 'Rettungsmodus bei ' + md.rescue.slice(0, 5).map(function (x) { return f0(x) + ' s'; }).join(', ') + '.', 'War das nicht beabsichtigt, Schalterbelegung (im Configurator: Modi) prüfen.');
     // Zyklik-Limit
     var cy = m.cyc;
     if (cy && cy.real) add(cy.sat >= 0.05 ? 'hint' : 'info', 'Regelung', 'Zyklik erreicht das Limit', 'In ' + f1(cy.sat * 100) + ' % der Flugzeit steht der zyklische Ausschlag am Mischer-Limit (' + f0(cy.max / 10) + ' % des Nennausschlags)' + (cy.demS >= 2 ? '; bei hoher Drehraten-Vorgabe im Rate-Modus sind es ' + f0(cy.demSat * 100) + ' % (' + f0(cy.demS) + ' s)' : '') + '.',
@@ -2265,7 +2364,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
       else if (near2) { cause = '2/rev des Hauptrotors (' + f1(2 * main) + ' Hz) - Spurlauf oder Taumelscheiben-Asymmetrie'; action = 'Spurlauf aller Blätter überprüfen.'; }
       else if (freq >= 12) { cause = 'liegt nicht auf einem Vielfachen der Kopfdrehzahl (' + f1(main) + ' Hz) - eher Eigenschwingung von Kufen, Heckrohr oder Akku-/Reglerhalterung'; action = 'Befestigungen prüfen. Kein fester Notch: so tief sitzend verzögert er die Regelung stark (rund 20 Grad Phase bei 10 Hz) und macht den Heli unruhiger.'; }
       else return;
-      recs.push({ area: 'Filter', title: 'Peak bei ' + f1(freq) + ' Hz (' + lab + ')', obs: 'Gyro-Spektrum-Peak (' + lab + ') bei ' + f1(freq) + ' Hz, ' + f1(prom) + 'x über Grundpegel. Ursache: ' + cause + '. ' + action, cli: cli });
+      recs.push({ area: 'Mechanik', title: 'Resonanz bei ' + f1(freq) + ' Hz (' + lab + '): Befestigungen prüfen', obs: 'Gyro-Spektrum-Peak (' + lab + ') bei ' + f1(freq) + ' Hz, ' + f1(prom) + 'x über Grundpegel. Ursache: ' + cause + '. ' + action, cli: cli });
     });
     return recs;
   }
@@ -2580,7 +2679,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     }
     // Ursache des Heck-Pendelns im Schwebeflug
     var W = m.wob;
-    if (W && W.ok && W.pureOk && isFinite(W.f) && isFinite(W.pureMed) && W.pureMed >= 2.5) {
+    if (W && W.ok && W.pureOk && isFinite(W.f) && isFinite(W.pureMed) && W.pureMed >= 1.5) {
       var a = at(Y, W.f);
       if (Y && Y.ok && a.coh >= RT.lin_coh) {
         var c = classify(a.s); R.wobDiag = { f: W.f, g: a.g, s: a.s, coh: a.coh, cls: c, src: 'log' };
@@ -2786,30 +2885,33 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
   var f1 = function (x) { return isFinite(x) ? x.toFixed(1) : '-'; }, f0 = function (x) { return isFinite(x) ? x.toFixed(0) : '-'; };
   var root_f1 = f1;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function load() { try { var s = root.localStorage.getItem(KEY); if (s) return JSON.parse(s); } catch (e) { } return mem.slice(); }
+  // Einträge aus Versionen vor 3.0: Pendeln war um Wurzel 3 zu hoch, die Stopp-Werte enthielten auch Tippen und Richtungswechsel
+  function up(x) { if (x.v >= 3) return x; var m = x.met; ['wob', 'wobP'].forEach(function (k) { if (typeof m[k] === 'number') m[k] /= Math.sqrt(3); }); ['stopP', 'stopM', 'stopRest', 'stopT', 'stopSw'].forEach(function (k) { m[k] = null; }); x.v = 3; return x; }
+  function load() { try { var s = root.localStorage.getItem(KEY); if (s) { var L = JSON.parse(s); return Array.isArray(L) ? L.filter(function (x) { return x && x.par && x.met && typeof x.id === 'string' && x.ts >= 1.4e12; }).map(up) : mem.slice(); } } catch (e) { } return mem.slice(); }
   function save(list) { mem = list.slice(); try { root.localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { } }
   function num(x) { return (typeof x === 'number' && isFinite(x)) ? x : NaN; }
 
   function makeRec(it) {
     var m = it.m; if (!m || !m.ok) return null;
-    var h = m.hdr || {}, craft = h['Craft name'] || h.craft_name || 'Heli', ts = Date.parse(h['Log start datetime'] || '');
-    if (!isFinite(ts)) { var mm = /(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})/.exec(it.name || ''); ts = mm ? Date.UTC(+mm[1], +mm[2] - 1, +mm[3], +mm[4], +mm[5], +mm[6]) : Date.now(); }
+    var h = m.hdr || {}, craft = h['Craft name'] || h.craft_name || 'Heli', ts = Date.parse(h['Log start datetime'] || ''), nc = !isFinite(ts) || ts < 1.4e12;
+    if (!isFinite(ts) || ts < 1.4e12) { /* Uhr im Regler nicht gestellt */ var mm = /(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})/.exec(it.name || ''); ts = mm ? Date.UTC(+mm[1], +mm[2] - 1, +mm[3], +mm[4], +mm[5], +mm[6]) : (it.mtime || Date.now()); }
     var stp = A.pidParts(h.yaw_stop_gain), yp = A.pidParts(h.yawPID), gp = A.pidParts(h.govPID), rp = A.pidParts(h.rollPID), pp = A.pidParts(h.pitchPID);
     var p1 = NaN; if (m.vib && m.vib.ok && m.vib.peaks) m.vib.peaks.forEach(function (p) { if (p.n === 1) p1 = p.ampR || p.ampA; });
     var t1 = NaN; if (m.vib && m.vib.ok && m.vib.peaks) m.vib.peaks.forEach(function (p) { if (p.tn === 1) t1 = p.ampR; });
-    var sd = m.stop && m.stop.ok && m.stop.dirs || {}, rP = sd.plus && sd.plus.n >= 2 ? sd.plus.rest : NaN, rM = sd.minus && sd.minus.n >= 2 ? sd.minus.rest : NaN;
+    var sd = m.stop && m.stop.ok && m.stop.dirs || {}, rP = sd.plus && sd.plus.n >= 3 ? sd.plus.rest : NaN, rM = sd.minus && sd.minus.n >= 3 ? sd.minus.rest : NaN;
     var te = m.tailend && m.tailend.ok ? m.tailend : null;
     var Y = m.sr && m.sr.ok && m.sr.ax && m.sr.ax[2] && m.sr.ax[2].ok && m.sr.ax[2].lin ? m.sr.ax[2] : null, ysr = {};
     if (Y && root.RFR) for (var gf = 15; gf <= 50; gf += 5) { var av = root.RFR.at(Y, gf / 10); ysr['ys' + gf] = av.coh >= 0.6 ? av.s : NaN; }
     var rec = {
-      id: craft + '|' + ts, craft: craft, ts: ts, name: it.name,
-      par: { stopCW: stp[0], stopCCW: stp[1], yawP: yp[0], yawI: yp[1], yawD: yp[2], yawF: yp[3], govP: gp[0], govI: gp[1], govF: gp[3], rollF: rp[3], pitchF: pp[3] },
+      v: 3, nc: nc, id: craft + '|' + ts + (nc ? '|' + it.name : ''), craft: craft, ts: ts, name: it.name,
+      par: { stopCW: stp[0], stopCCW: stp[1], yawP: yp[0], yawI: yp[1], yawD: yp[2], yawF: yp[3], govP: gp[0], govI: gp[1], govF: gp[3], rollF: rp[3], pitchF: pp[3],
+        rollP: rp[0], rollI: rp[1], rollD: rp[2], pitchP: pp[0], pitchI: pp[1], pitchD: pp[2], govD: gp[2], govM: gp[4], lpf1: parseFloat(h.gyro_lpf1_static_hz), lpf2: parseFloat(h.gyro_lpf2_static_hz), dnN: parseFloat(h.dyn_notch_count), dnA: parseFloat(h.dyn_notch_min_hz), dnB: parseFloat(h.dyn_notch_max_hz), dnQ: parseFloat(h.dyn_notch_q) },
       met: {
         stopP: rP, stopM: rM, t1: t1, lvl: m.modes && m.modes.known ? m.modes.share * 100 : NaN, cyc: m.cyc && m.cyc.real ? m.cyc.sat * 100 : NaN,
         wob: m.wob && m.wob.ok ? m.wob.rms_med : NaN, wobP: m.wob && m.wob.ok ? m.wob.pureMed : NaN, stopRest: m.stop && m.stop.ok ? m.stop.rest : NaN, stopT: m.stop && m.stop.ok ? m.stop.t_s : NaN, stopSw: m.stop && m.stop.ok ? m.stop.swing : NaN, wobF: m.wob && m.wob.ok ? m.wob.f : NaN,
         spool: num(m.spool_up_s), band: m.gov ? num(m.gov.within20) : NaN, over: m.gov ? num(m.gov.rate) : NaN,
         pend: (m.osc && m.osc.n) ? m.osc.n_big / m.osc.n * 100 : NaN, tail: te ? te.pct : NaN,
-        hfRoll: (m.vib && m.vib.ok && m.vib.hfA) ? m.vib.hfA[0] : NaN, p1: p1, typeN: m.demand ? ({ 'Schwebeflug': 0, 'Manöver': 1, 'hart': 2 }[m.demand.type]) : NaN, vcell: m.hasElec ? num(m.v_min_cell) : NaN, rInt: (m.hasElec && isFinite(m.r_int)) ? m.r_int * 1000 / m.cells : NaN, flight: num(m.flight_s)
+        hfRoll: (m.vib && m.vib.ok && m.vib.hfA) ? m.vib.hfA[0] : NaN, p1: p1, typeN: m.demand ? ({ 'Schwebeflug': 0, 'Manöver': 1, 'hart': 2, 'ohne Zyklik': 3 }[m.demand.type]) : NaN, vcell: m.hasElec ? num(m.v_min_cell) : NaN, rInt: (m.hasElec && isFinite(m.r_int)) ? m.r_int * 1000 / m.cells : NaN, flight: num(m.flight_s)
       }
     };
     Object.keys(ysr).forEach(function (k) { rec.met[k] = ysr[k]; });
@@ -2825,7 +2927,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     });
     list.sort(function (a, b) { return a.ts - b.ts; }); if (list.length > 200) list = list.slice(list.length - 200); save(list);
   }
-  function forCraft(craft) { return load().filter(function (x) { return x.craft === craft; }).map(function (x) { return { id: x.id, craft: x.craft, ts: x.ts, name: x.name, par: revive(x.par), met: revive(x.met) }; }); }
+  function forCraft(craft) { return load().filter(function (x) { return x.craft === craft; }).map(function (x) { return { nc: x.nc, id: x.id, craft: x.craft, ts: x.ts, name: x.name, par: revive(x.par), met: revive(x.met) }; }); }
   function clear() { save([]); }
 
   // Bewertung einer Änderung: kleiner ist besser
@@ -2839,7 +2941,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     ['stopCW', 'Stop-Gain cw', 'stopM', 'Restdrehung nach Stopp in Richtung -', 1, ''], ['stopCCW', 'Stop-Gain ccw', 'stopP', 'Restdrehung nach Stopp in Richtung +', 1, ''],
     ['yawP', 'Gier-P', 'yOS', 'Überschwingen der Gier-Sprungantwort', 1, ' %'], ['yawI', 'Gier-I', 'yOS', 'Überschwingen der Gier-Sprungantwort', 1, ' %'],
     ['govP', 'Governor-P', 'pend', 'Drehzahl-Pendeln', 1, ' % der Fenster'], ['govF', 'Governor-F', 'over', 'Überschwinger/min', 1, ''], ['govI', 'Governor-I', 'band', 'Zeit im \u00b120-U/min-Band', 0, ' %']];
-  var TYPE = ['Schwebeflug', 'Manöver', 'hart'];
+  var TYPE = ['Schwebeflug', 'Manöver', 'hart', 'ohne Zyklik'];
   function notes(list) {
     var out = [];
     for (var i = 1; i < list.length; i++) {
@@ -2867,19 +2969,23 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     var hn = []; // Hinweise für den Verlauf-Tab
     // Gier-I: nur reine Schwebeflug-Fenster (wobP) zählen
     var idx = (it.R || []).findIndex(function (q) { return /Gier-I: in kleinen Schritten testen/.test(q.title); });
-    var pts = hist.filter(function (x) { return isFinite(x.par.yawI) && isFinite(x.met.wobP); }); if (isFinite(cur.wobP) && isFinite(p.yawI)) pts.push({ par: p, met: cur, cur: true });
+    // nur Flüge mit gleichem Flugprofil; ein Wert gilt erst mit mindestens 2 Flügen als belegt
+    var pts = hist.filter(function (x) { return isFinite(x.par.yawI) && isFinite(x.met.wobP) && x.met.typeN === cur.typeN; }); if (isFinite(cur.wobP) && isFinite(p.yawI)) pts.push({ par: p, met: cur, cur: true });
     var byI = {}; pts.forEach(function (x) { var k = Math.round(x.par.yawI); (byI[k] = byI[k] || []).push(x.met.wobP); });
     var ks = Object.keys(byI).map(Number).sort(function (a, b) { return a - b; });
     if (idx >= 0 && ks.length >= 2) {
       var avg = {}; ks.forEach(function (k) { avg[k] = byI[k].reduce(function (s, v) { return s + v; }, 0) / byI[k].length; });
-      var best = ks.reduce(function (a, k) { return avg[k] < avg[a] ? k : a; }, ks[0]), curI = Math.round(p.yawI), q = it.R[idx];
-      var tab = ks.map(function (k) { return 'I ' + k + ': ' + f1(avg[k]) + ' \u00b0/s'; }).join(', ');
-      var txt = 'Heck-Pendeln im reinen Schwebeflug je Gier-I - ' + tab + '.';
-      if (best !== curI && avg[best] < avg[curI] * 0.8) it.R.splice(idx, 1, { area: 'PID', title: 'Gier-I zurück auf ' + best + ' (bester bisheriger Wert)', obs: txt, cli: ['set yaw_i_gain = ' + best], note: 'Mit diesem Wert war das Heck im ruhigen Schwebeflug bisher am ruhigsten. Pro Flug nur einen Wert ändern.' });
-      else if (best === curI && ks.length >= 3 && curI === ks[ks.length - 1] === false) { q.obs = txt + ' Der aktuelle Wert ist bisher der beste.'; q.cli = []; q.note = 'Gier-I so lassen; als Nächstes Mechanik/Stop-Gain betrachten.'; }
-      else { q.obs = txt + ' Kein klarer Unterschied zwischen den Werten.'; q.cli = []; q.note = 'Gier-I ist offenbar nicht der Hebel. Heck-Mechanik prüfen (Pitchschieber, Servoarm/Gestänge, Riemen, Lager).'; }
+      var best = ks.reduce(function (a, k) { return avg[k] < avg[a] ? k : a; }, ks[0]), curI = Math.round(p.yawI), q = it.R[idx], sure = byI[best].length >= 2, r5 = function (x) { return Math.round(x / 5) * 5; };
+      var txt = 'Heck-Pendeln im reinen Schwebeflug je Gier-I (gleiches Flugprofil) - ' + ks.map(function (k) { return 'I ' + k + ': ' + f1(avg[k]) + ' \u00b0/s (' + byI[k].length + (byI[k].length === 1 ? ' Flug)' : ' Flüge)'); }).join(', ') + '.';
+      if (best !== curI && sure && avg[best] < avg[curI] * 0.8) {
+        var lim = r5(curI * (best > curI ? 1.15 : 0.85)), to = best > curI ? Math.min(best, lim) : Math.max(best, lim);
+        it.R.splice(idx, 1, { area: 'PID', title: to === best ? 'Gier-I zurück auf ' + best + ' (bester bisheriger Wert)' : 'Gier-I schrittweise Richtung ' + best + ' (bester bisheriger Wert)', obs: txt, cli: ['set yaw_i_gain = ' + to], note: 'Bei I ' + best + ' war das Heck in ' + byI[best].length + ' vergleichbaren Flügen am ruhigsten. Höchstens 15 % pro Flug ändern.' });
+      } else if (best === curI && ks.length >= 3 && ks.every(function (k) { return byI[k].length >= 2; })) { q.obs = txt + ' Der aktuelle Wert ist bisher der beste.'; q.cli = []; q.note = 'Gier-I so lassen; als Nächstes Mechanik/Stop-Gain betrachten.'; }
+      else q.obs = txt + ' Das reicht noch nicht für eine sichere Richtung.';
       (it.F || []).forEach(function (f) { if (/Heck pendelt langsam/.test(f.title)) f.todo = txt + ' Siehe Tab Verlauf.'; });
     }
+    // Vergleichsflug zeigt: Pendeln kommt von außen -> Gier-I-Versuch entfällt
+    try { var wc = wobCause(it); if (wc && /von außen/.test(wc.title)) it.R = (it.R || []).filter(function (q) { return !/Gier-I: in kleinen Schritten/.test(q.title); }); } catch (e) { }
     // Governor-P
     var hp = hist.filter(function (x) { return isFinite(x.par.govP) && x.par.govP > p.govP + 1 && isFinite(x.met.pend); });
     if (hp.length && isFinite(cur.pend)) {
@@ -2891,13 +2997,26 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
       }
     }
   }
+  // Standard-Ansicht: dieser Flug gegen den letzten davor. good = ab hier unauffällig, step = kleinster Unterschied, der zählt
+  var CMP = [['wobP', 'Ruhe des Hecks im Schweben', 1.5, 0.6], ['stopP', 'Heck-Stopp links herum', 0.25, 0.08], ['stopM', 'Heck-Stopp rechts herum', 0.25, 0.08], ['tail', 'Heck-Servo am Anschlag', 0.2, 0.3], ['pend', 'Schwankende Drehzahl', 8, 5], ['over', 'Drehzahl-Sprünge', 20, 10], ['hfRoll', 'Vibrationen', 4, 0.8]];
+  var LBL = { stopCW: 'Stop-Gain im Uhrzeigersinn', stopCCW: 'Stop-Gain gegen den Uhrzeigersinn', yawP: 'Heck P', yawI: 'Heck I', yawD: 'Heck D', yawF: 'Heck F', rollP: 'Roll P', rollI: 'Roll I', rollD: 'Roll D', rollF: 'Roll F', pitchP: 'Nick P', pitchI: 'Nick I', pitchD: 'Nick D', pitchF: 'Nick F', govM: 'Drehzahlregler Master-Gain', govP: 'Drehzahlregler P', govI: 'Drehzahlregler I', govD: 'Drehzahlregler D', govF: 'Drehzahlregler F', lpf1: 'Tiefpass-Filter 1', lpf2: 'Tiefpass-Filter 2', dnN: 'Anzahl Dynamische Kerben', dnA: 'Dynamische Kerben Minimum', dnB: 'Dynamische Kerben Maximum', dnQ: 'Dynamische Kerben Schärfe' };
+  function compare(it) {
+    var r = makeRec(it); if (!r) return null; var l = forCraft(r.craft).filter(function (x) { return x.ts < r.ts; }); if (!l.length) return null;
+    var a = l[l.length - 1], same = isFinite(a.met.typeN) && a.met.typeN === r.met.typeN, rows = [], chg = [], old = false;
+    CMP.forEach(function (c) {
+      var x = a.met[c[0]], y = r.met[c[0]]; if (!isFinite(x) || !isFinite(y)) return; var d = y - x, big = Math.abs(d) >= c[3] && Math.abs(d) >= 0.2 * Math.max(Math.abs(x), Math.abs(y));
+      rows.push({ label: c[1], t: big && !(x < c[2] && y < c[2]) ? (d < 0 ? 'besser' : 'schlechter') : y < c[2] ? 'weiterhin gut' : 'unverändert' });
+    });
+    Object.keys(LBL).forEach(function (k) { var p = a.par[k], q = r.par[k]; if (p === undefined) { old = true; return; } if (isFinite(p) && isFinite(q) && p !== q) chg.push({ plain: LBL[k], a: p, b: q }); });
+    return { ts: a.ts, name: a.nc ? a.name : '', same: same, rows: rows, chg: chg, old: old };
+  }
   // Export/Import des gesamten Verlaufs (alle Helis) als JSON-Text
   function exportJson() { return JSON.stringify({ app: 'rfla', version: 1, list: load() }); }
   function importJson(txt) {
     var d; try { d = JSON.parse(txt); } catch (e) { return { ok: false, error: 'Keine gültige JSON-Datei.' }; }
     var src = Array.isArray(d) ? d : (d && d.app === 'rfla' ? d.list : null); if (!Array.isArray(src)) return { ok: false, error: 'Datei ist kein Verlauf dieser App.' };
     var list = load(), have = {}, add = 0; list.forEach(function (x) { have[x.id] = 1; });
-    src.forEach(function (r) { if (r && typeof r.id === 'string' && typeof r.craft === 'string' && isFinite(r.ts) && r.par && r.met && !have[r.id]) { list.push({ id: r.id, craft: r.craft, ts: r.ts, name: String(r.name || ''), par: clean(revive(r.par)), met: clean(revive(r.met)) }); have[r.id] = 1; add++; } });
+    src.forEach(function (r) { if (r && typeof r.id === 'string' && typeof r.craft === 'string' && isFinite(r.ts) && r.par && r.met && !have[r.id]) { list.push({ v: r.v, nc: !!r.nc, id: r.id, craft: r.craft, ts: r.ts, name: String(r.name || ''), par: clean(revive(r.par)), met: clean(revive(r.met)) }); have[r.id] = 1; add++; } });
     list.sort(function (a, b) { return a.ts - b.ts; }); if (list.length > 200) list = list.slice(list.length - 200); save(list);
     return { ok: true, added: add, total: list.length };
   }
@@ -2927,14 +3046,14 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     var base = { xlabel: 'Flug Nr.', xlim: [0.5, n + 0.5], vlines: vl };
     function P(title, ylabel, series, extra) { var o = { title: title, ylabel: ylabel, series: series }; Object.keys(base).forEach(function (k) { o[k] = base[k]; }); Object.keys(extra || {}).forEach(function (k) { o[k] = extra[k]; }); return o; }
     var rows = [
-      { h: 190, panels: [P('Heck im ruhigen Schwebeflug', '\u00b0/s Gier-Gyro', ser('wobP', C.orange, 1, 'Heck ruhig'), { hlines: [{ y: 2.5, color: 'rgba(52,211,153,.6)' }] }), P('Heck: Einrasten und Anschlag', '%', ser('stopRest', C.blue, 100, 'Stopp-Rest %').concat(ser('tail', C.red, 1, 'Heck am Anschlag %')))] },
+      { h: 190, panels: [P('Heck im ruhigen Schwebeflug', '\u00b0/s Gier-Gyro', ser('wobP', C.orange, 1, 'Heck ruhig'), { hlines: [{ y: 1.5, color: 'rgba(52,211,153,.6)' }] }), P('Heck: Einrasten und Anschlag', '%', ser('stopRest', C.blue, 100, 'Stopp-Rest %').concat(ser('tail', C.red, 1, 'Heck am Anschlag %')))] },
       { h: 190, panels: [P('Governor', '% bzw. 1/min', ser('pend', C.purple, 1, 'Pendeln %').concat(ser('over', C.yellow, 1, 'Überschwinger/min'))), P('Akku', 'mΩ je Zelle', ser('rInt', C.green, 1, 'Innenwiderstand mΩ/Zelle'))] },
       { h: 190, panels: [P('Vibration roh: Haupt- und Heckrotor', '\u00b0/s', ser('p1', C.purple, 1, 'Hauptrotor 1P').concat(ser('t1', C.orange, 1, 'Heckrotor'))), P('Restvibration Roll nach Filtern', '\u00b0/s', ser('hfRoll', C.blue, 1, 'Roll'))] }];
-    Ch.figure(el, { title: 'Verlauf über ' + n + ' Flüge (' + r.craft + ')', caption: 'Jeder Punkt ist ein gespeichertes Log (Nr. wie in der Tabelle). Gelb gestrichelt: dort wurde ein Parameter geändert. Flüge mit unterschiedlichem Flugprofil (Spalte Profil) sind nur eingeschränkt vergleichbar. Grüne Linie links oben: Richtwert 2,5 °/s.', rows: rows });
+    Ch.figure(el, { title: 'Verlauf über ' + n + ' Flüge (' + r.craft + ')', caption: 'Jeder Punkt ist ein gespeichertes Log (Nr. wie in der Tabelle). Gelb gestrichelt: dort wurde ein Parameter geändert. Flüge mit unterschiedlichem Flugprofil (Spalte Profil) sind nur eingeschränkt vergleichbar. Grüne Linie links oben: Richtwert 1,5 °/s.', rows: rows });
   }
   // Ursache des Heck-Pendelns aus einem anderen Flug mit gleichen Gier-Einstellungen (wenn dieser Flug zu wenig Stick-Anregung hat)
   function wobCause(it) {
-    var m = it.m, W = m && m.wob, r = makeRec(it); if (!r || !W || !W.ok || !W.pureOk || !(W.pureMed >= 2.5) || !isFinite(W.f)) return null;
+    var m = it.m, W = m && m.wob, r = makeRec(it); if (!r || !W || !W.ok || !W.pureOk || !(W.pureMed >= 1.5) || !isFinite(W.f)) return null;
     var D = m.sr && m.sr.wobDiag; if (D && D.src === 'log') return null;
     var fq = Math.min(5, Math.max(1.5, W.f)), g0 = Math.floor(fq * 2) * 5, g1 = Math.min(50, g0 + 5), u = (fq * 10 - g0) / 5, sOf = function (x) { var a = x.met['ys' + g0], b = x.met['ys' + g1]; return isFinite(a) && isFinite(b) ? a + u * (b - a) : (u < 0.5 ? a : b); }, same = ['yawP', 'yawI', 'yawD', 'stopCW', 'stopCCW'];
     var cand = forCraft(r.craft).filter(function (x) { return x.id !== r.id && isFinite(sOf(x)) && same.every(function (p) { return x.par[p] === r.par[p] || (!isFinite(x.par[p]) && !isFinite(r.par[p])); }); });
@@ -2946,8 +3065,259 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     if (cls === 'ext') return { sev: 'info', area: 'Heck', title: 'Pendeln kommt eher von außen (aus Vergleichsflug)', obs: obs + ' Der Regelkreis dämpft dort also, er verstärkt nicht.', todo: 'Wahrscheinlich Wind/Böen oder Mechanik (Spiel/Reibung in Heckanlenkung, Pitchschieber, Riemen, Welle). Gains ändern hilft wenig - erst Mechanik prüfen und bei Windstille vergleichen.' };
     return { sev: 'info', area: 'Heck', title: 'Pendeln: Regelkreis dämpft kaum (aus Vergleichsflug)', obs: obs, todo: 'Teils Regelkreis, teils äußere Ursache. Zuerst Mechanik und Wind ausschließen, dann Gier-P in kleinen Schritten testen.' };
   }
-  var api = { wobCause: wobCause, exportJson: exportJson, importJson: importJson, trendFig: trendFig, store: store, adapt: adapt, tabHtml: tabHtml, clear: clear, makeRec: makeRec };
+  var api = { compare: compare, wobCause: wobCause, exportJson: exportJson, importJson: importJson, trendFig: trendFig, store: store, adapt: adapt, tabHtml: tabHtml, clear: clear, makeRec: makeRec };
   root.RFH = api;
+})(typeof self !== 'undefined' ? self : this);
+
+/* Standard-Ansicht: Klartext zu jedem Befund, ein nächster Schritt, Vergleich zum letzten Flug.
+   KB-Zeile: [Muster im Fachtitel, Klartext-Titel, Bedeutung, Was tun ('' = Einstellung, läuft über den nächsten Schritt), Hintergrund für den Experten-Modus] */
+(function (root) {
+  'use strict';
+  var KB = [
+    [/^Heck-Servo am Anschlag/, 'Dem Heck geht der Weg aus', 'Das Heck-Servo steht in harten Momenten ganz am Ende seines Wegs. Dann dreht das Heck weg, egal wie gut die Einstellungen sind.', 'Prüfe den Servoweg im Configurator, die Hebellänge am Servohorn und ob der Pitchschieber leicht läuft. Wenn das stimmt: mehr Drehzahl oder größere Heckblätter.', 'Der Heckschub hängt vom Blattwinkel und vom Quadrat der Heckdrehzahl ab. Viel Pitch verlangt viel Drehmoment, gleichzeitig sinken Akkuspannung und Drehzahl: Bedarf und Reserve laufen auseinander. Am Anschlag ist der Regelkreis offen: der Regler verlangt mehr, das Servo kann nicht folgen. Die Firmware hält dann den I-Anteil an, damit er sich nicht weiter auflädt.'],
+    [/^Heck-Servo kurz am Anschlag/, 'Heck-Servo war kurz am Ende seines Wegs', 'Das kam nur vereinzelt vor. Bei harten Manövern ist das noch kein Problem.', 'Im Auge behalten. Wird es häufiger, Servoweg und Hebellänge am Heck prüfen.', 'Einzelne kurze Anschläge entstehen bei Drehmoment-Spitzen. Entscheidend ist, wie oft es passiert und wie weit das Heck dabei vom Sollwert abweicht.'],
+    [/^Heck pendelt langsam.*nicht eindeutig/, 'Heck-Ruhe war nicht sicher messbar', 'In diesem Flug waren die Sticks auch im Schweben immer etwas in Bewegung.', 'Beim nächsten Flug etwa 30 Sekunden möglichst ruhig schweben. Kleine Korrekturen sind in Ordnung.', 'Kleine Stick-Bewegungen erzeugen dieselben Frequenzen wie ein langsames Pendeln. Ohne reine Schwebefenster lassen sich beide nicht trennen.'],
+    [/^Heck pendelt langsam/, 'Heck pendelt im Schweben leicht hin und her', 'Auch ohne Stick-Bewegung wandert das Heck langsam nach links und rechts.', '', 'Langsames Pendeln (etwa 2 bis 4 Hz) entsteht, wenn der I-Anteil dem Heck hinterherläuft, oder durch Wind, Spiel und Reibung in der Anlenkung. Schwingt der I-Anteil im Regler stärker als P, spricht das eher für den Regler. Sicher wird es erst im Vergleich zweier Flüge mit nur einem geänderten Wert.'],
+    [/^Kein langsames Heck-Pendeln/, 'Heck steht im Schweben ruhig', '', '', ''],
+    [/^Heck ruhig/, 'Heck ist ruhig', '', '', ''],
+    [/^Heck schwingt bei ruhigem Stick/, 'Heck zittert, obwohl der Stick ruhig ist', 'Das Heck schwingt schnell hin und her, ohne dass du etwas steuerst.', '', 'Schnelle Schwingungen nur auf der Gier-Achse sind typisch für zu viel P oder D: der Regler korrigiert schneller, als Servo und Heckrotor folgen können. Zeigen Roll und Nick dasselbe, kommt die Schwingung eher aus der Mechanik.'],
+    [/^Gelegentliche Heck-Schwingungsspitzen/, 'Heck zittert ab und zu kurz', 'Einzelne kurze Schwingungen, meist nach harten Manövern.', 'Heckriemen, Heckrotorlager und Blattgriffe auf Spiel prüfen.', 'Der Wert ist die Schwingungsenergie zwischen 8 und 20 Hz bei ruhigem Gier-Stick. Unterhalb der Notch-Filtergrenze können Filter nichts ausrichten, deshalb zählt hier die Ursache.'],
+    [/^Heck und Drehzahl schwingen gemeinsam/, 'Heck und Drehzahl schaukeln sich gegenseitig auf', 'Wenn das Heck schwingt, schwankt auch die Rotordrehzahl.', '', 'Der Governor mischt den Heck-Ausgang in das Gas ein. Schwingt das Heck, schwingt dadurch auch das Gas. Belegt ist hier nur das gemeinsame Auftreten, nicht welche Seite die Ursache ist.'],
+    [/^Heck rastet nach dem Stopp weich ein/, 'Heck bremst nach Pirouetten zu weich', 'Nach dem Loslassen dreht das Heck noch ein Stück weiter, statt sofort zu stehen.', '', 'Die Firmware multipliziert P und I am Heck mit einem Stop-Gain, je nachdem, in welche Richtung sie korrigieren muss. Er wirkt also nicht nur beim Stopp, dort fällt er aber am meisten auf. Ein höherer Wert bremst härter, ein zu hoher Wert lässt das Heck zurückfedern. Beide Richtungen verhalten sich unterschiedlich, weil das Rotordrehmoment in einer Richtung mitbremst.'],
+    [/^Heck schwingt nach dem Stopp nach/, 'Heck federt nach Pirouetten zurück', 'Beim Stoppen schießt das Heck über den Haltepunkt hinaus und kommt zurück.', '', 'Der Gegenschwung wird als Anteil der vorherigen Drehrate gemessen. Hohe Werte bedeuten: zu viel Stop-Gain, oder der I-Anteil hat sich während der Pirouette aufgeladen und wirkt nach dem Stopp noch nach.'],
+    [/^Heck rastet sauber ein/, 'Heck stoppt sauber', '', '', ''],
+    [/^Heck-Einrasten: zu wenige/, 'Heck-Stopps waren nicht messbar', 'In diesem Flug gab es zu wenige klare Pirouetten-Stopps.', 'Beim nächsten Flug ein paar Pirouetten hart stoppen und den Stick danach kurz in der Mitte lassen.', 'Gezählt wird ein Stopp nur, wenn die Vorgabe danach in der Mitte bleibt. Wer nur antippt oder die Richtung wechselt, dreht absichtlich weiter; das darf nicht als weiches Einrasten zählen.'],
+    [/^Zieldrehzahl steht nicht/, 'Drehzahl nicht bewertbar', 'Die Zieldrehzahl steht nicht im Log.', 'Im Configurator unter Blackbox das Feld für den Drehzahlregler einschalten.', ''],
+    [/^Roll und Nick wurden nicht/, 'Wohl kein normaler Flug', 'Roll und Nick wurden nie bewegt. Das sieht nach einem Lauf am Boden aus.', 'Für eine Bewertung einen normalen Flug loggen.', ''],
+    [/^Heck schwingt bei Stick-Sprüngen/, 'Heck reagiert auf den Stick etwas zu heftig', 'Bei schnellen Stick-Bewegungen dreht das Heck kurz weiter als gewünscht.', '', 'Die Sprungantwort wird aus normalen Flugdaten berechnet. Überschwingen bedeutet zu wenig Dämpfung, also P zu hoch oder D zu niedrig.'],
+    [/^Gier-Regelkreis hat eine Resonanz/, 'Heck-Regelung ist etwas zu scharf eingestellt', 'Bei schnellen Stick-Bewegungen verstärkt die Regelung, statt genau zu folgen.', '', 'Der Frequenzgang vergleicht Stick-Vorgabe und tatsächliche Drehung je Frequenz. Ideal ist überall 1. Eine Spitze oberhalb von 5 Hz deutet auf zu viel P oder zu wenig D, eine darunter auf zu viel I.'],
+    [/^Pendeln kommt aus dem Gier-Regelkreis/, 'Das Heck-Pendeln kommt von den Einstellungen', 'Die Messung zeigt: die Regelung verstärkt das Pendeln selbst.', '', 'Die Stör-Empfindlichkeit sagt, was der Regler aus einer Störung macht: unter 1 dämpft er, über 1 verstärkt er. Kein Regler dämpft überall, was unten gewonnen wird, geht oben verloren.'],
+    [/^Pendeln kommt eher von außen/, 'Das Heck-Pendeln kommt eher von Wind oder Mechanik', 'Die Regelung dämpft hier bereits. Andere Einstellungen bringen wenig.', 'Spiel und Leichtgängigkeit der Heckanlenkung prüfen und bei Windstille noch einmal vergleichen.', 'Die Stör-Empfindlichkeit liegt bei der Pendelfrequenz unter 1, der Regler dämpft also. Was übrig bleibt, wird von außen nachgeliefert: Böen, Reibung im Pitchschieber oder Spiel im Gestänge.'],
+    [/^Pendeln: Regelkreis/, 'Das Heck-Pendeln hat wohl mehrere Ursachen', 'Die Regelung hilft kaum, verursacht es aber auch nicht allein.', 'Zuerst Spiel und Leichtgängigkeit der Heckanlenkung prüfen.', ''],
+    [/^Ursache des Pendelns hier nicht/, 'Ursache des Heck-Pendelns noch offen', 'Dafür gab es zu wenig Pirouetten in diesem Flug.', 'Beim nächsten Flug ein paar Pirouetten und Stopps einbauen.', ''],
+    [/^Drehzahl schießt bei Lastwechseln/, 'Drehzahl springt bei Pitch-Wechseln zu weit hoch', 'Nach harten Pitch-Bewegungen dreht der Rotor kurz deutlich zu schnell.', '', 'Der Governor hat zwei Werkzeuge: die Vorsteuerung F gibt Gas, sobald du Pitch gibst, P und I korrigieren danach den Fehler. Zu viel F zeigt sich als Überschwingen beim Pitch-Geben, zu wenig als Überschwingen beim Wegnehmen.'],
+    [/^Gelegentliche Drehzahl-Überschwinger/, 'Drehzahl springt manchmal etwas zu hoch', 'Nach Pitch-Bewegungen dreht der Rotor kurz etwas zu schnell.', '', 'Gezählt werden Abweichungen von mehr als 100 U/min über dem Ziel. Der Flugstil beeinflusst die Zahl stark, deshalb nur ähnliche Flüge vergleichen.'],
+    [/^Drehzahl bricht unter Last ein/, 'Drehzahl fällt bei viel Pitch ab', 'Bei harten Manövern wird der Rotor spürbar langsamer.', 'Akku prüfen: bricht die Spannung ein, kann die Regelung das nicht ausgleichen.', 'Ein Einbruch kann zwei Ursachen haben: der Regler reagiert zu schwach, oder der Antrieb gibt nicht mehr her. Läuft der Gas-Ausgang ans Limit oder bricht die Akkuspannung ein, hilft kein Gain.'],
+    [/^Drehzahl pendelt zeitweise/, 'Drehzahl schwankt zeitweise hin und her', 'Der Rotor wird im Wechsel etwas schneller und langsamer, hörbar als leichtes Auf und Ab.', '', 'Gleichmäßiges Pendeln (2 bis 10 Hz) ist typisch für zu viel Governor-P. Regel aus der Rotorflight-Doku: P erhöhen, bis es leicht schwingt, dann um ein Drittel zurück. Schwankt die Frequenz stark, waren es eher deine Lastwechsel.'],
+    [/^Kein nennenswertes Drehzahl-Pendeln/, 'Drehzahl schwankt nicht', '', '', ''],
+    [/^Governor hält die Drehzahl sauber/, 'Drehzahl bleibt konstant', '', '', ''],
+    [/^Reaktion auf Kollektiv/, 'Drehzahl reagiert spürbar auf Pitch-Wechsel', 'Beim Geben oder Wegnehmen von Pitch weicht die Drehzahl kurz ab.', '', 'Verglichen wird die mittlere Abweichung in knapp einer Sekunde nach schnellen Pitch-Bewegungen. Liegt sie innerhalb von 20 U/min, ist die Vorsteuerung gut getroffen.', 'Drehzahl bleibt bei Pitch-Wechseln stabil'],
+    [/^Variables Drehzahlziel/, 'Drehzahl-Bewertung nur eingeschränkt möglich', 'Die Zieldrehzahl hat sich im Flug verändert.', 'Für eine genaue Bewertung mit fester Drehzahl fliegen.', ''],
+    [/^Governor-Abstimmung nicht möglich|^Interner Governor nicht aktiv/, 'Drehzahlregler nicht auswertbar', 'Der Rotorflight-Drehzahlregler ist aus oder steht nicht im Log.', '', 'Regelt der ESC die Drehzahl, stehen die Anteile P, I, D und F nicht im Log. Eine Abstimmung ist dann nur im ESC möglich.'],
+    [/^Governor-Anteile/, '', '', '', 'I trägt die Grundlast, P reagiert auf den aktuellen Fehler, F gibt vorausschauend Gas. Arbeitet P dauernd stark, fehlt meist F oder I.'],
+    [/^Hoch-\/Auslauf/, '', '', '', ''],
+    [/^Drehzahl-Telemetrie bricht/, 'Drehzahl-Anzeige endet beim Gas-aus sofort', 'Entweder meldet der Regler (ESC) nichts mehr, oder er bremst den Rotor aktiv.', 'Am Boden prüfen: läuft der Rotor nach Gas-aus frei aus? Falls nicht, die Bremse im ESC abschalten.', ''],
+    [/^Starker Spannungseinbruch/, 'Akku bricht unter Last stark ein', 'Bei harten Manövern fällt die Spannung zu weit ab. Das kostet Leistung und schadet dem Akku.', 'Akku voll und warm einsetzen, Stecker und Kabel prüfen. Bleibt es so, ist der Akku zu schwach oder verbraucht.', 'Der Einbruch ist Strom mal Innenwiderstand. Der Widerstand steigt mit Alter und Kälte. Bei gleichem Strom zeigt ein Akku-Vergleich sofort, ob Akku oder Stecker die Engstelle sind.'],
+    [/^Spannung bricht unter Last spürbar/, 'Akku gibt unter Last spürbar nach', 'Für harte Flüge noch in Ordnung, aber ohne große Reserve.', 'Über die nächsten Flüge beobachten. Wird es schlechter, lässt der Akku nach.', 'Die Richtwerte liegen bei 3,5 V (Hinweis) und 3,3 V je Zelle (Handlungsbedarf), gemessen am tiefsten geglätteten Wert im Flug.'],
+    [/^Akku tief entladen/, 'Akku zu leer geflogen', 'Nach der Landung war kaum noch Reserve übrig.', 'Früher landen.', ''],
+    [/^Landung mit Reserve/, 'Mit genug Akku gelandet', '', '', ''],
+    [/^Spannungseinbruch unkritisch/, 'Akku hält die Spannung gut', '', '', ''],
+    [/^Innenwiderstand/, '', '', '', 'Geschätzt aus Paaren von Strom- und Spannungssprüngen. Der Wert enthält Akku, Kabel und Stecker und eignet sich vor allem zum Vergleich.'],
+    [/^Keine Spannungs-/, 'Akku nicht auswertbar', 'Im Log fehlen Spannung und Strom.', 'Im Configurator unter Blackbox die Felder für Spannung und Strom einschalten.', ''],
+    [/^ESC-Temperatur nicht geloggt/, 'Regler-Temperatur nicht im Log', '', '', ''],
+    [/^ESC sehr heiß/, 'Regler (ESC) wird zu heiß', 'Er kann bei dieser Temperatur abschalten.', 'Kühlung verbessern oder kürzer und sanfter fliegen.', ''],
+    [/^ESC wird warm/, 'Regler (ESC) wird warm', 'Noch in Ordnung, aber mit wenig Reserve.', 'An heißen Tagen beobachten.', ''],
+    [/^ESC-Temperatur unkritisch/, 'Regler (ESC) bleibt kühl', '', '', ''],
+    [/^Antrieb am Limit/, 'Motor läuft am Limit', 'Es gibt keine Leistungsreserve mehr. Drehzahl-Einstellungen helfen dann nicht.', 'Niedrigere Drehzahl fliegen, anderes Ritzel wählen oder den Akku prüfen.', 'Steht der Gas-Ausgang über 95 %, kann der Governor nichts mehr nachlegen. Die Drehzahl fällt dann unabhängig von den Gains.'],
+    [/^Wenig Leistungsreserve/, 'Motor hat wenig Reserve', 'Bei harten Manövern kann die Drehzahl einbrechen.', 'Akku und Übersetzung im Blick behalten.', ''],
+    [/^Gesunde Leistungsreserve/, 'Motor hat genug Reserve', '', '', ''],
+    [/^Kein Gas-Wert/, 'Motorleistung nicht auswertbar', 'Der Gas-Wert fehlt im Log.', '', ''],
+    [/^Servo läuft länger/, 'Taumelscheiben-Servo stößt an seine Grenze', 'Mindestens ein Servo steht immer wieder ganz am Ende seines Wegs.', 'Servowege, Pitch-Bereich und Anlenkung der Taumelscheibe prüfen. Läuft alles frei, ohne zu klemmen?', 'Der Anschlag ist hier der kleinste und größte Wert, der im Flug vorkam. Bleibt ein Servo dort länger stehen, begrenzt meist der Mischer oder ein Servo-Limit.'],
+    [/^Kein Servo dauerhaft/, 'Servos haben genug Weg', '', '', ''],
+    [/^Deutlicher Resonanzpeak/, 'Etwas am Heli schwingt im Schweben mit', 'Im ruhigen Schweben fällt eine gleichmäßige Schwingung auf.', 'Befestigungen prüfen: Kufen, Heckrohr, Akku und Flugregler.', 'Eine Resonanz erscheint als schmale Spitze im Spektrum. Liegt sie auf einem Vielfachen der Kopfdrehzahl, kommt sie vom Rotor, sonst meist von einem Bauteil mit eigener Schwingfrequenz. Tiefe feste Notch-Filter helfen nicht: sie verzögern die Regelung.'],
+    [/^Kein Resonanzpeak/, 'Keine auffällige Schwingung im Schweben', '', '', ''],
+    [/^Restvibration nach den Filtern (deutlich|hoch|stark)/, 'Heli vibriert zu stark', 'Die Vibrationen stören die Regelung.', 'Rotorblätter auswiegen, Blattspur prüfen, Lager und Schrauben kontrollieren.', 'Vibration im gefilterten Signal landet direkt in den Servos und macht sie warm. Mehr Filter kostet Reaktionszeit, deshalb zuerst die Ursache suchen.'],
+    [/^Restvibration nach den Filtern erhöht/, 'Heli vibriert etwas mehr als üblich', 'Noch kein Problem. Bei harten Flügen ist das meist normal.', 'Rotorblätter auswiegen, Blattspur und Lager bei Gelegenheit prüfen.', 'Gemessen wird oberhalb von 20 Hz nach allen Filtern. Harte Manöver erhöhen den Wert, deshalb nur ähnliche Flüge vergleichen.'],
+    [/^Restvibration nach den Filtern niedrig/, 'Wenig Vibrationen', '', '', ''],
+    [/^Spitze bei .*\(1P\)/, 'Hauptrotor läuft nicht ganz rund', 'Eine Vibration passt genau zur Drehzahl des Hauptrotors.', 'Rotorblätter auswiegen und die Blattspur prüfen.', '1P heißt: eine Schwingung pro Rotorumdrehung. Typisch für Unwucht oder unterschiedlich laufende Blätter.'],
+    [/^Spitze bei .*Heckrotor/, 'Heckrotor vibriert', 'Eine Vibration passt zur Drehzahl des Heckrotors.', 'Heckblätter und Heckwelle prüfen.', ''],
+    [/^Spitze bei .*P\)/, 'Vibration vom Hauptrotor', 'Eine Vibration passt zur Drehzahl des Hauptrotors.', 'Rotorkopf und Blätter prüfen.', 'Mehrfache der Rotordrehzahl entstehen bei jedem Blattdurchgang. Der RPM-Filter ist genau dafür da und wandert mit der Drehzahl mit.'],
+    [/^Spitze bei/, 'Ein Bauteil vibriert mit fester Frequenz', 'Diese Vibration hängt nicht an der Rotordrehzahl.', 'Schrauben, Servohalter, Heckrohr und Flugregler-Befestigung prüfen.', 'Test: mit anderer Kopfdrehzahl fliegen. Bleibt die Frequenz gleich, ist es eine Resonanz des Aufbaus.'],
+    [/Spitzen im Rohsignal gut ausgefiltert|^Keine auffälligen Spitzen/, 'Filter arbeiten gut', '', '', ''],
+    [/^Heckrotor bei/, 'Heckrotor vibriert', '', '', 'Die Heckrotor-Drehzahl ergibt sich aus Kopfdrehzahl und Übersetzung. Weil die Log-Rate begrenzt ist, können höhere Frequenzen an falscher Stelle erscheinen (Spiegelfrequenz).'],
+    [/^Filterwirkung/, '', '', '', 'Verglichen wird das ungefilterte mit dem gefilterten Gyro-Signal. Jedes Filter verzögert, deshalb so viel wie nötig und so wenig wie möglich.'],
+    [/^Log-Rate begrenzt/, '', '', '', 'Ein Log mit 500 Werten pro Sekunde kann nur Frequenzen bis 250 Hz zeigen. Alles darüber bleibt unsichtbar oder erscheint falsch.'],
+    [/^Kein ungefiltertes Gyro|^Vibrationsanalyse nicht möglich/, 'Vibrationen nur eingeschränkt auswertbar', '', '', ''],
+    [/^Zyklik erreicht das Limit/, 'Rollen und Flips laufen am Anschlag', 'Der Heli dreht bereits so schnell, wie die Mechanik es zulässt.', 'Bei hartem 3D normal. Fühlt es sich träge an: Taumelscheibenweg prüfen oder die Drehraten etwas senken.', 'Am Mischer-Limit ist der Regelkreis offen wie beim Heck-Servo am Anschlag. Mehr Gain ändert nichts, nur mehr Ausschlag oder eine kleinere Vorgabe.'],
+    [/^Soll-Rate wird nicht erreicht/, 'Heli dreht langsamer als eingestellt', 'Rollen oder Flips erreichen die gewünschte Geschwindigkeit nicht.', 'Taumelscheibenweg prüfen oder die Drehraten senken.', ''],
+    [/^Sprungantwort und Frequenzgang/, '', '', '', 'Die Sprungantwort zeigt, wie schnell und wie sauber der Heli einer Stick-Bewegung folgt. Sie wird aus dem normalen Flug berechnet, ein Testprogramm ist nicht nötig.'],
+    [/^Stabilisierter Flugmodus/, 'Mit Stabilisierung geflogen', 'Rollen und Nicken lassen sich so nicht bewerten.', 'Für eine Bewertung einen Flug ohne Stabilisierung loggen, wenn du das sicher fliegst.', 'Im Winkel-Modus gibt der Stick eine Neigung vor und keine Drehrate. Ein Vergleich mit dem Gyro wäre falsch, deshalb bleiben diese Abschnitte außen vor.'],
+    [/^Rettung ausgelöst/, 'Rettung wurde ausgelöst', '', 'War das keine Absicht, die Schalterbelegung prüfen.', ''],
+    [/^Funk-\/Telemetrieprobleme/, 'Aussetzer bei Funk oder Telemetrie', 'Im Flug fehlten Signale. Das ist ein Sicherheitsthema.', 'Vor dem nächsten Flug Antennen, Empfänger-Stromversorgung und Stecker prüfen und einen Reichweitentest machen.', ''],
+    [/^Funk und Telemetrie sauber/, 'Funkverbindung ohne Aussetzer', '', '', ''],
+    [/^Log nicht ausgewertet/, 'Log konnte nicht ausgewertet werden', '', '', '']
+  ];
+  var GROUP = { 'Heck': 'Heck', 'Governor': 'Drehzahl', 'ESC/Telemetrie': 'Drehzahl', 'Antrieb': 'Motor', 'ESC': 'Regler', 'Akku': 'Akku', 'Servos': 'Servos', 'Hover': 'Vibration', 'Vibration': 'Vibration', 'Regelung': 'Steuerung', 'Signal': 'Funk', 'Log': 'Funk' };
+  var GORDER = ['Heck', 'Drehzahl', 'Motor', 'Akku', 'Regler', 'Servos', 'Steuerung', 'Vibration', 'Funk'];
+  function kb(title) { for (var i = 0; i < KB.length; i++) if (KB[i][0].test(title)) return KB[i]; return null; }
+  function plain(f) {
+    var k = kb(f.title), first = function (s) { return String(s || '').split(/(?<=[.!?])\s/)[0]; };
+    if (!k) return { t: f.title, w: '', d: first(f.todo), known: false };
+    return { t: f.sev === 'ok' && k[5] ? k[5] : k[1], w: k[2], d: k[3], known: true };
+  }
+  function background(title) { var k = kb(title); return k ? k[4] : ''; }
+
+  // Einstellwerte: Name und Ort wie in der deutschen Oberfläche des Rotorflight Configurators
+  var AX = { roll: 'Roll', pitch: 'Nick', yaw: 'Heck' }, PI = { p: 'Proportional', i: 'Integral', d: 'Differential', f: 'Vorsteuerung', b: 'Verstärkung (Boost)' };
+  function param(k) {
+    var m = /^(roll|pitch|yaw)_([pidfb])_gain$/.exec(k); if (m) return { n: AX[m[1]] + ', ' + PI[m[2]], o: 'Profile, Abschnitt „PID-Regler Gains“' };
+    m = /^gov_([pidf])_gain$/.exec(k); if (m) return { n: 'Drehzahlregler, ' + m[1].toUpperCase() + '-Gain', o: 'Profile, Abschnitt „Drehzahlregler-Einstellungen“', x: 'Fehlt der Wert dort, im Configurator den Experten-Modus einschalten.' };
+    var T = {
+      yaw_ccw_stop_gain: ['Stop-Gain für die Drehung gegen den Uhrzeigersinn', 'Profile, Abschnitt „Heckrotor-Einstellungen“'], yaw_cw_stop_gain: ['Stop-Gain für die Drehung im Uhrzeigersinn', 'Profile, Abschnitt „Heckrotor-Einstellungen“'],
+      gyro_lpf1_static_hz: ['Tiefpass-Filter 1, Grenzfrequenz', 'Gyro, Abschnitt „Tiefpass-Filter“'], gyro_lpf2_static_hz: ['Tiefpass-Filter 2, Grenzfrequenz', 'Gyro'],
+      dyn_notch_count: ['Anzahl der Dynamischen Kerben', 'Gyro'], dyn_notch_min_hz: ['Minimale Frequenz der Dynamischen Kerben', 'Gyro'], dyn_notch_max_hz: ['Maximale Frequenz der Dynamischen Kerben', 'Gyro']
+    }[k];
+    return T ? { n: T[0], o: T[1] } : { n: k, o: 'Kommandozeile (CLI)' };
+  }
+  function current(k, h) {
+    var A = root.RFA, pp = function (s) { return A.pidParts(s); }, m = /^(roll|pitch|yaw)_([pidfb])_gain$/.exec(k), v;
+    if (m) v = pp(h[m[1] + 'PID'])['pidfb'.indexOf(m[2])];
+    else if ((m = /^gov_([pidf])_gain$/.exec(k))) v = pp(h.govPID)['pidf'.indexOf(m[1])];
+    else if (/^yaw_c?cw_stop_gain$/.test(k)) v = String(h.yaw_stop_gain || '').split(',').map(parseFloat)[k === 'yaw_cw_stop_gain' ? 0 : 1];
+    else v = parseFloat(h[k]);
+    return v === v && v !== undefined && v !== null ? v : NaN;
+  }
+  var WHY = [[/^Stop-Gain.*erhöhen/, 'Damit bremst das Heck nach Pirouetten härter.'], [/^Stop-Gain.*senken/, 'Damit federt das Heck nach Pirouetten weniger zurück.'],
+    [/P senken \(Pendeln\)/, 'Damit schwankt die Drehzahl weniger.'], [/P senken \(Überschwinger\)/, 'Damit springt die Drehzahl weniger hoch.'], [/P erhöhen/, 'Damit hält der Rotor die Drehzahl unter Last besser.'],
+    [/F senken/, 'Damit springt die Drehzahl beim Pitch-Geben weniger hoch.'], [/F erhöhen \(Überschwingen/, 'Damit geht das Gas beim Wegnehmen von Pitch schneller zurück.'], [/F erhöhen \(Einbruch/, 'Damit kommt beim Pitch-Geben früher Gas.'],
+    [/I erhöhen/, 'Damit findet die Drehzahl schneller zum Ziel zurück.'], [/I senken/, 'Damit liegt die Drehzahl näher am Ziel.'], [/^Gier-I zurück/, 'Mit diesem Wert stand dein Heck in vergleichbaren Flügen am ruhigsten.'], [/^Gier-I schrittweise/, 'Ein Schritt in die Richtung, in der dein Heck bisher ruhiger stand.'],
+    [/^Gier-I: in kleinen/, 'Ob das Heck damit ruhiger wird, zeigt erst der Vergleich. Wird es schlechter, probierst du danach die andere Richtung.'],
+    [/^Tiefpass 1 kann/, 'Freiwillig: Dein Heli vibriert wenig, die Regelung darf deshalb etwas direkter reagieren. Danach prüfen, ob die Servos kühl bleiben.'], [/^Breitband/, 'Damit kommen weniger Vibrationen bei den Servos an.'],
+    [/Vorsteuerung \(F\) erhöhen/, 'Damit folgt der Heli dem Stick direkter.'], [/^Yaw-P senken/, 'Damit hört das Heck auf zu zittern.'], [/Notch/, 'Damit wird die störende Vibration besser ausgefiltert.']];
+  function isSet(l) { return /^set /.test(l); }
+  /* Genau ein nächster Schritt. kind: mech (erst Mechanik/Antrieb), set (Einstellung), try (Versuch ohne sichere Richtung), opt (freiwillig), none */
+  function nextStep(it) {
+    var m = it.m, rs = (it.R || []).filter(function (r) { return (r.cli || []).some(isSet); });
+    var rank = function (r) { return /^Danach/.test(r.title) ? 6 : /^Gier-I: in kleinen/.test(r.title) ? 4 : r.area === 'PID' ? 1 : /Governor/.test(r.area) ? 2 : /^PID/.test(r.area) ? 3 : 5; };
+    rs = rs.map(function (r, i) { return [rank(r), i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+    if (m.tailLimit) return { kind: 'mech', later: rs, why: 'tail' };
+    if (m.mot && (m.mot.near >= 10 || m.mot.peak >= 99)) return { kind: 'mech', later: rs, why: 'power' };
+    if (!rs.length) return { kind: 'none', later: [] };
+    var r = rs[0], sets = r.cli.filter(isSet), mt = /^set\s+(\w+)\s*=\s*([^\s#]+)/.exec(sets[0]), k = mt[1], cur = current(k, m.hdr || {}), alt = null;
+    if (sets.length > 1) { var m2 = /^set\s+(\w+)\s*=\s*([^\s#]+)/.exec(sets[1]); if (m2 && m2[1] === k) alt = m2[2]; }
+    var why = ''; WHY.some(function (w) { if (w[0].test(r.title)) { why = w[1]; return true; } return false; });
+    return { kind: alt ? 'try' : /^Tiefpass 1 kann/.test(r.title) ? 'opt' : 'set', r: r, key: k, val: mt[2], cur: cur, alt: alt, p: param(k), why: why, cli: 'set ' + k + ' = ' + mt[2], later: rs.slice(1), group: r.area === 'Filter' ? 'Vibration' : /Governor/.test(r.area) ? 'Drehzahl' : /^(roll|pitch)_/.test(k) ? 'Steuerung' : 'Heck' };
+  }
+  // Was vor dem nächsten Flug am Heli zu prüfen ist (kurz, ohne Doppelungen)
+  function checks(it) {
+    var o = [], F = it.F, has = function (re, sev) { return F.some(function (f) { return re.test(f.title) && (!sev || sev.indexOf(f.sev) >= 0); }); };
+    if (has(/^Funk-\/Telemetrieprobleme/)) o.push('Funk: Antennen, Empfänger-Stromversorgung und Stecker prüfen, danach einen Reichweitentest machen.');
+    if (it.m.tailLimit) o.push('Heck: Servoweg, Hebellänge am Servohorn und Leichtgängigkeit des Pitchschiebers prüfen.');
+    else if (has(/^Gelegentliche Heck-Schwingungsspitzen|^Heck schwingt bei ruhigem/, ['warn', 'hint'])) o.push('Heck: Riemen, Heckrotorlager und Blattgriffe auf Spiel prüfen.');
+    if (it.m.mot && (it.m.mot.near >= 10 || it.m.mot.peak >= 99)) o.push('Motor: Übersetzung und Drehzahl prüfen, der Antrieb läuft am Limit.');
+    if (has(/^Starker Spannungseinbruch/)) o.push('Akku: voll geladen und warm einsetzen, Stecker und Kabel auf festen Sitz prüfen.');
+    if (has(/^ESC sehr heiß/)) o.push('Regler (ESC): Kühlung und Luftführung prüfen.');
+    if (has(/^Servo läuft länger/)) o.push('Taumelscheibe: Servowege und Pitch-Bereich prüfen, alles muss frei laufen.');
+    if ((it.R || []).some(function (r) { return /^Starke 1P/.test(r.title); })) o.push('Hauptrotor: Blätter auswiegen und Blattspur prüfen.');
+    if (has(/^Pendeln kommt eher von außen/) && has(/^Heck pendelt langsam/, ['warn', 'hint']) && !it.m.tailLimit) o.push('Heck: Anlenkung auf Spiel und Leichtgängigkeit prüfen.');
+    if (has(/^Deutlicher Resonanzpeak/)) o.push('Befestigungen: Kufen, Heckrohr, Akku und Flugregler auf festen Sitz prüfen.');
+    return o;
+  }
+  // Was im nächsten Log fehlen würde
+  function flyList(m) {
+    var fly = [], pure = m.wob && m.wob.ok && m.wob.pureOk, st = m.stop && m.stop.ok ? m.stop.dirs || {} : {}, p = st.plus && st.plus.n >= 3, n = st.minus && st.minus.n >= 3;
+    if (!pure) fly.push('etwa 30 Sekunden möglichst ruhig schweben, mit genug Abstand; kleine Korrekturen sind in Ordnung');
+    if (!p || !n) fly.push('4 Pirouetten hart stoppen und den Stick danach kurz in der Mitte lassen, ' + (!p && !n ? 'je links und rechts herum' : p ? 'rechts herum (im Uhrzeigersinn)' : 'links herum (gegen den Uhrzeigersinn)'));
+    return fly;
+  }
+  var api = { KB: KB, kb: kb, plain: plain, background: background, GROUP: GROUP, GORDER: GORDER, param: param, current: current, nextStep: nextStep, checks: checks, flyList: flyList };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; root.RFX = api;
+})(typeof self !== 'undefined' ? self : this);
+
+/* Standard-Ansicht: Seite zusammenbauen (Texte und Logik: simple.js) */
+(function (root) {
+  'use strict';
+  var X = root.RFX, COL = { warn: 'var(--warn)', hint: 'var(--hint)', ok: 'var(--ok)', none: 'var(--line)' }, RK = { warn: 0, hint: 1, ok: 2, none: 3 };
+  var WORD = { warn: 'Darum kümmern', hint: 'Kann besser werden', ok: 'Gut', none: 'Nicht messbar' };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function de(v, d) { return v.toFixed(d).replace('.', ','); }
+  function fin(v) { return typeof v === 'number' && isFinite(v); }
+  function when(ts) { return new Date(ts).toLocaleString('de-DE', { timeZone: 'UTC', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
+  function head(it) { var r = root.RFH && RFH.makeRec(it); return r && !r.nc && r.craft ? r.craft + ', Flug vom ' + when(r.ts) : it.name; }
+  function groups(it) {
+    var F = it.F.slice(), wc = root.RFH && RFH.wobCause ? RFH.wobCause(it) : null; if (wc) F.push(wc);
+    return X.GORDER.map(function (g) {
+      var a = F.filter(function (f) { return X.GROUP[f.area] === g; }), bad = a.filter(function (f) { return f.sev === 'warn' || f.sev === 'hint'; }).sort(function (x, y) { return RK[x.sev] - RK[y.sev]; });
+      var ok = a.filter(function (f) { return f.sev === 'ok'; }), inf = a.filter(function (f) { return f.sev === 'info' && (!/^(Heckrotor bei|Spitze bei|Zyklik erreicht)/.test(f.title) || (/\(1P\)/.test(f.title) && (it.R || []).some(function (r) { return /^Starke 1P/.test(r.title); }))) && X.plain(f).t; });
+      if (g === 'Vibration' && !bad.some(function (f) { return /\(1P\)/.test(f.title); }) && !inf.some(function (f) { return /\(1P\)/.test(f.title); }) && (it.R || []).some(function (r) { return /^Starke 1P/.test(r.title); })) inf.push({ sev: 'info', title: 'Spitze bei Rotordrehzahl (1P)' }); // gut gefiltert, Ursache trotzdem mechanisch
+      return { g: g, sev: bad.length ? bad[0].sev : ok.length ? 'ok' : 'none', bad: bad, ok: ok, inf: inf, n: a.length };
+    }).filter(function (x) { return x.bad.length || x.ok.length || x.inf.length; });
+  }
+  function dial(G) {
+    var n = G.length, open = G.filter(function (x) { return x.bad.length; }).length, meas = G.filter(function (x) { return x.sev !== 'none'; }).length, R = 96, r = 66, gap = 0.045, out = '';
+    function pt(rad, a) { return (130 + rad * Math.sin(a)).toFixed(1) + ' ' + (130 - rad * Math.cos(a)).toFixed(1); }
+    G.forEach(function (x, i) {
+      var a0 = i / n * 2 * Math.PI + gap, a1 = (i + 1) / n * 2 * Math.PI - gap, am = (a0 + a1) / 2, l = pt(R + 17, am).split(' '), an = Math.sin(am) > 0.35 ? 'start' : Math.sin(am) < -0.35 ? 'end' : 'middle';
+      if (an !== 'middle') l = pt(R + 8, am).split(' ');
+      var lab = x.g + ': ' + WORD[x.sev];
+      out += '<g class="seg s-' + x.sev + '" data-go="' + i + '" tabindex="0" role="button" aria-label="' + esc(lab) + '"><title>' + esc(lab) + '</title><path d="M' + pt(R, a0) + 'A' + R + ' ' + R + ' 0 0 1 ' + pt(R, a1) + 'L' + pt(r, a1) + 'A' + r + ' ' + r + ' 0 0 0 ' + pt(r, a0) + 'Z" fill="' + COL[x.sev] + '"/><text x="' + l[0] + '" y="' + l[1] + '" text-anchor="' + an + '" dominant-baseline="middle">' + esc(x.g) + '</text></g>';
+    });
+    return '<svg class="dial" viewBox="-40 0 340 260" role="group" aria-label="Zustand je Bereich">' + out + (open ? '<text class="dn" x="130" y="124" text-anchor="middle">' + (meas - open) + '/' + meas + '</text><text class="dl" x="130" y="150" text-anchor="middle">Bereiche gut</text>' : '<text class="dn dgood" x="130" y="136" text-anchor="middle">Gut</text>') + '</svg>';
+  }
+  // Überschrift und Einstellung betreffen verschiedene Bereiche: kurz sagen, warum
+  function link(it, S) {
+    var top = root.RFUI.issuesOf(it.F)[0]; if (!top || X.GROUP[top.area] === S.group || S.kind === 'opt') return '';
+    var re = { 'Heck': /^Heck:/, 'Drehzahl': /^(Motor|Akku):/, 'Motor': /^Motor:/, 'Akku': /^Akku:/, 'Regler': /^Regler/, 'Servos': /^Taumelscheibe:/, 'Steuerung': /^Taumelscheibe:/, 'Vibration': /^(Hauptrotor|Befestigungen):/, 'Funk': /^Funk:/ }[X.GROUP[top.area]], hit = re && X.checks(it).some(function (c) { return re.test(c); });
+    return '<p>Bei „' + esc(X.plain(top).t) + '“ ' + (hit ? 'hilft zuerst die Prüfung aus Schritt 1.' : 'zeigt das Log noch nicht, welche Einstellung hilft.') + ' Deshalb ist hier erst einmal ein anderer Bereich dran: ' + esc(S.group) + '.</p>';
+  }
+  function stepHtml(it, S) {
+    var ck = X.checks(it), fly = X.flyList(it.m), st = [];
+    if (ck.length) st.push('<h4>Am Heli prüfen</h4><ul>' + ck.map(function (c) { var p = c.indexOf(':'); return '<li><b>' + esc(c.slice(0, p)) + '</b>' + esc(c.slice(p)) + '</li>'; }).join('') + '</ul>');
+    if (S.kind === 'mech') st.push('<h4>Einstellungen noch nicht ändern</h4><p>' + (S.why === 'tail' ? 'Solange dem Heck der Weg ausgeht, helfen andere Heck-Werte nicht. Auch der Rest lässt sich erst danach sicher beurteilen.' : 'Solange der Motor am Limit läuft, helfen andere Drehzahl-Werte nicht. Auch der Rest lässt sich erst danach sicher beurteilen.') + ' Erst prüfen, dann mit denselben Werten noch einmal fliegen.</p>');
+    else if (S.kind === 'none') st.push('<h4>Einstellungen so lassen</h4><p>In diesem Flug gibt es keinen sicheren Grund für eine Änderung.</p>');
+    else {
+      var d = S.key.indexOf('_hz') > 0 ? ' Hz' : '';
+      st.push('<h4>' + (S.kind === 'opt' ? 'Eine Einstellung ändern, wenn du magst' : S.kind === 'try' ? 'Eine Einstellung ausprobieren' : 'Eine Einstellung ändern') + '</h4><div class="setv"><div class="sn">' + esc(S.p.n) + '</div><div class="sv">' + (fin(S.cur) ? '<span class="so">' + S.cur.toFixed(0) + d + '</span><span class="sa" aria-label="ändern auf">&rarr;</span>' : '') + '<b>' + esc(S.val) + d + '</b></div></div>' +
+        link(it, S) + '<p>' + esc(S.why) + '</p><p class="where">Im Rotorflight Configurator: ' + esc(S.p.o) + '. Danach speichern.' + (S.p.x ? ' ' + esc(S.p.x) : '') + '</p>' +
+        '<details class="cli"><summary>Lieber per Kommandozeile</summary><p><code>' + esc(S.cli) + '</code> <button class="btn" data-copy="' + esc(S.cli) + '">Kopieren</button></p><p class="where">Danach „save“ eingeben. ' + (/^(gyro_|dyn_)/.test(S.key) ? 'Der Wert gilt für alle Profile.' : 'Vorher das Profil wählen, das du geflogen bist.') + '</p></details>');
+    }
+    st.push('<h4>Wieder fliegen und vergleichen</h4><p>' + (S.kind === 'none' ? 'Nach dem Flug das neue Log hier öffnen.' : 'Möglichst genauso fliegen wie zuletzt und das neue Log hier öffnen. Dann siehst du, ob es geholfen hat.') + '</p>' + (fly.length ? '<p>Baue dabei ein, was diesem Log gefehlt hat:</p><ul>' + fly.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : ''));
+    return '<section class="plan"><h3>Vor dem nächsten Flug</h3><ol>' + st.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></section>';
+  }
+  function rows(G, S) {
+    return G.map(function (x, i) {
+      var main = x.bad[0] || x.ok[0] || x.inf[0], body = '', more = x.bad.length + (x.bad.length ? 0 : x.inf.length);
+      function item(f) {
+        var p = X.plain(f), later = f.sev === 'warn' || f.sev === 'hint' ? (S.kind === 'none' ? 'Dafür nennt dieses Log noch keine sichere Einstellung.' : S.kind === 'mech' ? 'Einstellungen dazu erst ändern, wenn die Prüfung am Heli erledigt ist.' : S.group === x.g && S.kind !== 'none' ? 'Darum geht es bei der Einstellung oben.' : 'Kommt später dran. Immer nur eine Sache pro Flug ändern.') : '';
+        return '<div class="it s-' + f.sev + '"><b>' + esc(p.t) + '</b>' + (p.w ? '<p>' + esc(p.w) + '</p>' : '') + (p.d || later ? '<p class="do">' + esc(p.d || later) + '</p>' : '') + '</div>';
+      }
+      x.bad.forEach(function (f) { body += item(f); });
+      if (x.inf.length) body += x.inf.map(item).join('');
+      if (x.bad.length && x.ok.length) body += '<p class="also">Gut dagegen: ' + x.ok.map(function (f) { return esc(X.plain(f).t); }).join('. ') + '.</p>';
+      else if (x.ok.length > 1 || (x.ok.length && x.inf.length)) body += '<p class="also">' + x.ok.map(function (f) { return esc(X.plain(f).t); }).join('. ') + '.</p>';
+      var sum = '<i></i><span class="gn">' + esc(x.g) + '</span><span class="gt">' + esc(X.plain(main).t) + (x.bad.length > 1 ? ' <small>und ' + (x.bad.length - 1) + ' weitere' + (x.bad.length === 2 ? 'r Punkt' : ' Punkte') + '</small>' : '') + '</span><span class="gw">' + WORD[x.sev] + '</span>';
+      return body ? '<details class="grp s-' + x.sev + '" id="g' + i + '"><summary>' + sum + '</summary><div class="gb">' + body + '</div></details>' : '<div class="grp s-' + x.sev + '" id="g' + i + '" tabindex="-1">' + sum + '</div>';
+    });
+  }
+  function facts(it) {
+    var m = it.m, o = [], sec = Math.round(m.flight_s);
+    o.push(['Flugzeit', Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2) + ' min', m.demand ? { 'Schwebeflug': 'ruhig geflogen', 'Manöver': 'normal geflogen', 'hart': 'hart geflogen', 'ohne Zyklik': 'Roll und Nick nicht bewegt' }[m.demand.type] || '' : '', '']);
+    if (m.hasElec) {
+      if (fin(m.v_rest_cell)) o.push(['Akku nach der Landung', de(m.v_rest_cell, 2) + ' V je Zelle', m.v_rest_cell < 3.7 ? 'zu leer, früher landen' : 'genug Reserve', m.v_rest_cell < 3.7 ? 'hint' : 'ok']);
+      o.push(['Akku unter Last', de(m.v_min_cell, 2) + ' V je Zelle', m.v_min_cell < 3.3 ? 'zu tief' : m.v_min_cell < 3.5 ? 'grenzwertig' : 'gut', m.v_min_cell < 3.3 ? 'warn' : m.v_min_cell < 3.5 ? 'hint' : 'ok']);
+    }
+    if (fin(m.t_esc_max)) o.push(['Regler (ESC) höchstens', m.t_esc_max.toFixed(0) + ' °C', m.t_esc_max >= 85 ? 'zu heiß' : m.t_esc_max >= 70 ? 'warm' : 'kühl genug', m.t_esc_max >= 85 ? 'warn' : m.t_esc_max >= 70 ? 'hint' : 'ok']);
+    return '<dl class="facts">' + o.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '<small class="s-' + x[3] + '">' + x[2] + '</small></dd></div>'; }).join('') + '</dl>';
+  }
+  function cmpHtml(it) {
+    var c = root.RFH && RFH.compare ? RFH.compare(it) : null, h = '<section class="cmp"><h3>Vergleich mit dem Flug davor</h3>';
+    if (!c) return h + '<p>Noch kein früherer Flug von diesem Heli gespeichert. Öffne nach deiner nächsten Änderung ein neues Log, dann erscheint hier der Vergleich.</p></section>';
+    h += '<p>Verglichen mit ' + (c.name ? 'dem Log ' + esc(c.name) : 'dem Flug vom ' + when(c.ts)) + '. ' + (c.chg.length ? 'Geändert seitdem: ' + c.chg.map(function (x) { return esc(x.plain) + ' von ' + x.a + ' auf ' + x.b; }).join(', ') + '.' : c.old ? 'Der frühere Flug wurde mit einer älteren Version gespeichert, deshalb sind nicht alle Einstellungen bekannt.' : 'Die Einstellungen für Heck, Roll, Nick, Drehzahlregler und Filter sind gleich geblieben.') + '</p>';
+    if (!c.same) h += '<p class="warnline">Die beiden Flüge waren unterschiedlich hart geflogen. Die Unterschiede können allein daran liegen.</p>';
+    if (c.chg.length > 1) h += '<p class="warnline">Es wurden mehrere Werte geändert. Welcher davon gewirkt hat, lässt sich nicht sagen.</p>';
+    return h + (c.rows.length ? '<ul class="cl">' + c.rows.map(function (r) { return '<li class="c-' + (!c.same ? 'n' : r.t === 'besser' ? 'g' : r.t === 'schlechter' ? 'b' : 'n') + '"><span>' + esc(r.label) + '</span><b>' + r.t + '</b></li>'; }).join('') + '</ul>' : '<p>Zwischen den beiden Flügen ist kein gemeinsamer Messwert vorhanden.</p>') + '</section>';
+  }
+  function page(it) {
+    var m = it.m; if (!m.ok) return '<section class="plan"><h3>Dieses Log lässt sich nicht auswerten</h3><p>' + esc(m.error || 'Es enthält keinen auswertbaren Flug.') + '</p></section>';
+    var G = groups(it), S = X.nextStep(it), top = root.RFUI.issuesOf(it.F)[0], P = top ? X.plain(top) : null, R = rows(G, S), idx = G.map(function (_, i) { return i; });
+    idx.sort(function (a, b) { return RK[G[a].sev] - RK[G[b].sev] || a - b; });
+    var warn = it.F.some(function (f) { return f.sev === 'warn'; });
+    var v = top ? '<p class="v-kick s-' + top.sev + '">' + (warn ? 'Das solltest du dir ansehen' : 'Läuft gut, kann aber besser werden') + '</p><h2 class="v-title">' + esc(P.t) + '</h2><p class="v-step">' + esc(P.w || P.d) + '</p>' : X.checks(it).length ? '<h2 class="v-title">Läuft gut</h2><p class="v-step">Nur eine Sache solltest du am Heli prüfen, siehe Schritt 1.</p>' : '<h2 class="v-title">Alles in Ordnung</h2><p class="v-step">In den messbaren Bereichen ist nichts aufgefallen.</p>';
+    if (m.demand && m.demand.noCyc) v = '<p class="v-kick">Nur eingeschränkt bewertbar</p><h2 class="v-title">Wohl kein normaler Flug</h2><p class="v-step">Roll und Nick wurden nie bewegt. Das sieht nach einem Lauf am Boden aus. Für eine echte Bewertung einen normalen Flug loggen.</p>';
+    var h = '<section class="ov-head">' + dial(G) + '<div class="verdict">' + v + '</div></section>' + facts(it) + stepHtml(it, S) + '<section class="areas"><h3>Alle Bereiche</h3>' + idx.map(function (i) { return R[i]; }).join('') + '<p class="where">Messwerte, Diagramme und Hintergründe findest du oben unter „Experte“.</p></section>' + cmpHtml(it);
+    return m.demand && m.demand.noCyc ? h.replace(/im Schweben/g, 'im Lauf').replace(/Im ruhigen Schweben/g, 'Im ruhigen Lauf').replace(/Flugzeit/g, 'Laufzeit') : h;
+  }
+  root.STD = { page: page, head: head, groups: groups };
 })(typeof self !== 'undefined' ? self : this);
 
 /* UI: Renderer (Port der Python-HTML-Funktionen), Reiter, Datei-Auswahl, Worker-Anbindung */
@@ -2957,35 +3327,26 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
   var SL = { warn: 'Handlungsbedarf', hint: 'Hinweis', ok: 'In Ordnung', info: 'Info' };
   var RANK = { warn: 0, hint: 1, ok: 2, info: 3 };
   var SEVO = { warn: 0, hint: 1, info: 2, ok: 3 };
-  var AREAS = ['Heck', 'Governor', 'Antrieb', 'Akku', 'ESC', 'Servos', 'Hover', 'Vibration', 'Signal'];
-  var PRIO = ['Heck', 'Governor', 'Antrieb', 'ESC/Telemetrie', 'Akku', 'ESC', 'Servos', 'Hover', 'Vibration', 'Signal', 'Log'];
+  var AREAS = ['Heck', 'Governor', 'Antrieb', 'Akku', 'ESC', 'Servos', 'Regelung', 'Hover', 'Vibration', 'Signal'];
+  var PRIO = ['Heck', 'Governor', 'Antrieb', 'ESC/Telemetrie', 'Akku', 'ESC', 'Servos', 'Regelung', 'Hover', 'Vibration', 'Signal', 'Log'];
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function nn(v) { return v === null || v === undefined || v !== v; }
   function fnum(v, d, suf) { return nn(v) ? '-' : v.toFixed(d) + (suf || ''); }
 
+  var X = window.RFX;
+  /* Sortierung überall gleich: Schwere, dann Bereich; Anschlag des Heck-Servos vor den übrigen Heck-Punkten, weil er sie verfälscht */
+  function issuesOf(F) {
+    var pi = function (f) { var i = PRIO.indexOf(f.area); return (i < 0 ? 99 : i) - (/^Funk-/.test(f.title) ? 100 : 0) - (/^Heck-Servo am Anschlag/.test(f.title) ? 0.5 : 0); };
+    return F.filter(function (f) { return f.sev === 'warn' || f.sev === 'hint'; }).sort(function (a, b) { return SEVO[a.sev] - SEVO[b.sev] || pi(a) - pi(b); });
+  }
   function findingsHtml(F) {
     return F.slice().sort(function (a, b) { return SEVO[a.sev] - SEVO[b.sev]; }).map(function (f) {
       var todo = f.todo ? '<div class="todo"><b>Ansatz:</b> ' + esc(f.todo) + '</div>' : '';
-      return '<div class="find ' + f.sev + '"><span class="badge b-' + f.sev + '">' + SL[f.sev] + '</span><b>' + esc(f.title) + '</b><span class="farea">' + esc(f.area) + '</span><p>' + esc(f.obs) + '</p>' + todo + '</div>';
+      return '<div class="find ' + f.sev + '"><span class="badge b-' + f.sev + '">' + SL[f.sev] + '</span><b>' + esc(f.title) + '</b><span class="farea">' + esc(f.area) + '</span><p>' + esc(f.obs) + '</p>' + todo + bg(f.title) + '</div>';
     }).join('');
   }
+  function bg(t) { var b = X.background(t); return b ? '<details class="bg"><summary>Hintergrund</summary><p>' + esc(b) + '</p></details>' : ''; }
   function areaState(F, a) { var s = F.filter(function (f) { return f.area === a; }).map(function (f) { return f.sev; }); return s.length ? s.sort(function (x, y) { return RANK[x] - RANK[y]; })[0] : null; }
-  function cardsFor(F) {
-    return AREAS.map(function (a) {
-      var st = areaState(F, a); if (!st) return '';
-      var t = F.filter(function (f) { return f.area === a && f.sev === st; })[0].title;
-      return '<div class="card ' + st + '"><b>' + esc(a) + '</b>' + esc(t) + '</div>';
-    }).join('');
-  }
-  function fazitHtml(F) {
-    var n = { warn: 0, hint: 0, ok: 0, info: 0 }; F.forEach(function (f) { n[f.sev]++; });
-    var issues = F.filter(function (f) { return f.sev === 'warn' || f.sev === 'hint'; });
-    if (!issues.length) return '<div class="fazit ok"><b>Fazit:</b> Keine Auffälligkeiten - alle Bereiche in Ordnung.</div>';
-    var pi = function (f) { var i = PRIO.indexOf(f.area); return i < 0 ? 99 : i; };
-    var top = issues.slice().sort(function (a, b) { return SEVO[a.sev] - SEVO[b.sev] || pi(a) - pi(b); })[0], step = '';
-    if (top.todo) step = '<br><b>Nächster Schritt:</b> ' + esc(top.todo.split(/(?<=[.!?])\s/)[0]);
-    return '<div class="fazit ' + (n.warn ? 'warn' : 'hint') + '"><b>Fazit:</b> ' + n.warn + 'x Handlungsbedarf, ' + n.hint + 'x Hinweis, ' + n.ok + 'x in Ordnung. <b>Wichtigster Punkt:</b> ' + esc(top.area) + ' - ' + esc(top.title) + '.' + step + '</div>';
-  }
   function block(F, areas) {
     var sub = F.filter(function (f) { return areas.indexOf(f.area) >= 0; });
     return sub.length ? findingsHtml(sub) : '<div class="find info">Keine Auswertung für diesen Bereich (Daten fehlen im Log).</div>';
@@ -3005,7 +3366,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     return '<div class="kpis">' + items.map(function (a) { return '<div class="kpi"><b>' + a[0] + '</b><span>' + a[1] + '</span><small>' + a[2] + '</small></div>'; }).join('') + '</div>';
   }
   /* Rotorkreis: ein Segment je Bereich, Farbe = Zustand; Klick springt in den Reiter */
-  var AREA_TAB = { 'Heck': 'Heck', 'Governor': 'Governor', 'Antrieb': 'Antrieb', 'Akku': 'Akku', 'ESC': 'Antrieb', 'Servos': 'Servos', 'Hover': 'Vibration', 'Vibration': 'Vibration', 'Signal': 'Übersicht' };
+  var AREA_TAB = { 'Heck': 'Heck', 'Governor': 'Governor', 'Antrieb': 'Antrieb', 'Akku': 'Akku', 'ESC': 'Antrieb', 'Servos': 'Servos', 'Regelung': 'PID & Filter', 'ESC/Telemetrie': 'Governor', 'Log': 'Übersicht', 'Hover': 'Vibration', 'Vibration': 'Vibration', 'Signal': 'Übersicht' };
   var SEVCOL = { warn: 'var(--warn)', hint: 'var(--hint)', ok: 'var(--ok)', info: 'var(--info)' };
   function dialHtml(F) {
     var A = AREAS.filter(function (a) { return areaState(F, a); }), n = A.length; if (!n) return '';
@@ -3024,18 +3385,16 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
   }
   /* Nächster Flug: genau eine Änderung + was im nächsten Log fehlen würde */
   function nextHtml(it, F, m) {
-    var rs = (it.R || []).filter(function (r) { return (r.cli || []).some(function (l) { return /^set /.test(l); }); }), rank = function (r) { return /^Gier-I: in kleinen/.test(r.title) ? 6 : r.area === 'PID' ? 1 : /Governor/.test(r.area) ? (/^Danach/.test(r.title) ? 5 : 2) : /^PID/.test(r.area) ? 3 : 4; };
-    rs = rs.slice().sort(function (a, b) { return rank(a) - rank(b); }); var r = rs[0], fly = [], mech = m.tailLimit;
-    var pure = m.wob && m.wob.ok && m.wob.pureOk, st = m.stop && m.stop.ok ? m.stop.dirs || {} : {};
-    if (!pure) fly.push('30 s Schwebeflug ganz ohne Stick-Eingabe (Heck-Pendeln)');
-    if (!(st.plus && st.plus.n >= 3) || !(st.minus && st.minus.n >= 3)) fly.push('je 4 harte Gier-Stopps ' + (!(st.plus && st.plus.n >= 3) && !(st.minus && st.minus.n >= 3) ? 'links und rechts' : (st.plus && st.plus.n >= 3 ? 'in Richtung - (im Uhrzeigersinn)' : 'in Richtung + (gegen den Uhrzeigersinn)')) + ' (Einrasten)');
-    if (m.modes && m.modes.known && m.modes.share > 0.3) fly.push('Rollen und Flips im Rate-Modus statt im Winkel-Modus (Roll/Nick-Regelung)');
-    var one = mech ? '<p><b>Zuerst Mechanik:</b> Das Heck-Servo steht zu oft am Anschlag. Solange das so ist, keine Gier-Werte &auml;ndern.</p>' : r ? '<p><b>' + esc(r.title.replace(/^Erster Schritt: /, '')) + '</b></p><code>' + esc((r.cli.filter(function (l) { return /^set /.test(l); })[0] || '').replace(/\s*#.*$/, '')) + '</code>' + (rs.length > 1 ? '<p class="small">Weitere ' + (rs.length - 1) + ' Vorschl&auml;ge im Reiter PID &amp; Filter erst danach.</p>' : '') : '<p>Keine &Auml;nderung n&ouml;tig. Einstellungen so lassen.</p>';
+    var S = X.nextStep(it), fly = X.flyList(m), one;
+    if (m.modes && m.modes.known && m.modes.share > 0.3) fly.push('Rollen und Flips im Rate-Modus statt im Winkel-Modus (Roll/Nick-Regelung), falls du das sicher fliegst');
+    if (S.kind === 'mech') one = S.why === 'tail' ? '<p><b>Zuerst Mechanik:</b> Das Heck-Servo steht zu oft am Anschlag. Solange das so ist, keine Gier-Werte &auml;ndern.</p>' : '<p><b>Zuerst Antrieb:</b> Der Motor l&auml;uft am Limit. Solange das so ist, keine Governor-Werte &auml;ndern.</p>';
+    else if (S.kind === 'none') one = '<p>Keine &Auml;nderung n&ouml;tig. Einstellungen so lassen.</p>';
+    else one = '<p><b>' + esc(S.r.title.replace(/^(Erster Schritt|Danach): /, '')) + '</b></p><code>' + esc(S.cli) + '</code>' + (S.kind === 'try' ? '<p class="small">Versuch mit offener Richtung. Wird es schlechter: beim &uuml;bern&auml;chsten Flug ' + esc(S.alt) + ' testen.</p>' : S.kind === 'opt' ? '<p class="small">Freiwillig, kein Problem im Log.</p>' : '');
+    if (S.later.length) one += '<p class="small">' + (S.later.length === 1 ? 'Ein weiterer Vorschlag' : S.later.length + ' weitere Vorschl&auml;ge') + ' im Reiter PID &amp; Filter, erst danach.</p>';
     return '<section class="next"><div><h3>Eine &Auml;nderung f&uuml;r den n&auml;chsten Flug</h3>' + one + '</div><div><h3>Damit das n&auml;chste Log mehr zeigt</h3>' + (fly.length ? '<ul>' + fly.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>Dieses Log deckt alles ab.</p>') + '</div></section>';
   }
   function overviewHtml(it, F, m) {
-    var issues = F.filter(function (f) { return f.sev === 'warn' || f.sev === 'hint'; }), pi = function (f) { var i = PRIO.indexOf(f.area); return i < 0 ? 99 : i; };
-    issues.sort(function (a, b) { return SEVO[a.sev] - SEVO[b.sev] || pi(a) - pi(b); });
+    var issues = issuesOf(F);
     var top = issues[0], oks = F.filter(function (f) { return f.sev === 'ok'; });
     var meta = 'Flugphase ' + m.flight_s.toFixed(0) + ' s, Ziel ' + m.target.toFixed(0) + ' U/min' + (m.hasElec ? ', ' + m.mah.toFixed(0) + ' mAh' : '') + (m.demand ? ', Flugprofil ' + m.demand.type : '') + (m.modes && m.modes.known && m.modes.share > 0.01 ? ', Winkel-/Hilfsmodus ' + (m.modes.share * 100).toFixed(0) + ' %' : '');
     var v = top ? '<h2 class="v-title">' + esc(top.title) + '</h2><p class="v-step">' + esc(top.todo ? top.todo.split(/(?<=[.!?])\s/)[0] : top.obs) + '</p>' : '<h2 class="v-title">Alles in Ordnung</h2><p class="v-step">In keinem Bereich gibt es einen Hinweis.</p>';
@@ -3047,7 +3406,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
   function pidHtml(R, noCli) {
     if (!R.length) return '<div class="find ok"><span class="badge b-ok">In Ordnung</span><b>PID &amp; Filter</b><p>Keine konkreten Messhinweise auf PID- oder Filter-Probleme. Tracking, Governor und Spektrum sehen unauffällig aus.</p></div>';
     return R.map(function (r) {
-      var cli = !noCli && r.cli && r.cli.length ? '<div class="todo"><b>CLI-Befehle (Rotorflight Configurator &rarr; CLI):</b><pre style="margin:6px 0 0;font-size:12px;background:#1e293b;color:#e2e8f0;padding:8px 12px;border-radius:6px;overflow-x:auto">' + esc(r.cli.join('\n')) + '</pre><span class="small">Einen Wert pro Flug ändern, danach erneut fliegen und vergleichen. Parameternamen gegen den Rotorflight-Quellcode geprüft (4.5 und 4.6).</span></div>' : '';
+      var cli = !noCli && r.cli && r.cli.length ? '<div class="todo"><b>CLI-Befehle (Rotorflight Configurator &rarr; CLI):</b><pre>' + esc(r.cli.join('\n')) + '</pre><span class="small">Einen Wert pro Flug ändern, danach erneut fliegen und vergleichen. Parameternamen gegen den Rotorflight-Quellcode geprüft (4.5 und 4.6).</span></div>' : '';
       if (r.note) cli += '<div class="todo"><b>Hinweis:</b> ' + esc(r.note) + '</div>';
       return '<div class="find hint"><span class="badge b-hint">Empfehlung</span><b>' + esc(r.area) + ': ' + esc(r.title) + '</b><p>' + esc(r.obs) + '</p>' + cli + '</div>';
     }).join('');
@@ -3067,7 +3426,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
       ['Spannung Start / Minimum / Ruhe nach Landung', !m.hasElec ? 'nicht geloggt' : m.v_start.toFixed(2) + ' V (' + (m.v_start / m.cells).toFixed(2) + ' V/Zelle) / ' + m.v_min.toFixed(2) + ' V (' + m.v_min_cell.toFixed(2) + ' V/Zelle) / ' + fnum(m.v_rest_cell, 2) + ' V/Zelle Ruhe'],
       ['ESC-Temperatur Start / Max', nn(m.t_esc_max) ? 'nicht geloggt' : m.t_esc_start.toFixed(0) + ' / ' + m.t_esc_max.toFixed(0) + ' C'],
       ['Stick-Aktivität Roll/Nick/Gier (mittl. |Auslenkung|)', m.stick_activity.toFixed(1) + ' (Skala 0-500)']];
-    Object.keys(m.track).forEach(function (lab) { var t = m.track[lab]; r.push(['Regelabweichung ' + lab + ' (Soll>150 °/s)', 'Median ' + t[0].toFixed(0) + ', 95 % ' + t[1].toFixed(0) + ' °/s (' + t[2] + ' Samples)']); });
+    Object.keys(m.track).forEach(function (lab) { var t = m.track[lab]; if (!(t[0] === t[0])) return; r.push(['Regelabweichung ' + lab + ' (Soll>150 °/s)', 'Median ' + t[0].toFixed(0) + ', 95 % ' + t[1].toFixed(0) + ' °/s (' + t[2] + ' Samples)']); });
     return '<table>' + r.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</table>';
   }
 
@@ -3099,14 +3458,20 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
   }
   /* Configurator-ähnliche Darstellung der PID-/Governor-/Heck-Parameter: aktuell (Log) und Vorschlag (aus den CLI-Zeilen) */
   function cliBlock(it) {
-    var l = []; [].concat(it.R || [], it.GR || []).forEach(function (r) { (r.cli || []).forEach(function (x) { if (l.indexOf(x) < 0) l.push(x); }); });
-    return l.length ? '<details style="margin-top:12px"><summary>CLI-Zeilen (zum Einfügen im Configurator &rarr; CLI)</summary><div class="small">Parameternamen gegen den Rotorflight-Quellcode geprüft (4.5 und 4.6).</div><pre style="font-size:12px;background:#1e293b;color:#e2e8f0;padding:8px 12px;border-radius:6px;overflow-x:auto">' + esc(l.join('\n')) + '</pre></details>' : '';
+    var S = X.nextStep(it), l = [], later = [];
+    S.later.forEach(function (r) { (r.cli || []).forEach(function (x) { if (/^set /.test(x)) later.push('# ' + x); }); });
+    if (S.cli) l.push('# Jetzt testen:', S.r.cli.filter(function (x) { return /^set /.test(x); })[0]);
+    if (S.alt) later.unshift('# ' + S.r.cli.filter(function (x) { return /^set /.test(x); })[1]);
+    if (later.length) l.push(S.kind === 'mech' ? (S.why === 'tail' ? '# Erst das Heck mechanisch in Ordnung bringen, danach einzeln:' : '# Erst den Antrieb pruefen, danach einzeln:') : '# Spaeter, einzeln (zum Aktivieren das # am Zeilenanfang entfernen):');
+    l = l.concat(later);
+    return l.length ? '<details style="margin-top:12px"><summary>CLI-Zeilen (zum Einfügen im Configurator &rarr; CLI)</summary><div class="small">Aktiv ist nur die erste Änderung, alle weiteren sind auskommentiert. Danach <b>save</b> eingeben. Parameternamen gegen den Rotorflight-Quellcode geprüft (4.5 und 4.6).</div><pre>' + esc(l.join('\n')) + '</pre></details>' : '';
   }
   function cfgPid(it) {
     var h = it.m.hdr || {}, A = window.RFA, recs = [].concat(it.R || [], it.GR || []), prop = {}, extra = [];
     function pp(s) { return A && A.pidParts ? A.pidParts(s) : String(s || '').split(',').map(parseFloat); }
     function put(k, v, why) { if (!(k in prop)) prop[k] = { v: v, why: why }; }
     recs.forEach(function (r) {
+      if ((r.cli || []).filter(function (l) { return /^set /.test(l); }).length > 1 && /Variante/.test(r.cli.join())) return; // offene Richtung: kein Vorschlagswert
       (r.cli || []).forEach(function (l) {
         var mt = /^set\s+(\w+)\s*=\s*([^\s#]+)/.exec(l); if (!mt) return;
         var k = mt[1], v = mt[2], why = r.title;
@@ -3160,12 +3525,12 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     ['Roll', 'Nick', 'Gier'].forEach(function (a, k) { h += '<tr><td>' + a + (V.hasRaw ? ' (roh / gefiltert)' : ' (gefiltert)') + '</td>' + V.bands.map(function (b, i) { return '<td>' + (V.hasRaw ? V.rmsR[k][i].toFixed(1) + ' / ' : '') + V.rmsA[k][i].toFixed(1) + '</td>'; }).join('') + '</tr>'; });
     h += '</table>';
     if (V.peaks.length) {
-      h += '<h3>Gefundene Spitzen</h3><table><tr><th>Frequenz</th><th>Zuordnung</th><th>Achse</th>' + (V.hasRaw ? '<th>roh</th>' : '') + '<th>gefiltert</th>' + (V.hasRaw ? '<th>D&auml;mpfung</th>' : '') + '</tr>';
+      h += '<h3>Gefundene Spitzen</h3><div style="overflow-x:auto"><table><tr><th>Frequenz</th><th>Zuordnung</th><th>Achse</th>' + (V.hasRaw ? '<th>roh</th>' : '') + '<th>gefiltert</th>' + (V.hasRaw ? '<th>D&auml;mpfung</th>' : '') + '</tr>';
       V.peaks.forEach(function (p) {
         h += '<tr><td>' + p.f.toFixed(1) + ' Hz</td><td>' + (p.n ? p.n + 'P Hauptrotor' : 'fest / unbekannt') + '</td><td>' + ['Roll', 'Nick', 'Gier'].filter(function (a, i) { return p.axes[i]; }).join('/') + '</td>' +
           (V.hasRaw ? '<td>' + p.ampR.toFixed(1) + '</td>' : '') + '<td>' + p.ampA.toFixed(1) + '</td>' + (V.hasRaw ? '<td>' + p.att.toFixed(0) + ' dB</td>' : '') + '</tr>';
       });
-      h += '</table><div class="small">Amplituden in °/s. Kopfdrehzahl ' + V.hs.toFixed(0) + ' U/min = ' + V.fh.toFixed(1) + ' Hz (1P). Spektrum aus ' + V.nWin + ' Fenstern mit stabiler Drehzahl, Aufl&ouml;sung ' + V.df.toFixed(2) + ' Hz.</div>';
+      h += '</table></div><div class="small">Amplituden in °/s. Kopfdrehzahl ' + V.hs.toFixed(0) + ' U/min = ' + V.fh.toFixed(1) + ' Hz (1P). Spektrum aus ' + V.nWin + ' Fenstern mit stabiler Drehzahl, Aufl&ouml;sung ' + V.df.toFixed(2) + ' Hz.</div>';
     }
     return h;
   }
@@ -3193,8 +3558,21 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
 
   var DATA = null, CUR = 0, TAB = 0, TABS = null, ROTOR = window.__ROTOR__ || '', worker = null;
   function msg(t, err, spin) { $('hero').innerHTML = ''; $('body').innerHTML = '<div id="msg" class="' + (err ? 'err' : '') + '">' + (spin ? ROTOR : '') + t + '</div>'; $('tabs').innerHTML = ''; }
+  var EXP = false; try { EXP = localStorage.getItem('rfla_mode') === 'expert'; } catch (e) { }
+  function setMode(x) {
+    EXP = x; try { localStorage.setItem('rfla_mode', x ? 'expert' : 'standard'); } catch (e) { }
+    document.body.classList.toggle('std', !x);
+    Array.prototype.forEach.call(document.querySelectorAll('#mode button'), function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-mode') === 'expert') === x)); });
+  }
+  $('mode').addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (!b) return; var x = b.getAttribute('data-mode') === 'expert'; if (x === EXP) return; setMode(x); TAB = 0; if (DATA) render(); });
+  setMode(EXP);
+  function renderStd(it) {
+    TABS = null; $('tabs').innerHTML = '';
+    $('hero').innerHTML = '<h2>' + esc(STD.head(it)) + '</h2><button class="btn" id="report">Bericht speichern</button>';
+    $('body').innerHTML = STD.page(it); $('body').classList.remove('swap'); void $('body').offsetWidth; $('body').classList.add('swap'); window.scrollTo(0, 0);
+  }
   function render() {
-    var it = DATA[CUR]; TABS = buildTabs(it); if (TAB >= TABS.length) TAB = 0;
+    var it = DATA[CUR]; if (!EXP) { renderStd(it); return; } TABS = buildTabs(it); if (TAB >= TABS.length) TAB = 0;
     $('tabs').innerHTML = TABS.map(function (x, i) { return '<button data-i="' + i + '" class="' + (i === TAB ? 'on' : '') + '"><i class="' + x.sev + '"></i>' + esc(x.title) + '</button>'; }).join('');
     $('hero').innerHTML = '<h2>' + esc(it.name) + '</h2><span class="badge b-' + (TABS[0].sev) + '">' + (SL[TABS[0].sev] || '') + '</span> <button class="btn" id="report" style="margin-left:10px">Bericht speichern</button>';
     var t = TABS[TAB]; $('body').innerHTML = t.html; $('body').classList.remove('swap'); void $('body').offsetWidth; $('body').classList.add('swap');
@@ -3207,17 +3585,18 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     try { var a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], { type: mime })); a.href = url; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500); return true; } catch (e) { return false; }
   }
   function buildReport(it) {
-    var tabs = buildTabs(it), host = document.createElement('div'), css = (document.querySelector('style') || {}).textContent || '';
+    var tabs = EXP ? buildTabs(it) : [{ title: '', html: STD.page(it), figs: [] }], host = document.createElement('div'), css = (document.querySelector('style') || {}).textContent || '';
     host.style.cssText = 'position:absolute;left:-10000px;top:0;width:960px'; document.body.appendChild(host);
     tabs.forEach(function (t) {
-      var sec = document.createElement('section'); sec.innerHTML = '<h2 style="margin-top:30px;border-top:1px solid #2a3552;padding-top:14px">' + esc(t.title) + '</h2>' + t.html; host.appendChild(sec);
+      var sec = document.createElement('section'); sec.innerHTML = (t.title ? '<h2 style="margin-top:30px;border-top:1px solid #2a3552;padding-top:14px">' + esc(t.title) + '</h2>' : '') + t.html; Array.prototype.forEach.call(sec.querySelectorAll('details'), function (d) { d.setAttribute('open', ''); }); host.appendChild(sec);
       var box = sec.querySelector('.figs'); if (box) t.figs.forEach(function (fn) { try { fn(box); } catch (e) { } });
     });
     Array.prototype.slice.call(host.querySelectorAll('canvas')).forEach(function (cv) { var im = document.createElement('img'); im.src = cv.toDataURL('image/png'); im.style.cssText = 'width:100%;max-width:' + cv.style.width + ';display:block'; cv.parentNode.replaceChild(im, cv); });
+    Array.prototype.slice.call(host.querySelectorAll('.frow')).forEach(function (e) { var d = document.createElement('div'); d.className = e.className; d.innerHTML = e.innerHTML; e.parentNode.replaceChild(d, e); });
     Array.prototype.slice.call(host.querySelectorAll('button,input,label.btn')).forEach(function (e) { e.remove(); });
     var body = host.innerHTML; host.remove();
     var ver = (document.querySelector('.ver') || {}).textContent || '';
-    return '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bericht ' + esc(it.name) + '</title><style>' + css + '#layout{display:block}.wrap{max-width:1000px;margin:0 auto;padding:20px}</style></head><body><div class="wrap"><h1>Rotorflight Log Analyzer - Bericht</h1><p class="small">' + esc(it.name) + ' &middot; erstellt ' + esc(new Date().toLocaleString('de-DE')) + ' &middot; ' + esc(ver) + '</p>' + body + '</div></body></html>';
+    return '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bericht ' + esc(it.name) + '</title><style>' + css + '#layout{display:block}.wrap{max-width:1000px;margin:0 auto;padding:20px}</style></head><body' + (EXP ? '' : ' class="std"') + '><div class="wrap"><h1>Rotorflight Log Analyzer - Bericht</h1><p class="small">' + esc(it.name) + ' &middot; erstellt ' + esc(new Date().toLocaleString('de-DE')) + ' &middot; ' + esc(ver) + '</p>' + body + '</div></body></html>';
   }
   $('hero').addEventListener('click', function (e) {
     if (!e.target || e.target.id !== 'report' || !DATA) return; var it = DATA[CUR], btn = e.target; btn.textContent = 'Erstelle Bericht ...';
@@ -3259,7 +3638,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
   }
   if (HU) {
     var top = document.querySelector('.top'), hb = document.createElement('button');
-    hb.className = 'btn'; hb.id = 'hubtn'; hb.textContent = 'Heli per USB'; top.insertBefore(hb, top.children[2] || null);
+    hb.className = 'btn'; hb.id = 'hubtn'; hb.textContent = 'Heli per USB'; top.insertBefore(hb, $('mode'));
     var dlg = document.createElement('dialog'); dlg.id = 'hudlg';
     dlg.innerHTML = '<div class="huhead"><h2>Heli per USB</h2><button class="btn" data-hu="close">Schließen</button></div>' +
       '<p class="small">Der Regler zeigt seine Logs als Laufwerk, wenn er im Massenspeicher-Modus startet. Danach die .bbl-Datei vom Laufwerk öffnen.</p>' +
@@ -3278,12 +3657,21 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
       if (a === 'reset') { huMsg('USB wird neu verbunden ...'); HU.reset({ id: id }).then(function () { huMsg('Neu verbunden. Das Laufwerk erscheint nach wenigen Sekunden.'); setTimeout(huList, 3000); }, function (er) { huMsg(String(er && er.message || er), true); }); }
     });
   }
+  window.RFUI = { issuesOf: issuesOf };
+  function goArea(i) { var g = document.getElementById('g' + i); if (!g) return; if (g.tagName === 'DETAILS') g.open = true; g.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); (g.querySelector('summary') || g).focus({ preventScroll: true }); }
+  $('body').addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('[data-go]'), c = e.target.closest && e.target.closest('[data-copy]'); if (g) goArea(g.getAttribute('data-go')); if (!c) return;
+    var txt = c.getAttribute('data-copy'), done = function (ok) { c.textContent = ok ? 'Kopiert' : 'Bitte markieren und kopieren'; setTimeout(function () { c.textContent = 'Kopieren'; }, 2500); };
+    var old = function () { var t = document.createElement('textarea'), ok = false; t.value = txt; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (er) { } t.remove(); done(ok); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, old); else old();
+  });
   function jump(name) { if (!TABS) return; for (var i = 0; i < TABS.length; i++) if (TABS[i].title === name) { TAB = i; render(); return; } }
   $('body').addEventListener('click', function (e) { var g = e.target.closest && e.target.closest('[data-tab]'); if (g) jump(g.getAttribute('data-tab')); });
-  $('body').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('seg')) { e.preventDefault(); jump(e.target.getAttribute('data-tab')); } });
+  $('body').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('seg')) { e.preventDefault(); if (e.target.hasAttribute('data-go')) goArea(e.target.getAttribute('data-go')); else jump(e.target.getAttribute('data-tab')); } });
   $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; TAB = +b.dataset.i; render(); });
-  window.addEventListener('resize', function () { clearTimeout(window.__rz); window.__rz = setTimeout(function () { if (DATA) render(); }, 250); });
 
+  function cellsOk() { var v = Math.round(+$('cells').value) || 0; v = v < 1 ? 0 : Math.min(14, v); $('cells').value = v; return v; }
+  var FILES = null;
   function readOne(file, cb) {
     var rd = new FileReader();
     rd.onerror = function () { cb('Datei ' + file.name + ' konnte nicht gelesen werden.'); };
@@ -3294,10 +3682,10 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
         if (d.progress) { var s = document.querySelector('#msg'); if (s) s.lastChild.textContent = file.name + ': ' + d.progress; return; }
         w.terminate(); worker = null;
         if (d.error) { cb(file.name + ': ' + d.error); return; }
-        cb(null, d.done);
+        d.done.forEach(function (it) { it.mtime = file.lastModified || 0; }); cb(null, d.done);
       };
       w.onerror = function (e) { w.terminate(); cb('Fehler: ' + (e.message || e)); };
-      worker = w; w.postMessage({ buf: rd.result, name: file.name, cells: +$('cells').value || 0 }, [rd.result]);
+      worker = w; w.postMessage({ buf: rd.result, name: file.name, cells: cellsOk() }, [rd.result]);
     };
     rd.readAsArrayBuffer(file);
   }
@@ -3305,6 +3693,7 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
     if (!files.length && files.name) files = [files];
     files = Array.prototype.slice.call(files).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
     $('fname').textContent = files.length > 1 ? files.length + ' Logs' : files[0].name;
+    FILES = files; DATA = null; $('flight').style.display = 'none';
     var all = [], errs = [], i = 0;
     if (worker) { worker.terminate(); worker = null; }
     (function next() {
@@ -3324,8 +3713,9 @@ window.__ROTOR__="<svg class=\"rotor\" viewBox=\"0 0 200 200\" fill=\"none\"><de
   }
   $('file').onchange = function () { if (this.files.length) analyze(this.files); };
   $('flight').onchange = function () { CUR = +this.value; TAB = 0; render(); };
-  $('cells').onchange = function () { var f = $('file').files; if (f.length && DATA) analyze(f); };
-  $('body').addEventListener('click', function (e) { if (e.target && e.target.id === 'histclear') { if (window.RFH) RFH.clear(); render(); } });
+  $('cells').onchange = function () { if (FILES && DATA) analyze(FILES); };
+  $('file').addEventListener('click', function () { this.value = ''; }); // dieselbe Datei darf erneut gewählt werden
+  $('body').addEventListener('click', function (e) { if (e.target && e.target.id === 'histclear') { var b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich alle Flüge löschen?'; setTimeout(function () { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Verlauf löschen'; } }, 4000); return; } if (window.RFH) RFH.clear(); render(); } });
   window.__rf = { analyze: analyze };
 })();
 
